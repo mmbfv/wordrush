@@ -102,6 +102,92 @@ select{appearance:none;background:#1e1845 url("data:image/svg+xml,%3Csvg xmlns='
 @media(max-width:650px) and (max-height:690px){.home{gap:20px;margin-bottom:0}.strip{position:static;transform:none}.fighter{width:15vw;left:7%}.fighter.b{left:93%}.stack{gap:12px}.stack .btn{min-height:49px}}
 @media(max-height:560px){header{position:absolute}.home{gap:18px}.logo{width:min(56vw,425px)}main{padding-top:65px}.stack .btn{min-height:45px}.strip{position:static;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+main{width:100%;grid-template-columns:minmax(0,1fr)}
+.setup{width:min(100%,476px);gap:13px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.modes button{min-height:44px;background:#1f1746;border:2px solid #645095;border-radius:10px;padding:8px;color:#e5ddff;justify-content:flex-start}
+.modes span{font-size:1.35rem;line-height:1;width:24px;color:var(--gold)}
+.modes button:last-child span{color:#ff879e}
+.modes button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:#ffef81;box-shadow:inset 0 -3px #efa242}
+.modes button[aria-pressed=true] span{color:#732c61}
+#tip{min-height:2.55em;text-align:left;color:#e1dcff;line-height:1.33;font-size:.95rem}
+.settings{line-height:1.6;color:#ddd5ff}.settings b{color:var(--gold);font-size:1.08rem}
+.versus{font:bold 1.06rem monospace;color:#fff4af;padding:0 6px}
+.versus small{display:block;color:#dbd1ff;font:700 .74rem Arial;letter-spacing:.13em;margin-top:3px}
+.player{position:relative}
+.player b{font-size:.98rem}
+.hearts{line-height:1;color:#ff709b;font-size:1.22rem;letter-spacing:.07em;margin-top:2px}
+.hearts span{color:#786595}
+.bubble{position:absolute;left:2%;top:0;pointer-events:none;opacity:0;font-size:2rem;z-index:3;filter:drop-shadow(0 3px 1px var(--ink))}
+.p1 .bubble{left:auto;right:2%}
+.pop{animation:react 1.65s both}
+@keyframes react{0%{opacity:0;transform:scale(.3)}15%,75%{opacity:1;transform:translateY(-42px) rotate(10deg) scale(1.3)}100%{opacity:0;transform:translateY(-68px)}}
+.actions,.emotes,.soundPair,.studyHead,.flash>div,.prompt{display:flex;align-items:center;justify-content:center;gap:8px}
+.actions{gap:14px}.emotes,.studyHead,.summary{background:#282051;border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink)}
+.emotes{justify-self:center;gap:2px;padding:3px 6px}
+.emotes button{font-size:1.28rem;padding:4px;min-width:40px;height:36px;border-radius:8px}
+.emotes button:hover{background:#524284}
+.word{min-height:207px;padding:13px 10px;gap:8px}
+.prompt{flex-direction:column;min-height:113px}
+.prompt h1 small{display:block;font-size:1.01rem;font-weight:600;letter-spacing:normal;color:#e2d9ff}
+#time{font-size:1rem;font-weight:800;color:var(--gold);min-height:1.2em}
+.answers button{position:relative;padding-inline:24px;min-height:76px;font-size:1.2rem}
+kbd{position:absolute;left:9px;top:10px;font-size:.82rem;color:#704981}
+.answers .green kbd,.answers .red kbd{color:#22183e}
+.soundPair{gap:6px;flex-shrink:0}
+.hear{background:#4b3b80;border:1px solid #8776c0;color:#fff;border-radius:9px;min-width:42px;min-height:37px;padding:5px 10px;line-height:1.1}
+.slow{font-size:.9rem;color:#fff0a0}
+.large .hear{min-height:44px;padding:8px 14px}
+.wave{display:flex;gap:5px;align-items:center;height:56px}
+.wave i{background:var(--mint);width:6px;border-radius:4px;animation:wave 1s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-delay:-.65s}
+.wave i:nth-child(2n){animation-delay:-.3s}
+@keyframes wave{from{transform:scaleY(.5)}to{transform:scaleY(1.1)}}
+.shake{animation:shake .28s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.study{width:min(100%,740px);gap:14px}
+.studyHead{justify-content:space-between;padding:10px 18px}
+.studyHead h2{font-size:1.45rem}
+.studyHead strong{color:var(--gold);font:900 1.55rem monospace}
+.gridCards{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:58svh;overflow:auto;overscroll-behavior:contain;border-radius:14px}
+.flash{background:#2b2054;border:2px solid #191136;border-radius:13px;text-align:left;padding:10px 12px;display:grid;gap:5px;grid-template-columns:minmax(0,1fr) auto;box-shadow:inset 0 2px #5c4d93;align-content:center}
+.flash>div{justify-content:flex-start;overflow-wrap:anywhere;line-height:1.28}
+.flash .flag{width:25px;flex-shrink:0}
+.flash .translation{color:var(--gold);font-weight:bold;font-size:.95rem}
+.flash small{display:block;color:#d7caff;font-size:.85rem}
+.flash .soundPair{grid-column:2;grid-row:1/3}
+.study .btn{width:min(100%,340px);justify-self:center}
+.summary{display:grid;gap:5px;padding:12px}
+.summary h1{font-size:2rem}
+.review{max-height:32svh;padding-block:6px}
+.review section{grid-template-columns:auto minmax(0,1fr) auto 48px;overflow-wrap:anywhere}
+.review section>b{text-align:right}
+.result{gap:13px}
+#remind{font-size:.91rem;padding:5px 12px}
+.paused:after{content:'Reconnecting…  •  Duel paused';position:fixed;inset:0;background:#191431d9;display:grid;place-items:center;z-index:4;font-size:1.25rem;font-weight:bold}
+@media(min-width:1000px){body.playing main{padding-block:26px}}
+@media(max-width:760px){
+ .gridCards{grid-template-columns:1fr}
+ .flash{padding:9px 13px}
+ .flash .translation{margin-left:33px}
+ .studyHead h2{font-size:1.21rem}
+ .playing main{padding:70px 10px 23px}
+ .playing header{background:linear-gradient(to bottom,#302269ed 53%,transparent)}
+ .player div{min-width:0}.player b{font-size:.87rem}
+ .versus{padding:0 2px}.hearts{font-size:1rem}
+ .review{padding:5px 9px}.review section{gap:6px;grid-template-columns:24px minmax(0,1fr) auto 39px;font-size:.94rem}
+ .review .flag{width:24px}
+ .review .hear{padding:4px 6px;min-width:33px}
+ .arena{gap:11px}.actions{gap:8px}.emotes button{min-width:37px}
+ .word{min-height:165px;gap:5px}.prompt{min-height:96px}
+ .answers button{font-size:1.06rem;padding:9px 7px 13px;min-height:68px}
+ kbd{display:none}.setup{gap:11px}.setup label{font-size:.92rem}.result .btn{padding-inline:6px;font-size:1.06rem}
+}
+@media(max-width:410px){.scores{gap:5px}.player img{width:28px}.hearts{font-size:.91rem;letter-spacing:0}.player strong{font-size:1.2rem}.modes button{font-size:.94rem;gap:4px}.setup{padding:18px 13px}.emotes button{min-width:33px}.review .soundPair{flex-direction:column;gap:2px}.review .hear{width:52px;min-height:31px}}
+@media(max-height:560px){.playing header{position:absolute}.playing main{padding-top:76px}.gridCards{max-height:70vh}}
+@media(prefers-reduced-motion:reduce){.bubble.pop{opacity:1;transform:translateY(-38px)}}
+
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div id="dust"></div>
 <div id="fighters" aria-hidden="true"></div>
@@ -375,7 +461,8 @@ class Relay{
  async start(code){
   const hash=s=>crypto.subtle.digest('SHA-256',enc.encode(s));
   this.key=await crypto.subtle.importKey('raw',await hash('key-v2/'+code),'AES-GCM',false,['encrypt','decrypt']);
-  this.topic='wordrush/v2/'+Array.from(new Uint8Array(await hash('topic-v2/'+code)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
+  if(this.closed)return;
+  this.topic='wordrush/duel-2/'+Array.from(new Uint8Array(await hash('topic-v2/'+code)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
   this.sockets=new Set;
   for(let url of ['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']) this.connect(url);
   this.ping=setInterval(()=>{for(let ws of this.connections)if(ws.readyState===1)ws.send(packet(192,[]))},14000);
@@ -477,40 +564,164 @@ function home(){
  <button class="btn purple" onclick="setup('bot')">${icon('bot')}Practice</button></div>
  <div class="strip" aria-label="Create a room by language">${languages.map((l,i)=>`<button aria-label="${l}" onclick="setup('host',${i})">${flag(i)}</button>`).join('')}</div></section>`
 }
-function setup(mode,language=-1,room=''){
- beep();document.body.className='playing';const join=mode==='guest',solo=mode==='bot';
- stage.innerHTML=`<form class="panel"><h1>${join?'Join room':solo?'Practice':'Create room'}</h1>
- <label>Nickname<input id="name" autocomplete="off" maxlength="14" placeholder="${join?'Blue cat':'Orange cat'}" value="${escapeText(nickname)}"></label>
+
+;
+// The audio lives alongside index.html. No network service is needed to pronounce a word.
+const clips=new Map(), narrator=7;
+let currentVoice=null, voiceToken=0;
+function audioUrl(l,w){return 'audio/'+(l===narrator?'announcer':codes[l])+'/'+w+'.mp3'}
+function warm(l,w){
+ const id=audioUrl(l,w);
+ if(!clips.has(id)){
+  const el=new Audio();el.preload='auto';el.src=id;
+  clips.set(id,el);
+  if(clips.size>60)clips.delete(clips.keys().next().value)
+ }
+ return clips.get(id)
+}
+function silence(){
+ voiceToken++;
+ if(currentVoice){currentVoice.pause();currentVoice=null}
+}
+function speak(l,w,slow=false,manual=true){
+ if(!manual&&!sound&&l===narrator)return;
+ silence();
+ const token=voiceToken;
+ const clip=warm(l,w);currentVoice=clip;
+ clip.currentTime=0;clip.volume=l===narrator?.72:1;
+ clip.preservesPitch=true;clip.playbackRate=slow?.75:1;
+ clip.play()?.catch(e=>{
+  if(token!==voiceToken||e.name==='AbortError'||l===narrator)return;
+  toast(e.name==='NotAllowedError'?'Tap the speaker to hear the word.':'Couldn’t load the recording. Check the audio folder.')
+ })
+}
+function announce(i){if(sound)speak(narrator,i,false,false)}
+function playWord(l,w,slow){
+ speak(l,w,slow)
+}
+function soundButtons(l,w,large=false){
+ return `<div class="soundPair${large?' large':''}"><button type="button" class="hear" aria-label="Play pronunciation" onclick="playWord(${l},${w},false)">${icon('sound')}${large?' Replay':''}</button><button type="button" class="hear slow" aria-label="Play slowly" onclick="playWord(${l},${w},true)">0.75×</button></div>`
+}
+$('#sound').onclick=()=>{
+ sound=!sound;$('#sound').innerHTML=icon(sound?'sound':'mute');if(!sound&&phase!=='play')silence();
+ if(sound)beep();toast(sound?'Sound on':'Effects and announcer off · Word audio still available')
+};
+$('#info').onclick=()=>showDialog(`<h2>How to play</h2>
+<p>Choose a mode and share your room link. Pick a translation with a tap or keys 1–4. A correct answer earns 100 points and up to 50 more for speed.</p>
+<p><b>Listening</b> lets you replay the word at full or slow speed. <b>Memory</b> gives both players a minute to study the same ten words. <b>Survival</b> costs one heart per miss or timeout. When a cat runs out of hearts, the other wins. Points break ties.</p>
+<p>Missed words can return. Keep the tab open to keep your room and win tally. The speaker toggle controls music cues and commentary. Word playback stays available.</p>
+<p class="mini">AI voices by ElevenLabs · Use a nickname and share your room code only with your friend.</p>`);
+
+
+;
+const types={
+ classic:['Classic','Race to translate before the clock runs out.','✦'],
+ listen:['Listening','Hear the word and pick its meaning. Replay at full or slow speed.','♫'],
+ memory:['Memory','Study the same 10 words for 60 seconds, then race to remember them.','▤'],
+ survival:['Survival','Five hearts each. A wrong answer or timeout costs a heart.','♥']
+};
+const standard={m:'classic',l:-1,n:10,t:10,d:0,h:true};
+const emojis=['🔥','😂','😱','👏'];
+let editRoom=false;
+function choices(list,current){
+ return list.map(([value,label])=>`<option value="${value}" ${value===current?'selected':''}>${label}</option>`).join('')
+}
+function setup(kind,language=-1,room='',editing=false){
+ beep();silence();document.body.className='playing';editRoom=editing;
+ const join=kind==='guest',solo=kind==='bot',base=editing?cfg:{...standard,l:language};
+ stage.innerHTML=`<form class="panel setup">
+ <h1>${editing?'Next duel':join?'Join room':solo?'Practice':'Create room'}</h1>
+ ${!editing?`<label>Nickname<input id="name" autocomplete="off" maxlength="14" placeholder="${join?'Blue cat':'Orange cat'}" value="${escapeText(nickname)}"></label>`:''}
  ${join?`<label>Room code<input id="code" class="code" maxlength="8" autocomplete="off" spellcheck="false" required minlength="8" placeholder="XXXXXXXX" value="${escapeText(room)}"></label>`:`
- <label>Language<select id="lang"><option value="-1">Mixed • All 7 languages</option>${languages.map((l,i)=>`<option value="${i}" ${i===language?'selected':''}>${l}${i===0?' (Mandarin)':''}</option>`).join('')}</select></label>
- <div class="row"><label>Rounds<select id="rounds"><option>5</option><option selected>10</option><option>20</option></select></label>
- <label>Timer<select id="timer"><option value="6">6 sec</option><option value="10" selected>10 sec</option><option value="15">15 sec</option></select></label></div>
- <label>Translate<select id="direction"><option value="0">Into English</option><option value="1">From English</option><option value="2">Both ways</option></select></label>
- <label class="check"><input type="checkbox" id="hints" checked>Show reading hints</label>`}
- <button class="btn gold">${join?'Join duel':solo?'Play vs bot':'Get invite link'}</button>${back}</form>`;
+ <div class="modes" role="group" aria-label="Game mode">${Object.entries(types).map(([m,t])=>`<button type="button" data-mode="${m}"><span aria-hidden="true">${t[2]}</span>${t[0]}</button>`).join('')}</div>
+ <div class="hint" id="tip" aria-live="polite"></div>
+ <label>Language<select id="lang">${choices([[-1,'Mixed • All 7 languages'],...languages.map((l,i)=>[i,i===0?'Chinese (Mainland Mandarin)':l])],base.l)}</select></label>
+ <div class="row"><label id="length">Rounds<select id="rounds">${choices([5,10,20].map(n=>[n,n]),base.n)}</select></label>
+ <label>Timer<select id="timer">${choices([6,10,15].map(n=>[n,n+' sec']),base.t)}</select></label></div>
+ <label id="translate">Translate<select id="direction">${choices([[0,'Into English'],[1,'From English'],[2,'Both ways']],base.d)}</select></label>
+ <label class="check" id="roman"><input type="checkbox" id="hints" ${base.h?'checked':''}>Show reading hints</label>`}
+ <button type="submit" class="btn gold">${editing?(solo?'Start practice':'Update room'):join?'Join duel':solo?'Play vs bot':'Get invite link'}</button>
+ ${editing?'<button type="button" class="back" onclick="cancelEdit()">Cancel</button>':back}</form>`;
+ let variant=base.m;
+ if(!join){
+  const buttons=document.querySelectorAll('.modes button');
+  function select(m){
+   variant=m;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+   $('#tip').textContent=types[m][1];
+   $('#length').hidden=['memory','survival'].includes(m);
+   $('#translate').hidden=$('#roman').hidden=m==='listen'
+  }
+  buttons.forEach(b=>b.onclick=()=>{select(b.dataset.mode);beep(680,.065)});select(variant)
+ }
  $('form').onsubmit=e=>{
-  e.preventDefault();nickname=$('#name').value.trim().slice(0,14);try{localStorage.setItem('wr-name',nickname)}catch{}
-  const code=join?$('#code').value.trim().toUpperCase():randomId(8);
+  e.preventDefault();
+  if(!editing){nickname=$('#name').value.trim().slice(0,14);try{localStorage.setItem('wr-name',nickname)}catch{}}
+  const code=join?$('#code').value.trim().toUpperCase():editing?roomCode:randomId(8);
   if(![...code].every(c=>alphabet.includes(c))||code.length!==8)return toast('Check the 8-character room code.');
-  launch(mode,code,join?null:{l:+$('#lang').value,n:+$('#rounds').value,t:+$('#timer').value,d:+$('#direction').value,h:$('#hints').checked})
+  const s=join?null:{m:variant,l:+$('#lang').value,n:variant==='memory'?10:variant==='survival'?96:+$('#rounds').value,t:+$('#timer').value,d:variant==='listen'?0:+$('#direction').value,h:variant!=='listen'&&$('#hints').checked};
+  if(!editing)return launch(kind,code,s);
+  editRoom=false;cfg=s;again=remotePick=false;
+  if(solo)return begin();
+  scores=[0,0];streaks=[0,0];hearts=[5,5];match=null;step++;phase='lobby';lobby();send()
  }
 }
-function settings(s){return (languages[s.l]||'Mixed languages')+' · '+s.n+' rounds · '+s.t+'s<br>'+['Into English','From English','Both ways'][s.d]+(s.h?' · Reading hints':'')}
+function cancelEdit(){editRoom=false;phase==='end'?results(false):lobby()}
+function settings(s){return `<div class="settings"><b>${types[s.m][0]} · ${s.l===0?'Mainland Mandarin':languages[s.l]||'Mixed languages'}</b><div>${s.m==='survival'?'5 hearts':s.n+' rounds'} · ${s.t}s · ${['Into English','From English','Both ways'][s.d]}</div></div>`}
 function players(){
- return '<div class="scores">'+names.map((n,i)=>`<div class="player"><img alt="" src="${cats[i]}"><div><b>${escapeText(n)}</b><strong id="score${i}">${scores[i]}</strong></div></div>`).join('<b class="mini">VS</b>')+'</div>'
+ return `<section class="scores">${names.map((n,i)=>`<div class="player p${i}"><img alt="" src="${cats[i]}"><div><b>${escapeText(n)}${i===seat?' · You':''}</b><strong>${scores[i]}</strong>
+ ${cfg.m==='survival'?`<div class="hearts" aria-label="${hearts[i]} hearts remaining">${'♥'.repeat(hearts[i])}<span>${'♥'.repeat(5-hearts[i])}</span></div>`:''}
+ </div><span class="bubble"></span></div>`).join(`<div class="versus">${wins[0]} : ${wins[1]}<small>WINS</small></div>`)}</section>`
 }
-function copyInvite(){
+async function copyInvite(){
  const link=location.protocol==='file:'?roomCode:location.origin+location.pathname+'#'+roomCode;
- navigator.clipboard?.writeText(link).then(()=>toast(location.protocol==='file:'?'Room code copied!':'Invite link copied!')).catch(()=>prompt('Copy your invite',link))||prompt('Copy your invite',link)
+ try{await navigator.clipboard.writeText(link);toast(location.protocol==='file:'?'Room code copied!':'Invite link copied!')}catch{prompt('Copy your invite',link)}
 }
 function lobby(){
  const connected=!!peer;
- stage.innerHTML=`<section class="box panel"><h1>${connected?'Ready to duel?':seat?'Joining room':'Invite a friend'}</h1>
+ stage.innerHTML=`<section class="box panel">
+ <h1>${connected?'Ready to duel?':seat?'Joining room':'Invite a friend'}</h1>
  ${connected?players():`<div class="code">${roomCode}</div>`}
- ${cfg?`<div class="mini">${settings(cfg)}</div>`:''}
+ ${cfg?settings(cfg):''}
  ${!connected&&!seat?`<button class="btn gold" onclick="copyInvite()">${icon('copy')} Copy ${location.protocol==='file:'?'room code':'invite link'}</button>`:''}
  <div id="status" role="status">${connected?seat?'Waiting for the host to start…':'Both players connected':relay?.connections.size?(seat?'Looking for the host…':'Waiting for your friend…'):'Connecting…'}</div>
- ${connected&&!seat?'<button class="btn gold" onclick="begin()">Start duel</button>':''}${back}</section>`
+ ${connected&&!seat?'<button class="btn gold" onclick="begin()">Start duel</button><button onclick="setup(mode,-1,roomCode,true)">Change settings</button>':''}
+ ${connected?emoteBar():''}${back}</section>`
+}
+function emoteBar(){return mode==='bot'?'':`<div class="emotes">${emojis.map((s,i)=>`<button aria-label="${['Fire','Laugh','Shocked','Applause'][i]}" onclick="emote(${i})">${s}</button>`).join('')}</div>`}
+function react(i,j){
+ if(!Number.isInteger(j)||!emojis[j])return;
+ const b=$('.p'+i+' .bubble');if(!b)return;
+ b.textContent=emojis[j];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ clearTimeout(b.timeout);b.timeout=setTimeout(()=>b.classList.remove('pop'),1700);
+ if(cfg.m!=='listen')beep(450+j*105,.07)
+}
+let nextEmote=0;
+function emote(i){if(now()<nextEmote)return;nextEmote=now()+1200;react(seat,i);relay?.send({kind:'emo',emoji:i},peer)}
+function term(id,l,english=false,hints=true){
+ const [a,b]=words[id][english?0:l+1].split('/');
+ return '<span lang="'+(english?'en':codes[l])+'">'+a+'</span>'+(b&&hints?'<small>'+b+'</small>':'')
+}
+function studyScreen(){
+ const cards=study.map(([w,l])=>`<section class="flash"><div>${flag(l)}<b>${term(w,l)}</b></div><div class="translation">${words[w][0]}</div>${soundButtons(l,w)}</section>`).join('');
+ stage.innerHTML=`<div class="match study"><div class="studyHead"><h2>Memory Battle</h2><strong id="studytime">60s</strong></div>
+ <div class="gridCards">${cards}</div><button id="ready" class="btn gold" onclick="skipStudy()">I'm ready</button><button class="exit" onclick="leave()">Leave duel</button></div>`;
+ announce(11);study.forEach(([w,l])=>warm(l,w))
+}
+function questionScreen(q){
+ const hear=cfg.m==='listen';
+ const head=hear?`<div class="wave" aria-label="Listen to the word">${[10,20,36,23,48,31,16,42,26,34,21,10].map(v=>`<i style="height:${v}px"></i>`).join('')}</div>${soundButtons(q.l,q.w,true)}`:
+ `<h1>${term(q.w,q.l,q.rev,cfg.h)}</h1>${!q.rev?soundButtons(q.l,q.w):''}`;
+ stage.innerHTML=`<div class="match arena"><div id="board">${players()}</div>
+ <div class="track"><div id="timebar"></div></div>
+ <div class="word">
+ <div class="lang">${flag(q.l)}${q.rev?'Into ':''}${languages[q.l]} · ${cfg.m==='survival'?'Round '+(round+1):(round+1)+' / '+cfg.n} ${q.review?'· Retry':''}</div>
+ <div class="prompt">${head}</div><div id="time"></div></div>
+ <div class="answers">${q.choices.map((id,i)=>`<button class="btn" onclick="choose(${i})"><kbd>${i+1}</kbd><span>${term(id,q.l,!q.rev,cfg.h)}</span></button>`).join('')}</div>
+ <div id="feedback" aria-live="polite">${hear?'Pick what you heard':'Pick the translation'}</div>
+ <div class="actions">${emoteBar()}<button class="exit" onclick="leave()">Leave duel</button></div></div>`
+}
+function leave(){
+ popup.innerHTML='<h2>Leave duel?</h2><p>This ends your session and resets the win tally.</p><div class="row"><button class="btn" onclick="popup.close();home()">Leave</button><button class="btn gold" onclick="popup.close()">Stay</button></div>';popup.showModal()
 }
 
 
@@ -521,30 +732,61 @@ const now=()=>performance.now();
 function shuffle(a){
  const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b
 }
+
+;
+let hearts,streaks,wins,study,studyReady,guestReady,misses=[],localPaused=false,pausedAt=0,lastEmote=0;
+function makeQuestion(w,l,rev,review=false){
+ const groups=[0,6,18,28,38,44,56,64,78,84,96],end=groups.findIndex(i=>i>w);
+ const related=shuffle(words.map((_,i)=>i).filter(i=>i>=groups[end-1]&&i<groups[end]&&i!==w));
+ return {w,l,rev,review,choices:shuffle([w,...related.slice(0,3)])}
+}
 function makeDeck(s){
  let langs=[],ids=shuffle(words.map((_,i)=>i));
- return ids.slice(0,s.n).map((w,i)=>{
+ const pool=shuffle(misses.filter(a=>s.l<0||a[1]===s.l));
+ const used=new Set();
+ const result=ids.slice(0,s.n).map((w,i)=>{
   if(!langs.length)langs=shuffle(languages.map((_,k)=>k));
-  const l=s.l<0?langs.pop():s.l,rev=s.d===2?i%2:s.d;
-  const groups=[0,6,18,28,38,44,56,64,78,84,96];
-  let j=groups.findIndex(v=>v>w);
-  const related=shuffle(ids.filter(v=>v!==w&&v>=groups[j-1]&&v<groups[j]));
-  let choices=shuffle([w,...related.slice(0,3)]);
-  return {w,l,rev,choices}
- })
+  let l=s.l<0?langs.pop():s.l,review=false;
+  if(i%4===2&&pool.length&&s.m!=='memory'){
+   const [id,lang]=pool.pop();
+   const j=ids.indexOf(id);
+   if(!used.has(id)&&j>=i){[ids[i],ids[j]]=[ids[j],ids[i]];l=lang;review=true}
+  }
+  w=ids[i];used.add(w);
+  return makeQuestion(w,l,s.d===2?i%2:s.d,review)
+ });
+ return result
+}
+function noteMiss(q,points){
+ const old=misses.findIndex(a=>a[0]===q.w&&a[1]===q.l);
+ if(old>=0)misses.splice(old,1);
+ if(points.every(Boolean))return;
+ misses.push([q.w,q.l]);if(misses.length>30)misses.shift();
+ if(q.review||cfg.m==='memory')return;
+ // Repeat at most one word per four rounds, after several unrelated prompts.
+ const i=round+3+Math.floor(Math.random()*2);
+ if(i<cfg.n&&!deck.slice(Math.max(round+1,i-2),i+3).some(q=>q.review))
+  deck[i]=makeQuestion(q.w,q.l,cfg.d===2?1-q.rev:q.rev,true)
 }
 function stopGame(){
- clearInterval(timer);clearInterval(pulse);clearTimeout(retry);
+ silence();clearInterval(timer);clearInterval(pulse);clearTimeout(retry);
  if(relay){let old=relay;relay=null;old.send({kind:'leave'},peer).finally(()=>old.close())}
- phase='idle';match=null;peer=null;locked=null;again=false;lastPacket=-1;stamp=0;
+ phase='idle';match=null;peer=null;locked=null;again=false;lastPacket=-1;step=0;pausedAt=0;localPaused=false;editRoom=false;lastEmote=0;
+ document.body.classList.remove('paused')
+}
+function resetBoard(){
+ scores=[0,0];hearts=[5,5];streaks=[0,0];picks=[null,null];locked=null;historyLog=[];round=0;study=[];deck=[];
+ studyReady=false;guestReady=false;again=false;remotePick=false
 }
 function fail(reason){
- stopGame();stage.innerHTML='<section class="panel box"><h2>Room closed</h2><p>'+escapeText(reason)+'</p>'+back+'</section>'
+ stopGame();if(popup.open)popup.close();
+ stage.innerHTML='<section class="panel box"><h2>Room closed</h2><p>'+escapeText(reason)+'</p>'+back+'</section>'
 }
 function launch(m,code,options){
  stopGame();beep();mode=m;cfg=options;roomCode=code;seat=+(mode==='guest');
  names=['Orange cat',mode==='bot'?'Mochi Bot':'Blue cat'];if(nickname)names[seat]=nickname;
- scores=[0,0];phase='lobby';lastSeen=opened=now();
+ wins=[0,0];misses=[];resetBoard();phase='lobby';lastSeen=opened=now();
+ [0,1,2,3,4,5,6,7,8,9,10,11].forEach(w=>warm(narrator,w));
  if(mode==='bot')return begin();
  relay=new Relay(code,receive,(ok,msg)=>{
   if(msg)return fail(msg);
@@ -552,25 +794,49 @@ function launch(m,code,options){
   if(ok)send()
  });
  lobby();pulse=setInterval(()=>{
-  if(peer&&now()-lastSeen>17000)return fail('Your opponent disconnected. Create a fresh room to play again.');
+  if(peer&&now()-lastSeen>35000)return fail('Your opponent disconnected. Create a fresh room to play again.');
   if(!peer&&now()-opened>13000&&$('#status'))$('#status').textContent=relay.connections.size?(seat?'Still looking. Check your code and keep the host tab open.':'Waiting for your friend…'):'Can’t reach the relay. Trying again…';
   send()
- },750);
+ },650)
 }
 function send(){
  if(!relay)return;
  if(seat){
-  relay.send({kind:peer?'player':'hello',name:names[1],match,round,pick:locked,again},peer);return
+  relay.send({kind:peer?'player':'hello',name:names[1],match,round,pick:locked,again,ready:studyReady},peer);return
  }
  if(!peer)return;
- relay.send({kind:'state',name:names[0],cfg,phase,match,round,scores,step,remaining:Math.max(0,deadline-now()),
-  q:deck?.[round],picks:phase==='reveal'?picks:null,done:!!picks?.[0],again,log:phase==='end'?historyLog:null},peer)
+ relay.send({kind:'state',name:names[0],cfg,phase,match,round,scores,wins,hearts,streaks,step,remaining:Math.max(0,deadline-(pausedAt||now())),
+  q:['play','reveal','count'].includes(phase)?deck[round]:null,study:phase==='study'?study:null,
+  preload:cfg.m==='listen'&&phase==='reveal'&&deck[round+1]?[deck[round+1].w,deck[round+1].l]:null,
+  picks:phase==='reveal'?picks:null,done:!!picks?.[0],again,log:phase==='end'?historyLog:null},peer)
+}
+function validCfg(s){
+ return s&&Object.hasOwn(types,s.m)&&Number.isInteger(s.l)&&s.l>=-1&&s.l<languages.length&&[5,10,20,96].includes(s.n)&&[6,10,15].includes(s.t)&&[0,1,2].includes(s.d)
+}
+function validPick(p){return Array.isArray(p)&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<4&&Number.isFinite(p[1])&&p[1]>=0&&p[1]<=cfg.t*1000}
+function validWord(w,l){return Number.isInteger(w)&&w>=0&&w<words.length&&Number.isInteger(l)&&l>=0&&l<languages.length}
+function validState(m){
+ const pair=(a,max)=>Array.isArray(a)&&a.length===2&&a.every(i=>Number.isSafeInteger(i)&&i>=0&&i<=max);
+ if(!pair(m.scores,15000)||!pair(m.hearts,5)||!pair(m.streaks,96)||!pair(m.wins,100000))return false;
+ if(!Number.isInteger(m.round)||m.round<0||m.round>96)return false;
+ if(m.phase==='lobby')return true;
+ if(typeof m.match!=='string'||!Number.isFinite(m.remaining))return false;
+ if(m.phase==='study')return Array.isArray(m.study)&&m.study.length===10&&m.study.every(p=>Array.isArray(p)&&validWord(p[0],p[1]));
+ if(m.phase==='end')return Array.isArray(m.log)&&m.log.length<=96&&m.log.every(p=>Array.isArray(p)&&validWord(p[0],p[1])&&pair(p.slice(2),150));
+ if(!['count','play','reveal'].includes(m.phase))return false;
+ const q=m.q;
+ if(!q||!validWord(q.w,q.l)||!Array.isArray(q.choices)||q.choices.length!==4||!q.choices.includes(q.w)||!q.choices.every(w=>validWord(w,q.l)))return false;
+ return m.phase!=='reveal'||(Array.isArray(m.picks)&&m.picks.length===2&&m.picks.every(p=>p===null||validPick(p)))
 }
 function receive(m){
- if(!relay||m.i<=lastPacket&&m.from===peer)return;
+ if(!relay||!Number.isSafeInteger(m.i))return;
  if(peer&&m.from!==peer){if(!seat&&m.kind==='hello')relay.send({kind:'full'},m.from);return}
  if(seat&&!peer&&m.kind==='full')return fail('That room already has two players.');
  if(peer&&m.kind==='leave')return fail('Your opponent left the room.');
+ if(peer&&m.kind==='emo'){
+  if(now()-lastEmote>600){lastEmote=now();react(1-seat,m.emoji)}return
+ }
+ if(m.i<=lastPacket&&m.from===peer)return;
  if(!seat){
   if(m.kind!=='hello'&&m.kind!=='player')return;
   if(!peer){
@@ -579,77 +845,109 @@ function receive(m){
   }
   lastSeen=now();lastPacket=m.i;
   if(m.match!==match)return;
-  if(phase==='play'&&m.round===round&&m.pick&&validPick(m.pick)){
-   if(!picks[1]){picks[1]=[m.pick[0],Math.max(m.pick[1],Math.floor(cfg.t*1000-(deadline-now())-500),0)];check()}
+  if(phase==='study'&&m.ready)guestReady=true;
+  if(phase==='play'&&m.round===round&&!picks[1]&&validPick(m.pick)){
+   picks[1]=[m.pick[0],Math.max(m.pick[1],Math.floor(cfg.t*1000-(deadline-(pausedAt||now()))-500),0)];check()
   }
-  if(phase==='end'&&m.again){remotePick=true;if(again)begin();else if($('#remind'))$('#remind').textContent='Your friend wants a rematch!'}
+  if(phase==='end'&&m.again){
+   remotePick=true;if(again&&!editRoom)begin();else if($('#remind'))$('#remind').textContent='Your friend wants a rematch!'
+  }
   return
  }
- if(m.kind!=='state'||!m.cfg||typeof m.name!=='string')return;
- if(!peer){peer=m.from;cfg=m.cfg;names[0]=m.name.slice(0,14);beep(800);lobby();send()}
+ if(m.kind!=='state'||!validCfg(m.cfg)||typeof m.name!=='string'||!Number.isInteger(m.step)||!validState(m))return;
  lastSeen=now();lastPacket=m.i;
- if(m.phase==='lobby')return;
- if(m.match!==match){match=m.match;deck=[];historyLog=[];step=-1;again=false;locked=null;remotePick=false}
+ const first=!peer;
+ if(first){peer=m.from;names[0]=m.name.slice(0,14);beep(800)}
+ cfg=m.cfg;wins=m.wins;
+ if(m.phase==='lobby'){
+  if(first||step!==m.step||phase!=='lobby'){
+   resetBoard();match=null;phase='lobby';step=m.step;clearInterval(timer);silence();lobby();send()
+  }return
+ }
+ if(m.match!==match){match=m.match;resetBoard();step=-1}
+ if(m.step<step)return;
  if(m.step===step){
-  if(phase==='play'&&m.done&&!locked)$('#feedback').textContent='Opponent locked in!';
+  if(localPaused||Math.abs(deadline-now()-m.remaining)>900)deadline=now()+m.remaining;
+  if(phase==='play'&&m.done&&!locked&&$('#feedback'))$('#feedback').textContent='Opponent locked in!';
   if(phase==='end'&&m.again&&!again&&$('#remind'))$('#remind').textContent='Your friend wants a rematch!';
   return
  }
- if(m.step<step)return;
- step=m.step;phase=m.phase;round=m.round;scores=m.scores;deck[round]=m.q;deadline=now()+m.remaining;
+ clearInterval(timer);silence();step=m.step;phase=m.phase;round=m.round;scores=m.scores;hearts=m.hearts;streaks=m.streaks;
+ deadline=now()+m.remaining;
+ if(m.q)deck[round]=m.q;
+ if(Array.isArray(m.preload)&&validWord(m.preload[0],m.preload[1]))warm(m.preload[1],m.preload[0]);
+ if(phase==='study'){study=m.study;studyScreen();startLoop()}
  if(phase==='count')countdown();
  if(phase==='play'){locked=null;picks=[null,null];showQuestion()}
  if(phase==='reveal'){picks=m.picks;reveal()}
  if(phase==='end'){historyLog=m.log;results()}
 }
-function validPick(p){return Array.isArray(p)&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<4&&Number.isFinite(p[1])&&p[1]>=0&&p[1]<=cfg.t*1000}
 function begin(){
  if(seat)return;
- again=false;remotePick=false;match=randomId();scores=[0,0];deck=makeDeck(cfg);
- round=0;step=1;historyLog=[];picks=[null,null];locked=null;phase='count';deadline=now()+3000;send();countdown()
+ clearInterval(timer);silence();editRoom=false;resetBoard();match=randomId();deck=makeDeck(cfg);step++;
+ if(cfg.m==='memory'){
+  study=shuffle(deck.map(q=>[q.w,q.l]));phase='study';deadline=now()+60000;studyScreen();send();startLoop()
+ }else startCount()
 }
-function run(fn){clearInterval(timer);timer=setInterval(fn,40);fn()}
+function skipStudy(){
+ studyReady=true;$('#ready').disabled=true;$('#ready').textContent='Waiting for your friend…';send()
+}
+function startCount(){phase='count';step++;deadline=now()+3000;send();countdown()}
 function countdown(){
- stage.innerHTML='<section class="match">'+players()+'<div id="count"></div><div class="exit">Get ready!</div></section>';
- let prev;run(()=>{
-  const n=Math.max(0,Math.ceil((deadline-now())/1000));
-  if(n!==prev){$('#count').textContent=n||'GO!';beep(n?480:960);prev=n}
+ silence();stage.innerHTML='<section class="match">'+players()+'<div id="count"></div><div class="exit">Get ready!</div></section>';
+ announce(0);if(deck[0])warm(deck[0].l,deck[0].w);startLoop()
+}
+function startLoop(){clearInterval(timer);timer=setInterval(tick,50);tick()}
+function tick(){
+ if(peer&&now()-lastSeen>2900){
+  if(!localPaused){localPaused=true;pausedAt=now();document.body.classList.add('paused');silence()}
+  return
+ }
+ if(localPaused){
+  if(!seat){deadline+=now()-pausedAt;botAt+=now()-pausedAt}
+  localPaused=false;pausedAt=0;document.body.classList.remove('paused');send()
+ }
+ const left=deadline-now();
+ if(phase==='study'){
+  $('#studytime').textContent=Math.max(0,Math.ceil(left/1000))+'s';
+  if(!seat&&(left<=0||studyReady&&(mode==='bot'||guestReady)))startCount()
+ }else if(phase==='count'){
+  const n=Math.max(0,Math.ceil(left/1000));
+  if($('#count').textContent!==String(n||'GO!')){$('#count').textContent=n||'GO!';beep(n?480:960)}
   if(!seat&&!n)nextQuestion()
- })
+ }else if(phase==='play'){
+  $('#timebar').style.width=Math.max(0,Math.min(100,left/(cfg.t*10)))+'%';$('#timebar').style.background=left<3000?'#ff808c':'';
+  $('#time').textContent=Math.max(0,left/1000).toFixed(1)+'s';
+  if(mode==='bot'&&!picks[1]&&now()>botAt){
+   const q=deck[round],right=q.choices.indexOf(q.w);
+   picks[1]=[Math.random()<.66?right:(right+1+Math.floor(Math.random()*3))%4,Math.round(cfg.t*1000-left)];check()
+  }
+  if(!seat&&phase==='play'&&left<-(mode==='bot'?0:400))finishRound()
+ }else if(phase==='reveal'&&!seat&&left<=0){round++;nextQuestion()}
+}
+function winner(){
+ const delta=cfg.m==='survival'&&hearts[0]!==hearts[1]?hearts[0]-hearts[1]:scores[0]-scores[1];
+ return delta>0?0:delta<0?1:-1
 }
 function nextQuestion(){
- if(round>=cfg.n){phase='end';step++;send();return results()}
+ if(round>=cfg.n||(cfg.m==='survival'&&hearts.includes(0))){
+  if(winner()!==-1)wins[winner()]++;
+  phase='end';step++;send();return results()
+ }
  phase='play';step++;picks=[null,null];locked=null;deadline=now()+cfg.t*1000;
  botAt=now()+cfg.t*(190+Math.random()*490);
  send();showQuestion()
 }
-function term(id,l,english=false,hints=true){
- const [a,b]=words[id][english?0:l+1].split('/');
- return '<span lang="'+(english?'en':codes[l])+'">'+a+'</span>'+(b&&hints?'<small>'+b+'</small>':'')
-}
 function showQuestion(){
- const q=deck[round];
- stage.innerHTML=`<section class="match">${players()}
- <div class="track"><div id="timebar"></div></div>
- <div class="word"><div class="lang">${flag(q.l)}${q.rev?'Translate into ':''}${languages[q.l]} · ${round+1} / ${cfg.n}</div>
- <h1>${term(q.w,q.l,q.rev,false)}</h1>
- ${!q.rev&&cfg.h&&words[q.w][q.l+1].includes('/')?'<div>'+words[q.w][q.l+1].split('/')[1]+'</div>':''}
- <div id="time" class="mini"></div></div>
- <div class="answers">${q.choices.map((id,i)=>`<button class="btn" onclick="choose(${i})"><span>${term(id,q.l,!q.rev,cfg.h)}</span></button>`).join('')}</div>
- <div id="feedback" aria-live="polite">Pick the translation</div><button class="exit" onclick="leave()">Leave duel</button></section>`;
- run(()=>{
-  const left=deadline-now();
-  $('#timebar').style.width=Math.max(0,Math.min(100,left/(cfg.t*10)))+'%';$('#timebar').style.background=left<3000?'#ff808c':'';
-  $('#time').textContent=Math.max(0,left/1000).toFixed(1)+'s';
-  if(mode==='bot'&&!picks[1]&&now()>botAt){
-   const right=q.choices.indexOf(q.w);
-   picks[1]=[Math.random()<.66?right:(right+1+Math.floor(Math.random()*3))%4,Math.round(cfg.t*1000-left)];check()
-  }
-  if(!seat&&phase==='play'&&left<-(mode==='bot'?0:400))finishRound()
- })
+ silence();const q=deck[round];questionScreen(q);
+ warm(q.l,q.w);
+ if(cfg.m==='listen')speak(q.l,q.w,false,false);
+ else if(round===0)announce(1);
+ if(!seat&&deck[round+1])warm(deck[round+1].l,deck[round+1].w);
+ startLoop()
 }
 function choose(i){
- if(phase!=='play'||locked||now()>deadline||popup.open)return;
+ if(phase!=='play'||locked||now()>deadline||popup.open||localPaused)return;
  locked=[i,Math.max(0,Math.round(cfg.t*1000-deadline+now()))];picks[seat]=locked;
  beep(640);document.querySelectorAll('.answers button').forEach((el,j)=>{el.disabled=true;if(i===j)el.classList.add('gold')});
  $('#feedback').textContent='Answer locked!';send();if(!seat)check()
@@ -661,38 +959,52 @@ function check(){
 function gain(q,p){return p&&q.choices[p[0]]===q.w?100+Math.max(0,Math.round(50*(1-p[1]/(cfg.t*1000)))):0}
 function finishRound(){
  if(phase!=='play')return;
- let q=deck[round];phase='reveal';step++;deadline=now()+2200;
+ let q=deck[round];phase='reveal';step++;deadline=now()+2400;
  const pts=picks.map(p=>gain(q,p));scores=scores.map((s,i)=>s+pts[i]);
- historyLog.push([q.w,q.l,...pts]);send();reveal()
+ streaks=streaks.map((s,i)=>pts[i]?s+1:0);
+ if(cfg.m==='survival')hearts=hearts.map((h,i)=>pts[i]?h:h-1);
+ noteMiss(q,pts);historyLog.push([q.w,q.l,...pts]);send();reveal()
 }
 function reveal(){
- clearInterval(timer);const q=deck[round];
- if(!$('.answers')||!$('#feedback'))showQuestion();
- clearInterval(timer);
- let points=picks.map(p=>gain(q,p));points.forEach((v,i)=>{animate(i,v>0);$('#score'+i).textContent=scores[i]});
- const mine=points[seat];beep(mine?680:170,.19);if(mine)beep(960,.24,.1);
+ const q=deck[round];silence();questionScreen(q);
+ let points=picks.map(p=>gain(q,p));points.forEach((v,i)=>animate(i,v>0));
+ const mine=points[seat],combo=streaks[seat];
+ const note=570+Math.min(7,combo)*62;
+ beep(mine?note:170,.19);if(mine)beep(note*1.35,.24,.1);
+ if(!mine)$('.arena').classList.add('shake');
  document.querySelectorAll('.answers button').forEach((el,i)=>{
-  el.disabled=true;el.classList.remove('gold');
-  if(q.choices[i]===q.w)el.classList.add('green');else if(picks[seat]?.[0]===i)el.classList.add('red')
+  el.disabled=true;if(q.choices[i]===q.w)el.classList.add('green');else if(picks[seat]?.[0]===i)el.classList.add('red')
  });
- $('#time').textContent='';$('#timebar').style.width='0%';
- $('#feedback').textContent=(mine?'Correct! +'+mine:picks[seat]?'Miss! +0':'Time’s up!')+'  ·  Rival +'+points[1-seat];
- if(!seat)retry=setTimeout(()=>{round++;nextQuestion()},2200)
+ $('.prompt').innerHTML=`<h1>${term(q.w,q.l,false,true)}</h1>${soundButtons(q.l,q.w)}`;
+ $('#time').textContent=words[q.w][0];$('#timebar').style.width='0%';
+ $('#feedback').textContent=(mine?(combo>=2?'🔥 '+combo+'× combo':'Correct!')+' +'+mine:picks[seat]?'Miss! +0':'Time’s up!')+'  ·  Rival +'+points[1-seat];
+ if(cfg.m==='survival'&&!mine&&hearts[seat]===1)announce(8);
+ else if([3,5,8].includes(combo))announce(5+[3,5,8].indexOf(combo));
+ else if(!picks[seat])announce(10);
+ else if(sound&&cfg.m!=='listen')speak(q.l,q.w,false,false);
+ startLoop()
 }
-function results(){
- clearInterval(timer);let diff=scores[seat]-scores[1-seat],won=diff>0;
- [440,554,659,880].forEach((f,i)=>beep(won?f:f*.65,.22,.11*i));
- stage.innerHTML=`<section class="match"><div class="scores" style="display:block"><h1 class="win">${won?'Victory!':diff===0?'It’s a draw!':'Defeat'}</h1>
- <p>${historyLog.filter(r=>r[seat+2]>0).length} / ${cfg.n} correct · ${won?'You win by '+diff:diff===0?'Evenly matched':'You lost by '+(-diff)}${diff?' points':''}</p>
- ${players()}</div><div class="review">${historyLog.slice().sort((x,y)=>!!x[seat+2]-!!y[seat+2]).map(r=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}</small></div><b class="${r[seat+2]?'win':'lose'}">${r[seat+2]?'+'+r[seat+2]:'Miss'}</b></section>`).join('')}</div>
- <button class="btn gold" id="rematch" onclick="rematch()">${mode==='bot'?'Play again':'Rematch'}</button>
- <div id="remind" class="mini"></div><button class="exit" onclick="home()">Main menu</button></section>`
+function results(withSound=true){
+ clearInterval(timer);silence();document.body.classList.remove('paused');localPaused=false;pausedAt=0;
+ const win=winner(),won=win===seat,correct=historyLog.filter(r=>r[seat+2]>0).length;
+ if(withSound){
+  [440,554,659,880].forEach((f,i)=>beep(won?f:f*.65,.22,.11*i));
+  announce(win<0?4:won?(correct===historyLog.length?9:2):3)
+ }
+ const detail=cfg.m==='survival'?'Hearts left · '+hearts[0]+' – '+hearts[1]:win<0?'Evenly matched':Math.abs(scores[0]-scores[1])+' point gap';
+ stage.innerHTML=`<section class="match result">
+ <div class="summary"><h1 class="win">${won?'Victory!':win<0?'It’s a draw!':'Defeat'}</h1>
+ <div>${correct} / ${historyLog.length} correct · ${detail}</div></div>
+ ${players()}
+ <div class="review">${historyLog.slice().sort((x,y)=>!!x[seat+2]-!!y[seat+2]).map(r=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}</small></div>${soundButtons(r[1],r[0])}<b class="${r[seat+2]?'win':'lose'}">${r[seat+2]?'+'+r[seat+2]:'Miss'}</b></section>`).join('')}</div>
+ ${emoteBar()}<div class="row"><button class="btn gold" id="rematch" onclick="rematch()">${mode==='bot'?'Play again':'Rematch'}</button>
+ ${seat?'':'<button class="btn" onclick="setup(mode,-1,roomCode,true)">Settings</button>'}</div>
+ <div id="remind" class="exit">${remotePick?'Your friend wants a rematch!':'Session wins · '+wins.join(' – ')}</div><button class="exit" onclick="home()">Main menu</button></section>`;
 }
 function rematch(){
  if(mode==='bot'||(!seat&&remotePick))return begin();
- again=true;send();$('#rematch').disabled=true;$('#rematch').textContent='Waiting for your friend…';$('#remind').textContent=''
+ again=true;send();$('#rematch').disabled=true;$('#rematch').textContent='Waiting…';$('#remind').textContent='Waiting for your friend…'
 }
-function leave(){popup.innerHTML='<h2>Leave duel?</h2><p>This will end the match for both players.</p><div class="row"><button class="btn" onclick="popup.close();home()">Leave</button><button class="btn gold" onclick="popup.close()">Stay</button></div>';popup.showModal()}
 addEventListener('keydown',e=>{if(phase==='play'&&!e.repeat&&/^[1-4]$/.test(e.key))choose(Number(e.key)-1)});
 const invite=location.hash.slice(1).toUpperCase();
 if(invite.length===8&&[...invite].every(c=>alphabet.includes(c)))setup('guest',-1,invite);else home();
