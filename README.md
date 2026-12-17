@@ -1,13 +1,15 @@
-# WordRush 2.1
+# WordRush 3
 
-Open the [game](https://mmbfv.github.io/wordrush/), create a room and send the link to one friend. Keep both tabs open. Refresh both browsers before joining a new room after an update. Earlier versions have separate rooms. Practice works with Mochi Bot.
+Open the [game](https://mmbfv.github.io/wordrush/), create a duel or a party for 2–8 players and share the invite link. You can also enter the code under Join room. Duels use eight characters. Party codes start with P and have nine characters. Keep the host tab open and active. Everyone should refresh after an update. Practice works with Mochi Bot.
 
 ## Rules
 
-Choose one of 11 languages or mix them. Each language includes 300 words and short expressions at three difficulties. Mandarin uses simplified characters and optional pinyin. Choose a single duel, first to two wins or first to three. A tie awards neither side a win.
+Pick any combination of 20 languages. The game shuffles each group of selected languages before using one again. Short matches can cover a subset. The picker remembers your choices on this device. Rising difficulty moves from beginner through intermediate to advanced over the match, or every five rounds in heart modes. Each language includes 300 words and short expressions at three difficulties. Mandarin uses simplified characters and optional pinyin. For 1v1, choose a single duel, first to two wins or first to three. A tie awards neither side a win.
 
+- In a Party, everyone gets the same questions. Guests ready up, then the host starts. Change settings between matches to try a new mix. Changing settings clears ready votes. The host can remove guests in the lobby and between games.
+- Last Cat Standing is a three-heart Party game. Survival gives you five hearts. Eliminated players can watch and send reactions. If all remaining players lose their last heart together, they each recover one heart. Rank is based on survival, then correct answers. For other modes the leaderboard uses points, then correct answers. Exact ties display in seat order.
 - In Classic and Listening, each correct answer earns 100 points and up to 50 extra for speed. Click or press 1–4. Listening offers normal and 0.75× replays.
-- In Memory, study ten cards together for 60 seconds or both press ready. Try a listening-only quiz after the study phase.
+- In Memory, study ten cards together for 60 seconds or until everyone presses ready. Try a listening-only quiz after the study phase.
 - In Survival, each player starts with five hearts. A miss or timeout costs a heart. Each five rounds reduce the time limit by one second down to three seconds. If both players run out together, they get one heart each and keep dueling until exactly one player is right. Survival has no points. Listening can be enabled here too.
 - Replay mistakes draws only from the last duel’s missed words, including either player's misses. Each word appears once in a review deck. Survival reshuffles the review deck as needed. These duels count toward a series. A new series resets wins.
 - Word mastery is personal to the current browser. Earn a star by answering a word correctly three times consecutively across duels. A miss resets that word’s streak.
@@ -15,9 +17,9 @@ Choose one of 11 languages or mix them. Each language includes 300 words and sho
 
 ## Hosting and privacy
 
-GitHub Pages serves index.html and audio/ directly. No build step or runtime API key is required. The local MP3s include 3,300 vocabulary clips and 14 announcer clips generated with ElevenLabs. The zero-based vocabulary indexes follow the word table in index.html. Pronunciation and translations may contain errors.
+GitHub Pages serves index.html and audio/ directly. No build step or runtime API key is required. The local MP3s include 6,000 vocabulary clips and 14 announcer clips generated with ElevenLabs. The zero-based vocabulary indexes follow the word table in index.html. Pronunciation and translations may contain errors.
 
-Online rooms use public EMQX and HiveMQ relays. Game messages use the shared room code for encryption. Only share it with your opponent and use a nickname. Nickname, audio settings and mastery are saved locally. Scores last for the room session.
+Online rooms use public EMQX and HiveMQ relays. Game messages use the shared room code for encryption. Only share it with trusted friends and use a nickname. The host coordinates the match. Closing that tab ends the party. Public relays can lag or drop connections. Nickname, language choices, audio settings and mastery are saved locally. Scores last for the room session.
 
 ## Mandarin level references
 
