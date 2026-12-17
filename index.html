@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WordRush • Language Duels</title>
-<meta name="description" content="Face a friend in a real-time vocabulary race across seven languages. Or sharpen your skills against a bot.">
+<meta name="description" content="Face a friend in a real-time vocabulary race across eleven languages. Or sharpen your skills against a bot.">
 <style>*{box-sizing:border-box}
 :root{--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
 body{margin:0;min-height:100svh}
@@ -188,112 +188,74 @@ kbd{position:absolute;left:9px;top:10px;font-size:.82rem;color:#704981}
 @media(max-height:560px){.playing header{position:absolute}.playing main{padding-top:76px}.gridCards{max-height:70vh}}
 @media(prefers-reduced-motion:reduce){.bubble.pop{opacity:1;transform:translateY(-38px)}}
 
+.setup{width:min(100%,520px);gap:10px;padding-block:19px}
+.setup select,.setup input:not([type=checkbox]){padding-block:9px;margin-top:4px}
+.setup .row>label{min-width:0}
+.setup .check{min-height:27px}
+.volume{margin:21px 0}.volume b{float:right;color:var(--gold)}.volume input{padding:0;accent-color:var(--gold);cursor:pointer}
+dialog .review{padding:4px 8px;margin-bottom:12px}
+.progressBtn{color:#fff7e2;background:#251943ed;border:2px solid #735799;border-radius:22px;padding:8px 18px;font-size:.96rem;box-shadow:0 3px var(--ink)}
+.progressBtn span,.progressBtn b{color:var(--gold)}.home{gap:clamp(16px,3.8vh,38px)}
+.strip{gap:clamp(4px,.75vw,12px);max-width:96vw;padding:10px 12px}
+.strip .flag{width:min(6.6vw,35px)}
+.battle{position:relative;display:flex;justify-content:center;align-items:center;height:78px;border:3px solid #1e143e;border-radius:13px;background:linear-gradient(#3c2868d9,#7e4588c7 73%,#ecac81 74%,#b9607d 78%,#493266 79%);box-shadow:0 3px #201535;overflow:hidden;isolation:isolate}
+.battle b{font:bold .9rem monospace;color:#ffe791;text-shadow:0 2px var(--ink);letter-spacing:.11em}
+.miniCat{--dx:1;position:absolute;left:8%;width:61px;bottom:15%;filter:drop-shadow(0 3px #28194588);z-index:2}
+.miniCat img{width:100%;image-rendering:pixelated;display:block;transform-origin:bottom;animation:bob 1s steps(3) infinite}
+.cat1{left:auto;right:8%;transform:scaleX(-1);--dx:-1}
+[data-pose=ready] img{animation:windup .45s steps(5) infinite alternate}
+[data-pose=dash] img{animation:dash .8s steps(10) both}
+[data-pose=ouch] img{animation:tumble .83s steps(8) .18s both}
+[data-pose=cheer] img,[data-pose=joy] img,[data-pose=crown] img{animation:victory .55s steps(7) infinite}
+[data-pose=sad] img{animation:none;filter:brightness(.72);transform:scaleY(.84);transform-origin:bottom}
+.fighter[data-pose] img{animation-name:bob}
+.fighter[data-pose=dash] img{animation:dash .8s steps(10) both}
+.fighter[data-pose=ouch] img{animation:tumble .8s steps(8) .2s both}
+.fighter[data-pose=joy] img,.fighter[data-pose=cheer] img,.fighter[data-pose=crown] img{animation:victory .55s steps(7) infinite}
+.fighter[data-pose=ready] img{animation:windup .4s steps(4) infinite alternate}
+.player.p1 img{scale:-1 1;transform:none}
+.player.p1[data-pose] img{scale:-1 1}
+.battle:before,.battle:after{content:'';position:absolute;height:19px;width:28px;top:44%;left:17%;background:#ffdf60;clip-path:polygon(0 20%,53% 20%,51% 0,100% 50%,52% 100%,53% 80%,0 80%,25% 50%);opacity:0}
+.battle:after{left:auto;right:17%;scale:-1 1;background:#87f9ff}
+.blast0:before,.clash:before{animation:shot .53s steps(12) .13s}
+.blast1:after,.clash:after{animation:counter .53s steps(12) .13s}
+.clash:before,.clash:after{animation-duration:.4s}
+.clash b{animation:flash .48s .28s}
+.blast0 .cat1:after,.blast1 .cat0:after,.clash b:after{content:'✦';position:absolute;top:0;left:25%;color:#fff9b2;text-shadow:0 0 7px orange;font-size:2rem;animation:sparks .55s .45s both}
+.clash b:after{left:48%;top:12%}
+@keyframes shot{0%{opacity:1}90%{opacity:1;left:78%}100%{opacity:0;left:80%}}
+@keyframes counter{0%{opacity:1}90%{opacity:1;right:78%}100%{opacity:0;right:80%}}
+@keyframes sparks{0%{opacity:0;transform:scale(.3)}38%{opacity:1;transform:scale(1.7) rotate(25deg)}100%{opacity:0;transform:translateY(-28px)}}
+@keyframes windup{to{transform:translateX(-4%) scaleY(.86);filter:drop-shadow(0 0 7px gold)}}
+@keyframes dash{0%,100%{transform:none}18%{transform:translateX(-10%) scaleY(.8)}35%,55%{transform:translate(44%,-9%) rotate(9deg)}}
+@keyframes tumble{0%,100%{transform:none}32%{transform:translate(-29%,-15%) rotate(-18deg);filter:brightness(1.8)}65%{transform:translateX(-12%) scaleY(.7)}}
+@keyframes victory{0%,100%{transform:none}50%{transform:translateY(-17%) rotate(7deg)}}
+@keyframes flash{50%{filter:brightness(2);transform:scale(1.4)}}
+.clutch #sky{filter:brightness(.42) saturate(1.5) hue-rotate(320deg)}
+.clutch .battle{background:linear-gradient(#47183d,#c73953 73%,#ffd1a0 74%,#8c2941 78%);box-shadow:0 0 22px #ff577777}
+.clutch .hearts,.clutch .battle b{animation:pulseHeart .58s infinite alternate}
+@keyframes pulseHeart{to{scale:1.12;filter:drop-shadow(0 0 4px #ff5b73);color:white}}
+.arena{gap:12px}.arena .word{min-height:183px}.arena .scores{padding-block:10px}
+.arena .answers button{min-width:0;overflow-wrap:anywhere}
+.prompt{max-width:100%;min-width:0}.prompt h1{font-size:clamp(1.45rem,4vw,2.4rem)}
+.word{grid-template-columns:minmax(0,1fr)}
+.lang{font-size:.92rem;justify-content:center}
+#mistakes{min-height:48px;font-size:1.03rem}
+.hearts{font-size:1.45rem}
+@media(min-width:851px) and (max-width:1180px){.playing .fighter{width:13vw;left:8%}.playing .fighter.b{left:92%}}
+@media(max-width:850px){.playing #fighters{opacity:0}.playing main{padding-block:70px 20px}.strip{padding:10px 8px}.strip button{padding:0}.hearts{font-size:1.02rem;letter-spacing:0}.player{gap:4px}.player img{width:32px}.battle{height:65px}.miniCat{width:51px;left:5%}.cat1{left:auto;right:5%}.battle b{font-size:.8rem;letter-spacing:.08em}.arena .word{min-height:155px}.arena{gap:10px}.arena .answers button{min-height:65px}.setup .row{gap:7px}.setup select{padding-inline:8px 22px;font-size:.92rem;background-position:right 5px center}.setup h1{font-size:1.52rem}.arena .word{padding-block:8px}.review section{min-width:0}}
+@media(max-width:650px){.home{gap:3vh}.strip{gap:1.6vw}.strip .flag{width:6.4vw}.home .logo{width:94vw}.progressBtn{padding:7px 13px}.home .stack{width:min(67vw,290px)}.fighter{bottom:17%;width:22vw}.versus{font-size:.89rem}.versus small{font-size:.65rem}.scores{gap:4px}.setup .modes button{min-height:40px}}
+@media(max-width:390px){.hearts{font-size:.85rem}.player img{width:25px}.player b{font-size:.76rem}.arena .answers button{font-size:1rem}.arena .scores{padding-inline:6px}.lang{font-size:.82rem}}
+@media(max-height:765px){.arena{gap:9px}.arena .word{min-height:140px;padding-block:7px;gap:4px}.arena .prompt{min-height:80px}.arena .answers button{min-height:55px}.arena .scores{padding-block:7px}.arena .battle{height:59px}.arena .miniCat{width:45px}.home{gap:15px}.home .stack{gap:10px}.home .stack .btn{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div id="dust"></div>
 <div id="fighters" aria-hidden="true"></div>
-<header><button id="info" aria-label="How to play">? <span>How to play</span></button><div><button id="sound" aria-label="Toggle sound"></button><button id="full" aria-label="Toggle fullscreen"></button></div></header>
+<header><button id="info" aria-label="How to play">? <span>How to play</span></button><div><button id="sound" aria-label="Audio settings"></button><button id="full" aria-label="Toggle fullscreen"></button></div></header>
 <main id="stage"></main><dialog id="popup"></dialog><div role="status" id="toast"></div>
-<script>const languages=['Chinese','Korean','Japanese','Indonesian','Vietnamese','Thai','Tagalog'];
-const codes=['zh-CN','ko-KR','ja-JP','id-ID','vi-VN','th-TH','fil-PH'];
-// English | Mandarin | Korean | Japanese | Indonesian | Vietnamese | Thai | Tagalog
-const words=`Hello|你好/nǐ hǎo|안녕하세요/annyeonghaseyo|こんにちは/konnichiwa|Halo|Xin chào|สวัสดี/sawat dii|Kumusta
-Thank you|谢谢/xièxie|감사합니다/gamsahamnida|ありがとう/arigatō|Terima kasih|Cảm ơn|ขอบคุณ/khop khun|Salamat
-Good evening|晚上好/wǎnshang hǎo|좋은 저녁/joeun jeonyeok|こんばんは/konbanwa|Selamat malam|Chào buổi tối|สวัสดีตอนเย็น/sawat dii ton yen|Magandang gabi
-Sorry|对不起/duìbuqǐ|미안해요/mianhaeyo|ごめんなさい/gomen nasai|Maaf|Xin lỗi|ขอโทษ/kho thot|Pasensya na
-I love you|我爱你/wǒ ài nǐ|사랑해/saranghae|愛してる/aishiteru|Aku cinta kamu|Tôi yêu bạn|ฉันรักคุณ/chan rak khun|Mahal kita
-Good morning|早上好/zǎoshang hǎo|좋은 아침/joeun achim|おはよう/ohayō|Selamat pagi|Chào buổi sáng|อรุณสวัสดิ์/arun sawat|Magandang umaga
-Water|水/shuǐ|물/mul|水/mizu|Air|Nước|น้ำ/naam|Tubig
-Tea|茶/chá|차/cha|お茶/ocha|Teh|Trà|ชา/chaa|Tsaa
-Coffee|咖啡/kāfēi|커피/keopi|コーヒー/kōhī|Kopi|Cà phê|กาแฟ/kaa fae|Kape
-Milk|牛奶/niúnǎi|우유/uyu|牛乳/gyūnyū|Susu|Sữa|นม/nom|Gatas
-Bread|面包/miànbāo|빵/ppang|パン/pan|Roti|Bánh mì|ขนมปัง/khanom pang|Tinapay
-Rice (cooked)|米饭/mǐfàn|밥/bap|ご飯/gohan|Nasi|Cơm|ข้าวสวย/khao suai|Kanin
-Egg|鸡蛋/jīdàn|달걀/dalgyal|卵/tamago|Telur|Trứng|ไข่/khai|Itlog
-Apple|苹果/píngguǒ|사과/sagwa|りんご/ringo|Apel|Táo|แอปเปิล/aeppoen|Mansanas
-Banana|香蕉/xiāngjiāo|바나나/banana|バナナ/banana|Pisang|Chuối|กล้วย/kluai|Saging
-Salt|盐/yán|소금/sogeum|塩/shio|Garam|Muối|เกลือ/kluea|Asin
-Sugar|糖/táng|설탕/seoltang|砂糖/satō|Gula|Đường|น้ำตาล/nam taan|Asukal
-Meat|肉/ròu|고기/gogi|肉/niku|Daging|Thịt|เนื้อ/nuea|Karne
-Cat|猫/māo|고양이/goyangi|猫/neko|Kucing|Mèo|แมว/maeo|Pusa
-Dog|狗/gǒu|개/gae|犬/inu|Anjing|Chó|หมา/maa|Aso
-Bird|鸟/niǎo|새/sae|鳥/tori|Burung|Chim|นก/nok|Ibon
-Fish|鱼/yú|물고기/mulgogi|魚/sakana|Ikan|Cá|ปลา/plaa|Isda
-Horse|马/mǎ|말/mal|馬/uma|Kuda|Ngựa|ม้า/maa|Kabayo
-Elephant|大象/dàxiàng|코끼리/kokkiri|象/zō|Gajah|Voi|ช้าง/chaang|Elepante
-Rabbit|兔子/tùzi|토끼/tokki|うさぎ/usagi|Kelinci|Thỏ|กระต่าย/kratai|Kuneho
-Tiger|老虎/lǎohǔ|호랑이/horangi|虎/tora|Harimau|Hổ|เสือ/suea|Tigre
-Monkey|猴子/hóuzi|원숭이/wonsungi|猿/saru|Monyet|Khỉ|ลิง/ling|Unggoy
-Chicken|鸡/jī|닭/dak|鶏/niwatori|Ayam|Gà|ไก่/kai|Manok
-One|一/yī|하나/hana|一/ichi|Satu|Một|หนึ่ง/nueng|Isa
-Two|二/èr|둘/dul|二/ni|Dua|Hai|สอง/song|Dalawa
-Three|三/sān|셋/set|三/san|Tiga|Ba|สาม/saam|Tatlo
-Four|四/sì|넷/net|四/yon|Empat|Bốn|สี่/sii|Apat
-Five|五/wǔ|다섯/daseot|五/go|Lima|Năm|ห้า/haa|Lima
-Six|六/liù|여섯/yeoseot|六/roku|Enam|Sáu|หก/hok|Anim
-Seven|七/qī|일곱/ilgop|七/nana|Tujuh|Bảy|เจ็ด/chet|Pito
-Eight|八/bā|여덟/yeodeol|八/hachi|Delapan|Tám|แปด/paet|Walo
-Nine|九/jiǔ|아홉/ahop|九/kyū|Sembilan|Chín|เก้า/kao|Siyam
-Ten|十/shí|열/yeol|十/jū|Sepuluh|Mười|สิบ/sip|Sampu
-Red|红色/hóngsè|빨간색/ppalgansaek|赤/aka|Merah|Màu đỏ|สีแดง/sii daeng|Pula
-Blue|蓝色/lánsè|파란색/paransaek|青/ao|Biru|Màu xanh dương|สีฟ้า/sii faa|Asul
-Yellow|黄色/huángsè|노란색/noransaek|黄色/kiiro|Kuning|Màu vàng|สีเหลือง/sii lueang|Dilaw
-Green|绿色/lǜsè|초록색/choroksaek|緑/midori|Hijau|Màu xanh lá|สีเขียว/sii khiao|Berde
-White|白色/báisè|흰색/huinsaek|白/shiro|Putih|Màu trắng|สีขาว/sii khao|Puti
-Black|黑色/hēisè|검은색/geomeunsaek|黒/kuro|Hitam|Màu đen|สีดำ/sii dam|Itim
-Sun|太阳/tàiyáng|태양/taeyang|太陽/taiyō|Matahari|Mặt trời|ดวงอาทิตย์/duang athit|Araw
-Moon|月亮/yuèliang|달/dal|月/tsuki|Bulan|Mặt trăng|ดวงจันทร์/duang chan|Buwan
-Star|星星/xīngxing|별/byeol|星/hoshi|Bintang|Ngôi sao|ดาว/dao|Bituin
-Sky|天空/tiānkōng|하늘/haneul|空/sora|Langit|Bầu trời|ท้องฟ้า/thong faa|Langit
-Rain|雨/yǔ|비/bi|雨/ame|Hujan|Mưa|ฝน/fon|Ulan
-Wind|风/fēng|바람/baram|風/kaze|Angin|Gió|ลม/lom|Hangin
-Fire|火/huǒ|불/bul|火/hi|Api|Lửa|ไฟ/fai|Apoy
-Tree|树/shù|나무/namu|木/ki|Pohon|Cây|ต้นไม้/ton mai|Puno
-Flower|花/huā|꽃/kkot|花/hana|Bunga|Hoa|ดอกไม้/dok mai|Bulaklak
-Mountain|山/shān|산/san|山/yama|Gunung|Núi|ภูเขา/phu khao|Bundok
-Sea|海/hǎi|바다/bada|海/umi|Laut|Biển|ทะเล/thale|Dagat
-River|河/hé|강/gang|川/kawa|Sungai|Sông|แม่น้ำ/mae naam|Ilog
-Mother|妈妈/māma|엄마/eomma|お母さん/okāsan|Ibu|Mẹ|แม่/mae|Nanay
-Father|爸爸/bàba|아빠/appa|お父さん/otōsan|Ayah|Bố|พ่อ/pho|Tatay
-Friend|朋友/péngyou|친구/chingu|友達/tomodachi|Teman|Bạn bè|เพื่อน/phuean|Kaibigan
-Child|孩子/háizi|아이/ai|子供/kodomo|Anak|Trẻ em|เด็ก/dek|Bata
-Family|家庭/jiātíng|가족/gajok|家族/kazoku|Keluarga|Gia đình|ครอบครัว/khrop khrua|Pamilya
-Teacher|老师/lǎoshī|선생님/seonsaengnim|先生/sensei|Guru|Giáo viên|ครู/khruu|Guro
-Student|学生/xuésheng|학생/haksaeng|学生/gakusei|Pelajar|Học sinh|นักเรียน/nak rian|Estudyante
-Doctor|医生/yīshēng|의사/uisa|医者/isha|Dokter|Bác sĩ|หมอ/mo|Doktor
-House|房子/fángzi|집/jip|家/ie|Rumah|Ngôi nhà|บ้าน/baan|Bahay
-School|学校/xuéxiào|학교/hakgyo|学校/gakkō|Sekolah|Trường học|โรงเรียน/rong rian|Paaralan
-Hospital|医院/yīyuàn|병원/byeongwon|病院/byōin|Rumah sakit|Bệnh viện|โรงพยาบาล/rong phayaban|Ospital
-Market|市场/shìchǎng|시장/sijang|市場/ichiba|Pasar|Chợ|ตลาด/talat|Palengke
-Airport|机场/jīchǎng|공항/gonghang|空港/kūkō|Bandara|Sân bay|สนามบิน/sanam bin|Paliparan
-Hotel|酒店/jiǔdiàn|호텔/hotel|ホテル/hoteru|Hotel|Khách sạn|โรงแรม/rong raem|Hotel
-Train|火车/huǒchē|기차/gicha|電車/densha|Kereta api|Tàu hỏa|รถไฟ/rot fai|Tren
-Bicycle|自行车/zìxíngchē|자전거/jajeongeo|自転車/jitensha|Sepeda|Xe đạp|จักรยาน/chakkrayan|Bisikleta
-Airplane|飞机/fēijī|비행기/bihaenggi|飛行機/hikōki|Pesawat|Máy bay|เครื่องบิน/khrueang bin|Eroplano
-Boat|船/chuán|배/bae|船/fune|Perahu|Thuyền|เรือ/ruea|Bangka
-Book|书/shū|책/chaek|本/hon|Buku|Sách|หนังสือ/nang sue|Aklat
-Money|钱/qián|돈/don|お金/okane|Uang|Tiền|เงิน/ngoen|Pera
-Phone|电话/diànhuà|전화/jeonhwa|電話/denwa|Telepon|Điện thoại|โทรศัพท์/thorasap|Telepono
-Shoes|鞋子/xiézi|신발/sinbal|靴/kutsu|Sepatu|Giày|รองเท้า/rong thao|Sapatos
-Today|今天/jīntiān|오늘/oneul|今日/kyō|Hari ini|Hôm nay|วันนี้/wan nii|Ngayon
-Tomorrow|明天/míngtiān|내일/naeil|明日/ashita|Besok|Ngày mai|พรุ่งนี้/phrung nii|Bukas
-Yesterday|昨天/zuótiān|어제/eoje|昨日/kinō|Kemarin|Hôm qua|เมื่อวาน/muea wan|Kahapon
-Morning|早晨/zǎochén|아침/achim|朝/asa|Pagi|Buổi sáng|ตอนเช้า/ton chao|Umaga
-Night|夜晚/yèwǎn|밤/bam|夜/yoru|Malam|Ban đêm|กลางคืน/klaang khuen|Gabi
-Time|时间/shíjiān|시간/sigan|時間/jikan|Waktu|Thời gian|เวลา/wela|Oras
-To eat|吃/chī|먹다/meokda|食べる/taberu|Makan|Ăn|กิน/kin|Kumain
-To drink|喝/hē|마시다/masida|飲む/nomu|Minum|Uống|ดื่ม/duem|Uminom
-To sleep|睡觉/shuìjiào|자다/jada|寝る/neru|Tidur|Ngủ|นอน/non|Matulog
-To run|跑步/pǎobù|달리다/dallida|走る/hashiru|Berlari|Chạy|วิ่ง/wing|Tumakbo
-To read|读/dú|읽다/ikda|読む/yomu|Membaca|Đọc|อ่าน/aan|Magbasa
-To write|写/xiě|쓰다/sseuda|書く/kaku|Menulis|Viết|เขียน/khian|Magsulat
-To buy|买/mǎi|사다/sada|買う/kau|Membeli|Mua|ซื้อ/sue|Bumili
-To swim|游泳/yóuyǒng|수영하다/suyeonghada|泳ぐ/oyogu|Berenang|Bơi|ว่ายน้ำ/wai naam|Lumangoy
-To sing|唱歌/chànggē|노래하다/noraehada|歌う/utau|Bernyanyi|Hát|ร้องเพลง/rong phleng|Kumanta
-To dance|跳舞/tiàowǔ|춤추다/chumchuda|踊る/odoru|Menari|Nhảy múa|เต้น/ten|Sumayaw
-To walk|走路/zǒulù|걷다/geotda|歩く/aruku|Berjalan|Đi bộ|เดิน/doen|Maglakad
-To laugh|笑/xiào|웃다/utda|笑う/warau|Tertawa|Cười|หัวเราะ/hua ro|Tumawa`.split('\n').map(r=>r.split('|'));
-
-;
+<script>const languages=['Chinese','Korean','Japanese','Indonesian','Vietnamese','Thai','Tagalog','French','German','Spanish','Danish'];
+const codes=['zh-CN','ko-KR','ja-JP','id-ID','vi-VN','th-TH','fil-PH','fr-FR','de-DE','es-ES','da-DK'];
+const words=[["Hello","你好/nǐ hǎo","안녕하세요/annyeonghaseyo","こんにちは/konnichiwa","Halo","Xin chào","สวัสดี/sawat dii","Kumusta","Salut","Hallo","Hola","Hej"],["Thank you","谢谢/xièxie","감사합니다/gamsahamnida","ありがとう/arigatō","Terima kasih","Cảm ơn","ขอบคุณ/khop khun","Salamat","Merci","Danke","Gracias","Tak"],["Good evening","晚上好/wǎnshang hǎo","좋은 저녁/joeun jeonyeok","こんばんは/konbanwa","Selamat malam","Chào buổi tối","สวัสดีตอนเย็น/sawat dii ton yen","Magandang gabi","Bonsoir","Guten Abend","Buenas noches","God aften"],["Sorry","对不起/duìbuqǐ","미안해요/mianhaeyo","ごめんなさい/gomen nasai","Maaf","Xin lỗi","ขอโทษ/kho thot","Pasensya na","Désolé","Entschuldigung","Lo siento","Undskyld"],["I love you","我爱你/wǒ ài nǐ","사랑해/saranghae","愛してる/aishiteru","Aku cinta kamu","Tôi yêu bạn","ฉันรักคุณ/chan rak khun","Mahal kita","Je t'aime","Ich liebe dich","Te quiero","Jeg elsker dig"],["Good morning","早上好/zǎoshang hǎo","좋은 아침/joeun achim","おはよう/ohayō","Selamat pagi","Chào buổi sáng","อรุณสวัสดิ์/arun sawat","Magandang umaga","Bonjour","Guten Morgen","Buenos días","Godmorgen"],["Water","水/shuǐ","물/mul","水/mizu","Air","Nước","น้ำ/naam","Tubig","Eau","Wasser","Agua","Vand"],["Tea","茶/chá","차/cha","お茶/ocha","Teh","Trà","ชา/chaa","Tsaa","Thé","Tee","Té","Te"],["Coffee","咖啡/kāfēi","커피/keopi","コーヒー/kōhī","Kopi","Cà phê","กาแฟ/kaa fae","Kape","Café","Kaffee","Café","Kaffe"],["Milk","牛奶/niúnǎi","우유/uyu","牛乳/gyūnyū","Susu","Sữa","นม/nom","Gatas","Lait","Milch","Leche","Mælk"],["Bread","面包/miànbāo","빵/ppang","パン/pan","Roti","Bánh mì","ขนมปัง/khanom pang","Tinapay","Pain","Brot","Pan","Brød"],["Rice (cooked)","米饭/mǐfàn","밥/bap","ご飯/gohan","Nasi","Cơm","ข้าวสวย/khao suai","Kanin","Riz cuit","Gekochter Reis","Arroz cocido","Kogte ris"],["Egg","鸡蛋/jīdàn","달걀/dalgyal","卵/tamago","Telur","Trứng","ไข่/khai","Itlog","Œuf","Ei","Huevo","Æg"],["Apple","苹果/píngguǒ","사과/sagwa","りんご/ringo","Apel","Táo","แอปเปิล/aeppoen","Mansanas","Pomme","Apfel","Manzana","Æble"],["Banana","香蕉/xiāngjiāo","바나나/banana","バナナ/banana","Pisang","Chuối","กล้วย/kluai","Saging","Banane","Banane","Plátano","Banan"],["Salt","盐/yán","소금/sogeum","塩/shio","Garam","Muối","เกลือ/kluea","Asin","Sel","Salz","Sal","Salt"],["Sugar","糖/táng","설탕/seoltang","砂糖/satō","Gula","Đường","น้ำตาล/nam taan","Asukal","Sucre","Zucker","Azúcar","Sukker"],["Meat","肉/ròu","고기/gogi","肉/niku","Daging","Thịt","เนื้อ/nuea","Karne","Viande","Fleisch","Carne","Kød"],["Cat","猫/māo","고양이/goyangi","猫/neko","Kucing","Mèo","แมว/maeo","Pusa","Chat","Katze","Gato","Kat"],["Dog","狗/gǒu","개/gae","犬/inu","Anjing","Chó","หมา/maa","Aso","Chien","Hund","Perro","Hund"],["Bird","鸟/niǎo","새/sae","鳥/tori","Burung","Chim","นก/nok","Ibon","Oiseau","Vogel","Pájaro","Fugl"],["Fish","鱼/yú","물고기/mulgogi","魚/sakana","Ikan","Cá","ปลา/plaa","Isda","Poisson","Fisch","Pez","Fisk"],["Horse","马/mǎ","말/mal","馬/uma","Kuda","Ngựa","ม้า/maa","Kabayo","Cheval","Pferd","Caballo","Hest"],["Elephant","大象/dàxiàng","코끼리/kokkiri","象/zō","Gajah","Voi","ช้าง/chaang","Elepante","Éléphant","Elefant","Elefante","Elefant"],["Rabbit","兔子/tùzi","토끼/tokki","うさぎ/usagi","Kelinci","Thỏ","กระต่าย/kratai","Kuneho","Lapin","Kaninchen","Conejo","Kanin"],["Tiger","老虎/lǎohǔ","호랑이/horangi","虎/tora","Harimau","Hổ","เสือ/suea","Tigre","Tigre","Tiger","Tigre","Tiger"],["Monkey","猴子/hóuzi","원숭이/wonsungi","猿/saru","Monyet","Khỉ","ลิง/ling","Unggoy","Singe","Affe","Mono","Abe"],["Chicken","鸡/jī","닭/dak","鶏/niwatori","Ayam","Gà","ไก่/kai","Manok","Poulet","Huhn","Pollo","Kylling"],["One","一/yī","하나/hana","一/ichi","Satu","Một","หนึ่ง/nueng","Isa","Un","Eins","Uno","En"],["Two","二/èr","둘/dul","二/ni","Dua","Hai","สอง/song","Dalawa","Deux","Zwei","Dos","To"],["Three","三/sān","셋/set","三/san","Tiga","Ba","สาม/saam","Tatlo","Trois","Drei","Tres","Tre"],["Four","四/sì","넷/net","四/yon","Empat","Bốn","สี่/sii","Apat","Quatre","Vier","Cuatro","Fire"],["Five","五/wǔ","다섯/daseot","五/go","Lima","Năm","ห้า/haa","Lima","Cinq","Fünf","Cinco","Fem"],["Six","六/liù","여섯/yeoseot","六/roku","Enam","Sáu","หก/hok","Anim","Six","Sechs","Seis","Seks"],["Seven","七/qī","일곱/ilgop","七/nana","Tujuh","Bảy","เจ็ด/chet","Pito","Sept","Sieben","Siete","Syv"],["Eight","八/bā","여덟/yeodeol","八/hachi","Delapan","Tám","แปด/paet","Walo","Huit","Acht","Ocho","Otte"],["Nine","九/jiǔ","아홉/ahop","九/kyū","Sembilan","Chín","เก้า/kao","Siyam","Neuf","Neun","Nueve","Ni"],["Ten","十/shí","열/yeol","十/jū","Sepuluh","Mười","สิบ/sip","Sampu","Dix","Zehn","Diez","Ti"],["Red","红色/hóngsè","빨간색/ppalgansaek","赤/aka","Merah","Màu đỏ","สีแดง/sii daeng","Pula","Rouge","Rot","Rojo","Rød"],["Blue","蓝色/lánsè","파란색/paransaek","青/ao","Biru","Màu xanh dương","สีฟ้า/sii faa","Asul","Bleu","Blau","Azul","Blå"],["Yellow","黄色/huángsè","노란색/noransaek","黄色/kiiro","Kuning","Màu vàng","สีเหลือง/sii lueang","Dilaw","Jaune","Gelb","Amarillo","Gul"],["Green","绿色/lǜsè","초록색/choroksaek","緑/midori","Hijau","Màu xanh lá","สีเขียว/sii khiao","Berde","Vert","Grün","Verde","Grøn"],["White","白色/báisè","흰색/huinsaek","白/shiro","Putih","Màu trắng","สีขาว/sii khao","Puti","Blanc","Weiß","Blanco","Hvid"],["Black","黑色/hēisè","검은색/geomeunsaek","黒/kuro","Hitam","Màu đen","สีดำ/sii dam","Itim","Noir","Schwarz","Negro","Sort"],["Sun","太阳/tàiyáng","태양/taeyang","太陽/taiyō","Matahari","Mặt trời","ดวงอาทิตย์/duang athit","Araw","Soleil","Sonne","Sol","Sol"],["Moon","月亮/yuèliang","달/dal","月/tsuki","Bulan","Mặt trăng","ดวงจันทร์/duang chan","Buwan","Lune","Mond","Luna","Måne"],["Star","星星/xīngxing","별/byeol","星/hoshi","Bintang","Ngôi sao","ดาว/dao","Bituin","Étoile","Stern","Estrella","Stjerne"],["Sky","天空/tiānkōng","하늘/haneul","空/sora","Langit","Bầu trời","ท้องฟ้า/thong faa","Langit","Ciel","Himmel","Cielo","Himmel"],["Rain","雨/yǔ","비/bi","雨/ame","Hujan","Mưa","ฝน/fon","Ulan","Pluie","Regen","Lluvia","Regn"],["Wind","风/fēng","바람/baram","風/kaze","Angin","Gió","ลม/lom","Hangin","Vent","Wind","Viento","Vind"],["Fire","火/huǒ","불/bul","火/hi","Api","Lửa","ไฟ/fai","Apoy","Feu","Feuer","Fuego","Ild"],["Tree","树/shù","나무/namu","木/ki","Pohon","Cây","ต้นไม้/ton mai","Puno","Arbre","Baum","Árbol","Træ"],["Flower","花/huā","꽃/kkot","花/hana","Bunga","Hoa","ดอกไม้/dok mai","Bulaklak","Fleur","Blume","Flor","Blomst"],["Mountain","山/shān","산/san","山/yama","Gunung","Núi","ภูเขา/phu khao","Bundok","Montagne","Berg","Montaña","Bjerg"],["Sea","海/hǎi","바다/bada","海/umi","Laut","Biển","ทะเล/thale","Dagat","Mer","Meer","Mar","Hav"],["River","河/hé","강/gang","川/kawa","Sungai","Sông","แม่น้ำ/mae naam","Ilog","Rivière","Fluss","Río","Flod"],["Mother","妈妈/māma","엄마/eomma","お母さん/okāsan","Ibu","Mẹ","แม่/mae","Nanay","Mère","Mutter","Madre","Mor"],["Father","爸爸/bàba","아빠/appa","お父さん/otōsan","Ayah","Bố","พ่อ/pho","Tatay","Père","Vater","Padre","Far"],["Friend","朋友/péngyou","친구/chingu","友達/tomodachi","Teman","Bạn bè","เพื่อน/phuean","Kaibigan","Ami","Freund","Amigo","Ven"],["Child","孩子/háizi","아이/ai","子供/kodomo","Anak","Trẻ em","เด็ก/dek","Bata","Enfant","Kind","Niño","Barn"],["Family","家庭/jiātíng","가족/gajok","家族/kazoku","Keluarga","Gia đình","ครอบครัว/khrop khrua","Pamilya","Famille","Familie","Familia","Familie"],["Teacher","老师/lǎoshī","선생님/seonsaengnim","先生/sensei","Guru","Giáo viên","ครู/khruu","Guro","Professeur","Lehrer","Profesor","Lærer"],["Student","学生/xuésheng","학생/haksaeng","学生/gakusei","Pelajar","Học sinh","นักเรียน/nak rian","Estudyante","Élève","Schüler","Estudiante","Elev"],["Doctor","医生/yīshēng","의사/uisa","医者/isha","Dokter","Bác sĩ","หมอ/mo","Doktor","Médecin","Arzt","Médico","Læge"],["House","房子/fángzi","집/jip","家/ie","Rumah","Ngôi nhà","บ้าน/baan","Bahay","Maison","Haus","Casa","Hus"],["School","学校/xuéxiào","학교/hakgyo","学校/gakkō","Sekolah","Trường học","โรงเรียน/rong rian","Paaralan","École","Schule","Escuela","Skole"],["Hospital","医院/yīyuàn","병원/byeongwon","病院/byōin","Rumah sakit","Bệnh viện","โรงพยาบาล/rong phayaban","Ospital","Hôpital","Krankenhaus","Hospital","Hospital"],["Market","市场/shìchǎng","시장/sijang","市場/ichiba","Pasar","Chợ","ตลาด/talat","Palengke","Marché","Markt","Mercado","Marked"],["Airport","机场/jīchǎng","공항/gonghang","空港/kūkō","Bandara","Sân bay","สนามบิน/sanam bin","Paliparan","Aéroport","Flughafen","Aeropuerto","Lufthavn"],["Hotel","酒店/jiǔdiàn","호텔/hotel","ホテル/hoteru","Hotel","Khách sạn","โรงแรม/rong raem","Hotel","Hôtel","Hotel","Hotel","Hotel"],["Train","火车/huǒchē","기차/gicha","電車/densha","Kereta api","Tàu hỏa","รถไฟ/rot fai","Tren","Train","Zug","Tren","Tog"],["Bicycle","自行车/zìxíngchē","자전거/jajeongeo","自転車/jitensha","Sepeda","Xe đạp","จักรยาน/chakkrayan","Bisikleta","Vélo","Fahrrad","Bicicleta","Cykel"],["Airplane","飞机/fēijī","비행기/bihaenggi","飛行機/hikōki","Pesawat","Máy bay","เครื่องบิน/khrueang bin","Eroplano","Avion","Flugzeug","Avión","Fly"],["Boat","船/chuán","배/bae","船/fune","Perahu","Thuyền","เรือ/ruea","Bangka","Bateau","Boot","Barco","Båd"],["Book","书/shū","책/chaek","本/hon","Buku","Sách","หนังสือ/nang sue","Aklat","Livre","Buch","Libro","Bog"],["Money","钱/qián","돈/don","お金/okane","Uang","Tiền","เงิน/ngoen","Pera","Argent","Geld","Dinero","Penge"],["Phone","电话/diànhuà","전화/jeonhwa","電話/denwa","Telepon","Điện thoại","โทรศัพท์/thorasap","Telepono","Téléphone","Telefon","Teléfono","Telefon"],["Shoes","鞋子/xiézi","신발/sinbal","靴/kutsu","Sepatu","Giày","รองเท้า/rong thao","Sapatos","Chaussures","Schuhe","Zapatos","Sko"],["Today","今天/jīntiān","오늘/oneul","今日/kyō","Hari ini","Hôm nay","วันนี้/wan nii","Ngayon","Aujourd'hui","Heute","Hoy","I dag"],["Tomorrow","明天/míngtiān","내일/naeil","明日/ashita","Besok","Ngày mai","พรุ่งนี้/phrung nii","Bukas","Demain","Morgen","Mañana","I morgen"],["Yesterday","昨天/zuótiān","어제/eoje","昨日/kinō","Kemarin","Hôm qua","เมื่อวาน/muea wan","Kahapon","Hier","Gestern","Ayer","I går"],["Morning","早晨/zǎochén","아침/achim","朝/asa","Pagi","Buổi sáng","ตอนเช้า/ton chao","Umaga","Matin","Der Morgen","La mañana","Morgen"],["Night","夜晚/yèwǎn","밤/bam","夜/yoru","Malam","Ban đêm","กลางคืน/klaang khuen","Gabi","Nuit","Nacht","Noche","Nat"],["Time","时间/shíjiān","시간/sigan","時間/jikan","Waktu","Thời gian","เวลา/wela","Oras","Temps","Zeit","Tiempo","Tid"],["To eat","吃/chī","먹다/meokda","食べる/taberu","Makan","Ăn","กิน/kin","Kumain","Manger","Essen","Comer","At spise"],["To drink","喝/hē","마시다/masida","飲む/nomu","Minum","Uống","ดื่ม/duem","Uminom","Boire","Trinken","Beber","At drikke"],["To sleep","睡觉/shuìjiào","자다/jada","寝る/neru","Tidur","Ngủ","นอน/non","Matulog","Dormir","Schlafen","Dormir","At sove"],["To run","跑步/pǎobù","달리다/dallida","走る/hashiru","Berlari","Chạy","วิ่ง/wing","Tumakbo","Courir","Laufen","Correr","At løbe"],["To read","读/dú","읽다/ikda","読む/yomu","Membaca","Đọc","อ่าน/aan","Magbasa","Lire","Lesen","Leer","At læse"],["To write","写/xiě","쓰다/sseuda","書く/kaku","Menulis","Viết","เขียน/khian","Magsulat","Écrire","Schreiben","Escribir","At skrive"],["To buy","买/mǎi","사다/sada","買う/kau","Membeli","Mua","ซื้อ/sue","Bumili","Acheter","Kaufen","Comprar","At købe"],["To swim","游泳/yóuyǒng","수영하다/suyeonghada","泳ぐ/oyogu","Berenang","Bơi","ว่ายน้ำ/wai naam","Lumangoy","Nager","Schwimmen","Nadar","At svømme"],["To sing","唱歌/chànggē","노래하다/noraehada","歌う/utau","Bernyanyi","Hát","ร้องเพลง/rong phleng","Kumanta","Chanter","Singen","Cantar","At synge"],["To dance","跳舞/tiàowǔ","춤추다/chumchuda","踊る/odoru","Menari","Nhảy múa","เต้น/ten","Sumayaw","Danser","Tanzen","Bailar","At danse"],["To walk","走路/zǒulù","걷다/geotda","歩く/aruku","Berjalan","Đi bộ","เดิน/doen","Maglakad","Marcher","Gehen","Caminar","At gå"],["To laugh","笑/xiào","웃다/utda","笑う/warau","Tertawa","Cười","หัวเราะ/hua ro","Tumawa","Rire","Lachen","Reír","At grine"],["Head","头/tóu","머리/meori","頭/atama","Kepala","Đầu","หัว/hua","Ulo","Tête","Kopf","Cabeza","Hoved"],["Face","脸/liǎn","얼굴/eolgul","顔/kao","Wajah","Mặt","ใบหน้า/bai naa","Mukha","Visage","Gesicht","Cara","Ansigt"],["Eye","眼睛/yǎnjing","눈/nun","目/me","Mata","Mắt","ตา/taa","Mata","Œil","Auge","Ojo","Øje"],["Ear","耳朵/ěrduo","귀/gwi","耳/mimi","Telinga","Tai","หู/huu","Tainga","Oreille","Ohr","Oreja","Øre"],["Nose","鼻子/bízi","코/ko","鼻/hana","Hidung","Mũi","จมูก/ja muuk","Ilong","Nez","Nase","Nariz","Næse"],["Mouth","嘴/zuǐ","입/ip","口/kuchi","Mulut","Miệng","ปาก/paak","Bibig","Bouche","Mund","Boca","Mund"],["Tooth","牙齿/yáchǐ","이/i","歯/ha","Gigi","Răng","ฟัน/fan","Ngipin","Dent","Zahn","Diente","Tand"],["Hand","手/shǒu","손/son","手/te","Tangan","Bàn tay","มือ/mue","Kamay","Main","Hand","Mano","Hånd"],["Foot","脚/jiǎo","발/bal","足/ashi","Kaki","Bàn chân","เท้า/thao","Paa","Pied","Fuß","Pie","Fod"],["Leg","腿/tuǐ","다리/dari","脚全体/ashi zentai","Tungkai","Chân","ขา/khaa","Binti","Jambe","Bein","Pierna","Ben"],["Back","背/bèi","등/deung","背中/senaka","Punggung","Lưng","หลัง/lang","Likod","Dos","Rücken","Espalda","Ryg"],["Heart","心脏/xīnzàng","심장/simjang","心臓/shinzō","Jantung","Tim","หัวใจ/hua jai","Puso","Cœur","Herz","Corazón","Hjerte"],["Room","房间/fángjiān","방/bang","部屋/heya","Kamar","Phòng","ห้อง/hong","Kuwarto","Pièce","Zimmer","Habitación","Værelse"],["Kitchen","厨房/chúfáng","부엌/bueok","台所/daidokoro","Dapur","Nhà bếp","ห้องครัว/hong khrua","Kusina","Cuisine","Küche","Cocina","Køkken"],["Bathroom","卫生间/wèishēngjiān","화장실/hwajangsil","浴室/yokushitsu","Kamar mandi","Phòng tắm","ห้องน้ำ/hong naam","Banyo","Salle de bain","Badezimmer","Baño","Badeværelse"],["Door","门/mén","문/mun","ドア/doa","Pintu","Cửa ra vào","ประตู/pra tuu","Pinto","Porte","Tür","Puerta","Dør"],["Window","窗户/chuānghu","창문/changmun","窓/mado","Jendela","Cửa sổ","หน้าต่าง/naa taang","Bintana","Fenêtre","Fenster","Ventana","Vindue"],["Table","桌子/zhuōzi","탁자/takja","テーブル/tēburu","Meja","Bàn","โต๊ะ/to","Mesa","Table","Tisch","Mesa","Bord"],["Chair","椅子/yǐzi","의자/uija","椅子/isu","Kursi","Ghế","เก้าอี้/kao ii","Upuan","Chaise","Stuhl","Silla","Stol"],["Bed","床/chuáng","침대/chimdae","ベッド/beddo","Tempat tidur","Giường","เตียง/tiang","Kama","Lit","Bett","Cama","Seng"],["Lamp","灯/dēng","램프/raempeu","ランプ/ranpu","Lampu","Đèn","โคมไฟ/khom fai","Ilawan","Lampe","Lampe","Lámpara","Lampe"],["Key","钥匙/yàoshi","열쇠/yeolsoe","鍵/kagi","Kunci","Chìa khóa","กุญแจ/kun jae","Susi","Clé","Schlüssel","Llave","Nøgle"],["Cup","杯子/bēizi","컵/keop","カップ/kappu","Cangkir","Cốc","ถ้วย/thuai","Tasa","Tasse","Tasse","Taza","Kop"],["Plate","盘子/pánzi","접시/jeopsi","皿/sara","Piring","Đĩa","จาน/jaan","Plato","Assiette","Teller","Plato","Tallerken"],["Left","左边/zuǒbian","왼쪽/oenjjok","左/hidari","Kiri","Bên trái","ซ้าย/saai","Kaliwa","Gauche","Links","Izquierda","Venstre"],["Right","右边/yòubian","오른쪽/oreunjjok","右/migi","Kanan","Bên phải","ขวา/khwaa","Kanan","Droite","Rechts","Derecha","Højre"],["In front","前面/qiánmiàn","앞/ap","前/mae","Di depan","Phía trước","ข้างหน้า/khaang naa","Sa harap","Devant","Vorne","Delante","Foran"],["Behind","后面/hòumiàn","뒤/dwi","後ろ/ushiro","Di belakang","Phía sau","ข้างหลัง/khaang lang","Sa likod","Derrière","Hinten","Detrás","Bagved"],["Inside","里面/lǐmiàn","안/an","中/naka","Di dalam","Bên trong","ข้างใน/khaang nai","Sa loob","À l'intérieur","Drinnen","Dentro","Indenfor"],["Outside","外面/wàimiàn","밖/bak","外/soto","Di luar","Bên ngoài","ข้างนอก/khaang nok","Sa labas","À l'extérieur","Draußen","Fuera","Udenfor"],["Above","上面/shàngmiàn","위/wi","上/ue","Di atas","Bên trên","ข้างบน/khaang bon","Sa itaas","Au-dessus","Oben","Arriba","Ovenover"],["Below","下面/xiàmiàn","아래/arae","下/shita","Di bawah","Bên dưới","ข้างล่าง/khaang laang","Sa ibaba","En dessous","Unten","Abajo","Nedenunder"],["East","东/dōng","동쪽/dongjjok","東/higashi","Timur","Đông","ตะวันออก/tawan ok","Silangan","Est","Osten","Este","Øst"],["West","西/xī","서쪽/seojjok","西/nishi","Barat","Tây","ตะวันตก/tawan tok","Kanluran","Ouest","Westen","Oeste","Vest"],["South","南/nán","남쪽/namjjok","南/minami","Selatan","Nam","ใต้/tai","Timog","Sud","Süden","Sur","Syd"],["North","北/běi","북쪽/bukjjok","北/kita","Utara","Bắc","เหนือ/nuea","Hilaga","Nord","Norden","Norte","Nord"],["Station","车站/chēzhàn","역/yeok","駅/eki","Stasiun","Nhà ga","สถานี/sa thaa nii","Estasyon","Gare","Bahnhof","Estación","Station"],["Ticket","票/piào","표/pyo","切符/kippu","Tiket","Vé","ตั๋ว/tua","Tiket","Billet","Fahrkarte","Billete","Billet"],["Passport","护照/hùzhào","여권/yeogwon","パスポート/pasupōto","Paspor","Hộ chiếu","หนังสือเดินทาง/nang sue doen thaang","Pasaporte","Passeport","Reisepass","Pasaporte","Pas"],["Suitcase","行李箱/xínglixiāng","여행 가방/yeohaeng gabang","スーツケース/sūtsukēsu","Koper","Va li","กระเป๋าเดินทาง/krapao doen thaang","Maleta","Valise","Koffer","Maleta","Kuffert"],["Bus","公交车/gōngjiāochē","버스/beoseu","バス/basu","Bus","Xe buýt","รถเมล์/rot mee","Bus","Bus","Bus","Autobús","Bus"],["Taxi","出租车/chūzūchē","택시/taeksi","タクシー/takushī","Taksi","Taxi","แท็กซี่/thaek sii","Taksi","Taxi","Taxi","Taxi","Taxa"],["Road","路/lù","길/gil","道/michi","Jalan","Đường đi","ถนน/thanon","Kalsada","Route","Straße","Carretera","Vej"],["Bridge","桥/qiáo","다리/dari","橋/hashi","Jembatan","Cầu","สะพาน/saphaan","Tulay","Pont","Brücke","Puente","Bro"],["City","城市/chéngshì","도시/dosi","都市/toshi","Kota","Thành phố","เมือง/mueang","Lungsod","Ville","Stadt","Ciudad","By"],["Village","村庄/cūnzhuāng","마을/maeul","村/mura","Desa","Làng","หมู่บ้าน/muu baan","Nayon","Village","Dorf","Pueblo","Landsby"],["Beach","海滩/hǎitān","해변/haebyeon","浜辺/hamabe","Pantai","Bãi biển","ชายหาด/chaai haat","Dalampasigan","Plage","Strand","Playa","Strand"],["Island","岛/dǎo","섬/seom","島/shima","Pulau","Đảo","เกาะ/ko","Isla","Île","Insel","Isla","Ø"],["Big","大/dà","크다/keuda","大きい/ōkii","Besar","To","ใหญ่/yai","Malaki","Grand","Groß","Grande","Stor"],["Small","小/xiǎo","작다/jakda","小さい/chiisai","Kecil","Nhỏ","เล็ก/lek","Maliit","Petit","Klein","Pequeño","Lille"],["Long","长/cháng","길다/gilda","長い/nagai","Panjang","Dài","ยาว/yaao","Mahaba","Long","Lang","Largo","Lang"],["Short (length)","短/duǎn","짧다/jjalda","短い/mijikai","Pendek","Ngắn","สั้น/san","Maikli","Court","Kurz","Corto","Kort"],["Heavy","重/zhòng","무겁다/mugeopda","重い/omoi","Berat","Nặng","หนัก/nak","Mabigat","Lourd","Schwer","Pesado","Tung"],["Light (weight)","轻/qīng","가볍다/gabyeopda","軽い/karui","Ringan","Nhẹ","เบา/bao","Magaan","Léger","Leicht","Ligero","Let"],["Fast","快/kuài","빠르다/ppareuda","速い/hayai","Cepat","Nhanh","เร็ว/rew","Mabilis","Rapide","Schnell","Rápido","Hurtig"],["Slow","慢/màn","느리다/neurida","遅い/osoi","Lambat","Chậm","ช้า/chaa","Mabagal","Lent","Langsam","Lento","Langsom"],["Expensive","贵/guì","비싸다/bissada","値段が高い/nedan ga takai","Mahal","Đắt","แพง/phaeng","Mahal","Cher","Teuer","Caro","Dyr"],["Cheap","便宜/piányi","싸다/ssada","安い/yasui","Murah","Rẻ","ถูก/thuuk","Mura","Bon marché","Billig","Barato","Billig"],["New","新/xīn","새롭다/saeropda","新しい/atarashii","Baru","Mới","ใหม่/mai","Bago","Neuf","Neu","Nuevo","Ny"],["Old (object)","旧/jiù","낡다/nakda","古い/furui","Lama","Cũ","เก่า/kao","Luma","Vieux","Alt","Viejo","Gammel"],["Spring","春天/chūntiān","봄/bom","春/haru","Musim semi","Mùa xuân","ฤดูใบไม้ผลิ/rue duu bai mai phli","Tagsibol","Printemps","Frühling","Primavera","Forår"],["Summer","夏天/xiàtiān","여름/yeoreum","夏/natsu","Musim panas","Mùa hè","ฤดูร้อน/rue duu ron","Tag-init","Été","Sommer","Verano","Sommer"],["Autumn","秋天/qiūtiān","가을/gaeul","秋/aki","Musim gugur","Mùa thu","ฤดูใบไม้ร่วง/rue duu bai mai ruang","Taglagas","Automne","Herbst","Otoño","Efterår"],["Winter","冬天/dōngtiān","겨울/gyeoul","冬/fuyu","Musim dingin","Mùa đông","ฤดูหนาว/rue duu naao","Taglamig","Hiver","Winter","Invierno","Vinter"],["Snow","雪/xuě","눈/nun","雪/yuki","Salju","Tuyết","หิมะ/hima","Niyebe","Neige","Schnee","Nieve","Sne"],["Cloud","云/yún","구름/gureum","雲/kumo","Awan","Mây","เมฆ/mek","Ulap","Nuage","Wolke","Nube","Sky"],["Fog","雾/wù","안개/angae","霧/kiri","Kabut","Sương mù","หมอก/mok","Hamog na ulap","Brouillard","Nebel","Niebla","Tåge"],["Thunder","雷/léi","천둥/cheondung","雷鳴/raimei","Guntur","Sấm","ฟ้าร้อง/faa rong","Kulog","Tonnerre","Donner","Trueno","Torden"],["Lightning","闪电/shǎndiàn","번개/beongae","稲妻/inazuma","Kilat","Chớp","ฟ้าแลบ/faa laep","Kidlat","Éclair","Blitz","Relámpago","Lyn"],["Rainbow","彩虹/cǎihóng","무지개/mujigae","虹/niji","Pelangi","Cầu vồng","รุ้ง/rung","Bahaghari","Arc-en-ciel","Regenbogen","Arcoíris","Regnbue"],["Storm","暴风雨/bàofēngyǔ","폭풍/pokpung","嵐/arashi","Badai","Bão","พายุ/phayu","Bagyo","Tempête","Sturm","Tormenta","Storm"],["Ice","冰/bīng","얼음/eoreum","氷/kōri","Es","Nước đá","น้ำแข็ง/naam khaeng","Yelo","Glace","Eis","Hielo","Is"],["Breakfast","早饭/zǎofàn","아침 식사/achim siksa","朝食/chōshoku","Sarapan","Bữa sáng","อาหารเช้า/aahaan chao","Almusal","Petit-déjeuner","Frühstück","Desayuno","Morgenmad"],["Lunch","午饭/wǔfàn","점심 식사/jeomsim siksa","昼食/chūshoku","Makan siang","Bữa trưa","อาหารกลางวัน/aahaan klaang wan","Tanghalian","Déjeuner","Mittagessen","Almuerzo","Frokost"],["Dinner","晚饭/wǎnfàn","저녁 식사/jeonyeok siksa","夕食/yūshoku","Makan malam","Bữa tối","อาหารเย็น/aahaan yen","Hapunan","Dîner","Abendessen","Cena","Aftensmad"],["Soup","汤/tāng","국/guk","スープ/sūpu","Sup","Súp","ซุป/sup","Sopas","Soupe","Suppe","Sopa","Suppe"],["Noodles","面条/miàntiáo","국수/guksu","麺/men","Mi","Mì","ก๋วยเตี๋ยว/kuai tiao","Pansit","Nouilles","Nudeln","Fideos","Nudler"],["Vegetables","蔬菜/shūcài","채소/chaeso","野菜/yasai","Sayuran","Rau","ผัก/phak","Gulay","Légumes","Gemüse","Verduras","Grøntsager"],["Fruit","水果/shuǐguǒ","과일/gwail","果物/kudamono","Buah","Trái cây","ผลไม้/phonlamai","Prutas","Fruits","Obst","Fruta","Frugt"],["Cheese","奶酪/nǎilào","치즈/chijeu","チーズ/chīzu","Keju","Phô mai","ชีส/chiit","Keso","Fromage","Käse","Queso","Ost"],["Butter","黄油/huángyóu","버터/beoteo","バター/batā","Mentega","Bơ","เนย/noei","Mantikilya","Beurre","Butter","Mantequilla","Smør"],["Honey","蜂蜜/fēngmì","꿀/kkul","蜂蜜/hachimitsu","Madu","Mật ong","น้ำผึ้ง/naam phueng","Pulot","Miel","Honig","Miel","Honning"],["Juice","果汁/guǒzhī","주스/juseu","ジュース/jūsu","Jus","Nước ép","น้ำผลไม้/naam phonlamai","Katas","Jus","Saft","Zumo","Juice"],["Cake","蛋糕/dàngāo","케이크/keikeu","ケーキ/kēki","Kue","Bánh kem","เค้ก/khek","Keyk","Gâteau","Kuchen","Pastel","Kage"],["To come","来/lái","오다/oda","来る/kuru","Datang","Đến","มา/maa","Dumating","Venir","Kommen","Venir","At komme"],["To go","去/qù","가다/gada","行く/iku","Pergi","Đi","ไป/pai","Pumunta","Aller","Gehen","Ir","At tage af sted"],["To sit","坐/zuò","앉다/anda","座る/suwaru","Duduk","Ngồi","นั่ง/nang","Umupo","S'asseoir","Sich setzen","Sentarse","At sætte sig"],["To stand up","站起来/zhàn qǐlái","일어서다/ireoseoda","立つ/tatsu","Berdiri","Đứng lên","ยืนขึ้น/yuen khuen","Tumayo","Se lever","Aufstehen","Levantarse","At rejse sig"],["To wait","等/děng","기다리다/gidarida","待つ/matsu","Menunggu","Chờ","รอ/ro","Maghintay","Attendre","Warten","Esperar","At vente"],["To enter","进去/jìnqu","들어가다/deureogada","入る/hairu","Masuk","Vào","เข้า/khao","Pumasok","Entrer","Eintreten","Entrar","At gå ind"],["To leave","离开/líkāi","떠나다/tteonada","去る/saru","Meninggalkan","Rời đi","จากไป/jaak pai","Umalis","Partir","Weggehen","Marcharse","At forlade"],["To return","回来/huílai","돌아오다/doraoda","戻る/modoru","Kembali","Quay lại","กลับมา/klap maa","Bumalik","Revenir","Zurückkommen","Volver","At vende tilbage"],["To open","打开/dǎkāi","열다/yeolda","開ける/akeru","Membuka","Mở","เปิด/poet","Magbukas","Ouvrir","Öffnen","Abrir","At åbne"],["To close","关上/guānshàng","닫다/datda","閉める/shimeru","Menutup","Đóng","ปิด/pit","Magsara","Fermer","Schließen","Cerrar","At lukke"],["To bring","带来/dàilái","가져오다/gajyeooda","持ってくる/motte kuru","Membawa","Mang đến","นำมา/nam maa","Magdala","Apporter","Mitbringen","Traer","At bringe"],["To send","发送/fāsòng","보내다/bonaeda","送る/okuru","Mengirim","Gửi","ส่ง/song","Magpadala","Envoyer","Senden","Enviar","At sende"],["To ask","问/wèn","묻다/mutda","質問する/shitsumon suru","Bertanya","Hỏi","ถาม/thaam","Magtanong","Demander","Fragen","Preguntar","At spørge"],["To answer","回答/huídá","대답하다/daedaphada","答える/kotaeru","Menjawab","Trả lời","ตอบ/top","Sumagot","Répondre","Antworten","Responder","At svare"],["To explain","解释/jiěshì","설명하다/seolmyeonghada","説明する/setsumei suru","Menjelaskan","Giải thích","อธิบาย/athibaai","Magpaliwanag","Expliquer","Erklären","Explicar","At forklare"],["To understand","明白/míngbai","이해하다/ihaehada","理解する/rikai suru","Memahami","Hiểu","เข้าใจ/khao jai","Umintindi","Comprendre","Verstehen","Entender","At forstå"],["To remember","记得/jìde","기억하다/gieokhada","覚える/oboeru","Mengingat","Nhớ","จำ/jam","Makaalala","Se souvenir","Sich erinnern","Recordar","At huske"],["To forget","忘记/wàngjì","잊다/itda","忘れる/wasureru","Lupa","Quên","ลืม/luem","Makalimot","Oublier","Vergessen","Olvidar","At glemme"],["To learn","学习/xuéxí","배우다/baeuda","学ぶ/manabu","Belajar","Học","เรียน/rian","Matuto","Apprendre","Lernen","Aprender","At lære"],["To teach","教/jiāo","가르치다/gareuchida","教える/oshieru","Mengajar","Dạy","สอน/son","Magturo","Enseigner","Unterrichten","Enseñar","At undervise"],["To listen","听/tīng","듣다/deutda","聞く/kiku","Mendengarkan","Lắng nghe","ฟัง/fang","Makinig","Écouter","Zuhören","Escuchar","At lytte"],["To speak","说话/shuōhuà","말하다/malhada","話す/hanasu","Berbicara","Nói","พูด/phuut","Magsalita","Parler","Sprechen","Hablar","At tale"],["To translate","翻译/fānyì","번역하다/beonyeokhada","翻訳する/hon'yaku suru","Menerjemahkan","Dịch","แปล/plae","Magsalin","Traduire","Übersetzen","Traducir","At oversætte"],["To introduce","介绍/jièshào","소개하다/sogaehada","紹介する/shōkai suru","Memperkenalkan","Giới thiệu","แนะนำ/nae nam","Magpakilala","Présenter","Vorstellen","Presentar","At præsentere"],["Happy","高兴/gāoxìng","행복하다/haengbokhada","嬉しい/ureshii","Senang","Vui","ดีใจ/dii jai","Masaya","Heureux","Glücklich","Feliz","Glad"],["Sad","难过/nánguò","슬프다/seulpeuda","悲しい/kanashii","Sedih","Buồn","เศร้า/sao","Malungkot","Triste","Traurig","Triste","Ked af det"],["Angry","生气/shēngqì","화나다/hwanada","怒っている/okotte iru","Marah","Tức giận","โกรธ/krot","Galit","En colère","Wütend","Enfadado","Vred"],["Afraid","害怕/hàipà","무섭다/museopda","怖い/kowai","Takut","Sợ","กลัว/klua","Takot","Effrayé","Ängstlich","Asustado","Bange"],["Tired","累/lèi","피곤하다/pigonhada","疲れた/tsukareta","Lelah","Mệt","เหนื่อย/nueai","Pagod","Fatigué","Müde","Cansado","Træt"],["Hungry","饿/è","배고프다/baegopeuda","お腹がすいた/onaka ga suita","Lapar","Đói","หิว/hiu","Gutom","Affamé","Hungrig","Hambriento","Sulten"],["Thirsty","渴/kě","목마르다/mongmareuda","喉が渇いた/nodo ga kawaita","Haus","Khát","กระหายน้ำ/krahaai naam","Uhaw","Assoiffé","Durstig","Sediento","Tørstig"],["Busy","忙/máng","바쁘다/bappeuda","忙しい/isogashii","Sibuk","Bận","ยุ่ง/yung","Abala","Occupé","Beschäftigt","Ocupado","Travl"],["Nervous","紧张/jǐnzhāng","긴장하다/ginjanghada","緊張している/kinchō shite iru","Gugup","Hồi hộp","ประหม่า/pramaa","Kinakabahan","Nerveux","Nervös","Nervioso","Nervøs"],["Excited","兴奋/xīngfèn","신나다/sinnada","わくわくする/wakuwaku suru","Bersemangat","Phấn khích","ตื่นเต้น/tuen ten","Sabik","Enthousiaste","Aufgeregt","Entusiasmado","Spændt"],["Lonely","孤独/gūdú","외롭다/oeropda","寂しい/sabishii","Kesepian","Cô đơn","เหงา/ngao","Nag-iisa","Seul","Einsam","Solitario","Ensom"],["Surprised","吃惊/chījīng","놀라다/nollada","驚いた/odoroita","Terkejut","Ngạc nhiên","ประหลาดใจ/pralaat jai","Nagulat","Surpris","Überrascht","Sorprendido","Overrasket"],["Meeting","会议/huìyì","회의/hoeui","会議/kaigi","Rapat","Cuộc họp","การประชุม/kaan prachum","Pulong","Réunion","Besprechung","Reunión","Møde"],["Office","办公室/bàngōngshì","사무실/samusil","事務所/jimusho","Kantor","Văn phòng","สำนักงาน/samnak ngaan","Opisina","Bureau","Büro","Oficina","Kontor"],["Company","公司/gōngsī","회사/hoesa","会社/kaisha","Perusahaan","Công ty","บริษัท/borisat","Kompanya","Entreprise","Firma","Empresa","Virksomhed"],["Colleague","同事/tóngshì","동료/dongnyo","同僚/dōryō","Rekan kerja","Đồng nghiệp","เพื่อนร่วมงาน/phuean ruam ngaan","Katrabaho","Collègue","Kollege","Compañero de trabajo","Kollega"],["Manager","经理/jīnglǐ","관리자/gwallija","管理者/kanrisha","Manajer","Quản lý","ผู้จัดการ/phuu jat kaan","Tagapamahala","Responsable","Manager","Gerente","Leder"],["Customer","客户/kèhù","고객/gogaek","顧客/kokyaku","Pelanggan","Khách hàng","ลูกค้า/luuk khaa","Kostumer","Client","Kunde","Cliente","Kunde"],["Salary","工资/gōngzī","월급/wolgeup","給料/kyūryō","Gaji","Lương","เงินเดือน/ngoen duean","Suweldo","Salaire","Gehalt","Sueldo","Løn"],["Contract","合同/hétong","계약/gyeyak","契約/keiyaku","Kontrak","Hợp đồng","สัญญา/sanyaa","Kontrata","Contrat","Vertrag","Contrato","Kontrakt"],["Project","项目/xiàngmù","프로젝트/peurojekteu","プロジェクト/purojekuto","Proyek","Dự án","โครงการ/khrong kaan","Proyekto","Projet","Projekt","Proyecto","Projekt"],["Deadline","截止日期/jiézhǐ rìqī","마감일/magamil","締め切り/shimekiri","Tenggat waktu","Hạn chót","กำหนดส่ง/kamnot song","Takdang araw","Date limite","Frist","Fecha límite","Tidsfrist"],["Interview (job)","面试/miànshì","면접/myeonjeop","面接/mensetsu","Wawancara kerja","Phỏng vấn","สัมภาษณ์งาน/samphaat ngaan","Panayam sa trabaho","Entretien d'embauche","Vorstellungsgespräch","Entrevista de trabajo","Jobsamtale"],["Experience","经验/jīngyàn","경험/gyeongheom","経験/keiken","Pengalaman","Kinh nghiệm","ประสบการณ์/prasopkaan","Karanasan","Expérience","Erfahrung","Experiencia","Erfaring"],["Society","社会/shèhuì","사회/sahoe","社会/shakai","Masyarakat","Xã hội","สังคม/sangkhom","Lipunan","Société","Gesellschaft","Sociedad","Samfund"],["Culture","文化/wénhuà","문화/munhwa","文化/bunka","Budaya","Văn hóa","วัฒนธรรม/watthanatham","Kultura","Culture","Kultur","Cultura","Kultur"],["History","历史/lìshǐ","역사/yeoksa","歴史/rekishi","Sejarah","Lịch sử","ประวัติศาสตร์/prawattisaat","Kasaysayan","Histoire","Geschichte","Historia","Historie"],["Economy","经济/jīngjì","경제/gyeongje","経済/keizai","Ekonomi","Kinh tế","เศรษฐกิจ/setthakit","Ekonomiya","Économie","Wirtschaft","Economía","Økonomi"],["Education","教育/jiàoyù","교육/gyoyuk","教育/kyōiku","Pendidikan","Giáo dục","การศึกษา/kaan sueksaa","Edukasyon","Éducation","Bildung","Educación","Uddannelse"],["Science","科学/kēxué","과학/gwahak","科学/kagaku","Ilmu pengetahuan","Khoa học","วิทยาศาสตร์/witthayaasaat","Agham","Science","Wissenschaft","Ciencia","Videnskab"],["Technology","技术/jìshù","기술/gisul","技術/gijutsu","Teknologi","Công nghệ","เทคโนโลยี/theknoloyii","Teknolohiya","Technologie","Technologie","Tecnología","Teknologi"],["Environment","环境/huánjìng","환경/hwangyeong","環境/kankyō","Lingkungan","Môi trường","สิ่งแวดล้อม/sing waet lom","Kapaligiran","Environnement","Umwelt","Medio ambiente","Miljø"],["Government","政府/zhèngfǔ","정부/jeongbu","政府/seifu","Pemerintah","Chính phủ","รัฐบาล/ratthabaan","Pamahalaan","Gouvernement","Regierung","Gobierno","Regering"],["Law","法律/fǎlǜ","법/beop","法律/hōritsu","Hukum","Pháp luật","กฎหมาย/kotmaai","Batas","Loi","Gesetz","Ley","Lov"],["Freedom","自由/zìyóu","자유/jayu","自由/jiyū","Kebebasan","Tự do","เสรีภาพ/seriiphaap","Kalayaan","Liberté","Freiheit","Libertad","Frihed"],["Responsibility","责任/zérèn","책임/chaegim","責任/sekinin","Tanggung jawab","Trách nhiệm","ความรับผิดชอบ/khwaam rap phit chop","Pananagutan","Responsabilité","Verantwortung","Responsabilidad","Ansvar"],["Reason","原因/yuányīn","이유/iyu","理由/riyū","Alasan","Lý do","เหตุผล/heet phon","Dahilan","Raison","Grund","Razón","Årsag"],["Result","结果/jiéguǒ","결과/gyeolgwa","結果/kekka","Hasil","Kết quả","ผลลัพธ์/phon lap","Resulta","Résultat","Ergebnis","Resultado","Resultat"],["Solution","解决办法/jiějué bànfǎ","해결책/haegyeolchaek","解決策/kaiketsusaku","Solusi","Giải pháp","ทางแก้/thang kae","Solusyon","Solution","Lösung","Solución","Løsning"],["Problem","问题/wèntí","문제/munje","問題/mondai","Masalah","Vấn đề","ปัญหา/panhaa","Problema","Problème","Problem","Problema","Problem"],["Possibility","可能性/kěnéngxìng","가능성/ganeungseong","可能性/kanōsei","Kemungkinan","Khả năng","ความเป็นไปได้/khwaam pen pai dai","Posibilidad","Possibilité","Möglichkeit","Posibilidad","Mulighed"],["Opportunity","机会/jīhuì","기회/gihoe","機会/kikai","Kesempatan","Cơ hội","โอกาส/okaat","Pagkakataon","Occasion","Gelegenheit","Oportunidad","Chance"],["Decision","决定/juédìng","결정/gyeoljeong","決定/kettei","Keputusan","Quyết định","การตัดสินใจ/kaan tat sin jai","Desisyon","Décision","Entscheidung","Decisión","Beslutning"],["Choice","选择/xuǎnzé","선택/seontaek","選択/sentaku","Pilihan","Lựa chọn","ทางเลือก/thaang lueak","Pagpipilian","Choix","Wahl","Elección","Valg"],["Opinion","意见/yìjiàn","의견/uigyeon","意見/iken","Pendapat","Ý kiến","ความคิดเห็น/khwaam khit hen","Opinyon","Avis","Meinung","Opinión","Mening"],["Difference","区别/qūbié","차이/chai","違い/chigai","Perbedaan","Sự khác biệt","ความแตกต่าง/khwaam taek taang","Pagkakaiba","Différence","Unterschied","Diferencia","Forskel"],["Goal","目标/mùbiāo","목표/mokpyo","目標/mokuhyō","Tujuan","Mục tiêu","เป้าหมาย/pao maai","Layunin","Objectif","Ziel","Objetivo","Mål"],["Method","方法/fāngfǎ","방법/bangbeop","方法/hōhō","Metode","Phương pháp","วิธีการ/withii kaan","Paraan","Méthode","Methode","Método","Metode"],["To compare","比较/bǐjiào","비교하다/bigyohada","比較する/hikaku suru","Membandingkan","So sánh","เปรียบเทียบ/priap thiap","Maghambing","Comparer","Vergleichen","Comparar","At sammenligne"],["To consider","考虑/kǎolǜ","고려하다/goryeohada","検討する/kentō suru","Mempertimbangkan","Cân nhắc","พิจารณา/phijaaranaa","Isaalang-alang","Envisager","Erwägen","Considerar","At overveje"],["To analyze","分析/fēnxī","분석하다/bunseokhada","分析する/bunseki suru","Menganalisis","Phân tích","วิเคราะห์/wikhro","Magsuri","Analyser","Analysieren","Analizar","At analysere"],["To prove","证明/zhèngmíng","증명하다/jeungmyeonghada","証明する/shōmei suru","Membuktikan","Chứng minh","พิสูจน์/phisuuut","Patunayan","Prouver","Beweisen","Demostrar","At bevise"],["To doubt","怀疑/huáiyí","의심하다/uisimhada","疑う/utagau","Meragukan","Nghi ngờ","สงสัย/song sai","Magduda","Douter","Zweifeln","Dudar","At tvivle"],["To believe","相信/xiāngxìn","믿다/mitda","信じる/shinjiru","Percaya","Tin tưởng","เชื่อ/chuea","Maniwala","Croire","Glauben","Creer","At tro"],["To imagine","想象/xiǎngxiàng","상상하다/sangsanghada","想像する/sōzō suru","Membayangkan","Tưởng tượng","จินตนาการ/jintanaakaan","Mag-imagine","Imaginer","Sich vorstellen","Imaginar","At forestille sig"],["To predict","预测/yùcè","예측하다/yecheukhada","予測する/yosoku suru","Memprediksi","Dự đoán","คาดการณ์/khaat kaan","Hulaan","Prédire","Vorhersagen","Predecir","At forudsige"],["To discover","发现/fāxiàn","발견하다/balgyeonhada","発見する/hakken suru","Menemukan","Phát hiện","ค้นพบ/khon phop","Matuklasan","Découvrir","Entdecken","Descubrir","At opdage"],["To research","研究/yánjiū","연구하다/yeonguhada","研究する/kenkyū suru","Meneliti","Nghiên cứu","วิจัย/wijai","Magsaliksik","Faire des recherches","Forschen","Investigar","At forske"],["To judge","判断/pànduàn","판단하다/pandanhada","判断する/handan suru","Menilai","Phán xét","ตัดสิน/tat sin","Humusga","Juger","Beurteilen","Juzgar","At bedømme"],["To summarize","总结/zǒngjié","요약하다/yoyakhada","要約する/yōyaku suru","Merangkum","Tóm tắt","สรุป/sarup","Magbuod","Résumer","Zusammenfassen","Resumir","At opsummere"],["To support","支持/zhīchí","지지하다/jijihada","支持する/shiji suru","Mendukung","Ủng hộ","สนับสนุน/sanapsanun","Sumuporta","Soutenir","Unterstützen","Apoyar","At støtte"],["To oppose","反对/fǎnduì","반대하다/bandaehada","反対する/hantai suru","Menentang","Phản đối","คัดค้าน/khat khaan","Tumutol","S'opposer","Sich widersetzen","Oponerse","At modsætte sig"],["To cooperate","合作/hézuò","협력하다/hyeomnyeokhada","協力する/kyōryoku suru","Bekerja sama","Hợp tác","ร่วมมือ/ruam mue","Makipagtulungan","Coopérer","Zusammenarbeiten","Cooperar","At samarbejde"],["To agree","同意/tóngyì","동의하다/donguihada","賛成する/sansei suru","Setuju","Đồng ý","เห็นด้วย/hen duai","Sumang-ayon","Être d'accord","Zustimmen","Estar de acuerdo","At være enig"],["To refuse","拒绝/jùjué","거절하다/geojeolhada","断る/kotowaru","Menolak","Từ chối","ปฏิเสธ/patiseet","Tumanggi","Refuser","Ablehnen","Rechazar","At afvise"],["To accept","接受/jiēshòu","받아들이다/badadeurida","受け入れる/ukeireru","Menerima","Chấp nhận","ยอมรับ/yom rap","Tanggapin","Accepter","Akzeptieren","Aceptar","At acceptere"],["To encourage","鼓励/gǔlì","격려하다/gyeongnyeohada","励ます/hagemasu","Menyemangati","Khuyến khích","ให้กำลังใจ/hai kamlang jai","Hikayatin","Encourager","Ermutigen","Animar","At opmuntre"],["To criticize","批评/pīpíng","비판하다/bipanhada","批判する/hihan suru","Mengkritik","Phê bình","วิจารณ์/wijaan","Pumuna","Critiquer","Kritisieren","Criticar","At kritisere"],["To forgive","原谅/yuánliàng","용서하다/yongseohada","許す/yurusu","Memaafkan","Tha thứ","ให้อภัย/hai aphai","Magpatawad","Pardonner","Verzeihen","Perdonar","At tilgive"],["To respect","尊重/zūnzhòng","존중하다/jonjung hada","尊重する/sonchō suru","Menghormati","Tôn trọng","เคารพ/khao rop","Gumalang","Respecter","Respektieren","Respetar","At respektere"],["To protect","保护/bǎohù","보호하다/bohohada","守る/mamoru","Melindungi","Bảo vệ","ปกป้อง/pok pong","Protektahan","Protéger","Schützen","Proteger","At beskytte"],["To trust","信任/xìnrèn","신뢰하다/silloehada","信頼する/shinrai suru","Memercayai","Tin cậy","ไว้วางใจ/wai waang jai","Magtiwala","Faire confiance","Vertrauen","Confiar","At stole på"],["To increase","增加/zēngjiā","늘리다/neullida","増やす/fuyasu","Menambah","Tăng","เพิ่ม/phoem","Dagdagan","Augmenter","Erhöhen","Aumentar","At øge"],["To reduce","减少/jiǎnshǎo","줄이다/jurida","減らす/herasu","Mengurangi","Giảm","ลด/lot","Bawasan","Réduire","Verringern","Reducir","At reducere"],["To improve","改善/gǎishàn","개선하다/gaeseonhada","改善する/kaizen suru","Memperbaiki","Cải thiện","ปรับปรุง/prap prung","Pagbutihin","Améliorer","Verbessern","Mejorar","At forbedre"],["To develop","发展/fāzhǎn","발전시키다/baljeonsikida","発展させる/hatten saseru","Mengembangkan","Phát triển","พัฒนา/phatthanaa","Paunlarin","Développer","Entwickeln","Desarrollar","At udvikle"],["To maintain","维持/wéichí","유지하다/yujihada","維持する/iji suru","Mempertahankan","Duy trì","รักษาไว้/raksaa wai","Panatilihin","Maintenir","Aufrechterhalten","Mantener","At opretholde"],["To replace","代替/dàitì","교체하다/gyochehada","取り替える/torikaeru","Mengganti","Thay thế","แทนที่/thaen thii","Palitan","Remplacer","Ersetzen","Reemplazar","At erstatte"],["To adapt","适应/shìyìng","적응하다/jeogeunghada","適応する/tekiō suru","Menyesuaikan diri","Thích nghi","ปรับตัว/prap tua","Makibagay","S'adapter","Sich anpassen","Adaptarse","At tilpasse sig"],["To avoid","避免/bìmiǎn","피하다/pihada","避ける/sakeru","Menghindari","Tránh","หลีกเลี่ยง/liik liang","Iwasan","Éviter","Vermeiden","Evitar","At undgå"],["To overcome","克服/kèfú","극복하다/geukbokhada","乗り越える/norikoeru","Mengatasi","Vượt qua","เอาชนะ/ao chana","Mapagtagumpayan","Surmonter","Überwinden","Superar","At overvinde"],["To achieve","实现/shíxiàn","달성하다/dalseonghada","達成する/tassei suru","Mencapai","Đạt được","บรรลุ/banlu","Makamit","Atteindre","Erreichen","Lograr","At opnå"],["To postpone","推迟/tuīchí","미루다/miruda","延期する/enki suru","Menunda","Hoãn","เลื่อนออกไป/luean ok pai","Ipagpaliban","Reporter","Verschieben","Aplazar","At udsætte"],["To cancel","取消/qǔxiāo","취소하다/chwisohada","取り消す/torikesu","Membatalkan","Hủy bỏ","ยกเลิก/yok loek","Kanselahin","Annuler","Absagen","Cancelar","At aflyse"],["Necessary","必要的/bìyào de","필요하다/piryohada","必要な/hitsuyō na","Perlu","Cần thiết","จำเป็น/jam pen","Kailangan","Nécessaire","Notwendig","Necesario","Nødvendig"],["Possible","可能的/kěnéng de","가능하다/ganeunghada","可能な/kanō na","Mungkin","Có thể","เป็นไปได้/pen pai dai","Posible","Possible","Möglich","Posible","Mulig"],["Impossible","不可能的/bù kěnéng de","불가능하다/bulganeunghada","不可能な/fukanō na","Mustahil","Không thể","เป็นไปไม่ได้/pen pai mai dai","Imposible","Impossible","Unmöglich","Imposible","Umulig"],["Accurate","准确的/zhǔnquè de","정확하다/jeonghwakhada","正確な/seikaku na","Akurat","Chính xác","แม่นยำ/maen yam","Tumpak","Précis","Genau","Preciso","Præcis"],["Effective","有效的/yǒuxiào de","효과적이다/hyogwajeogida","効果的な/kōkateki na","Efektif","Hiệu quả","ได้ผล/dai phon","Mabisa","Efficace","Wirksam","Eficaz","Effektiv"],["Reliable","可靠的/kěkào de","믿을 만하다/mideul manhada","信頼できる/shinrai dekiru","Dapat diandalkan","Đáng tin cậy","เชื่อถือได้/chuea thue dai","Maaasahan","Fiable","Zuverlässig","Fiable","Pålidelig"],["Complicated","复杂的/fùzá de","복잡하다/bokjaphada","複雑な/fukuzatsu na","Rumit","Phức tạp","ซับซ้อน/sap son","Masalimuot","Compliqué","Kompliziert","Complicado","Kompliceret"],["Independent","独立的/dúlì de","독립적이다/dongnipjeogida","独立した/dokuritsu shita","Mandiri","Độc lập","เป็นอิสระ/pen itsara","Malaya","Indépendant","Unabhängig","Independiente","Uafhængig"],["Fair","公平的/gōngpíng de","공평하다/gongpyeonghada","公平な/kōhei na","Adil","Công bằng","ยุติธรรม/yuttitham","Patas","Équitable","Gerecht","Justo","Retfærdig"],["Serious","严重的/yánzhòng de","심각하다/simgakhada","深刻な/shinkoku na","Serius","Nghiêm trọng","ร้ายแรง/raai raeng","Seryoso","Grave","Ernst","Grave","Alvorlig"],["Obvious","明显的/míngxiǎn de","분명하다/bunmyeonghada","明らかな/akiraka na","Jelas","Rõ ràng","ชัดเจน/chat jen","Halata","Évident","Offensichtlich","Evidente","Indlysende"],["Valuable","有价值的/yǒu jiàzhí de","가치 있다/gachi itda","価値のある/kachi no aru","Berharga","Có giá trị","มีค่า/mii khaa","Mahalaga","Précieux","Wertvoll","Valioso","Værdifuld"]];
 // Low-resolution scenery is rendered at the screen's aspect ratio.
 function landscape(){
  const c=document.querySelector('#sky'),g=c.getContext('2d');
@@ -381,7 +343,7 @@ function landscape(){
   g.restore()
  }
 }
-function sprite(blue){
+function sprite(blue,pose="idle"){
  const palette={x:'#221739',o:blue?'#757bef':'#ff8a36',a:blue?'#acbdff':'#ffbf57',t:blue?'#4647a6':'#ce4930',p:'#ff8295',w:'#fff4dc',s:'#f6c6ab',r:blue?'#18c7dc':'#f32c54',d:blue?'#247bbd':'#ac1d48',h:blue?'#80fbfd':'#ff7880'};
  const rows=[
  '         xxx          xxx',
@@ -412,9 +374,32 @@ function sprite(blue){
  '    xxxxxxx      xxxxxx'];
  const c=document.createElement('canvas');c.width=30;c.height=26;const g=c.getContext('2d');
  rows.forEach((line,y)=>[...line].forEach((key,x)=>{if(palette[key]){g.fillStyle=palette[key];g.fillRect(x,y,1,1)}}));
+ const draw=(x,y,w,h,k)=>{g.fillStyle=palette[k];g.fillRect(x,y,w,h)};
+ if(pose!=='idle'){
+  for(let x of [14,22]){
+   draw(x-2,8,5,3,'a');draw(x-1,10,3,1,'w');
+   if(['joy','cheer','crown'].includes(pose)){
+    draw(x-1,9,3,1,'x');draw(x,8,1,1,'x')
+   }else if(pose==='ouch'){
+    draw(x-1,8,1,3,'x');draw(x,9,1,1,'x');draw(x+1,8,1,3,'x')
+   }else if(pose==='sad'){draw(x-2,9,4,1,'x');g.fillStyle='#72ddff';g.fillRect(x,10,1,3)}
+   else {draw(x-1,8,2,3,'x');draw(x,8,1,1,'w')}
+  }
+  if(['joy','crown','cheer'].includes(pose)){
+   draw(16,11,5,2,'x');draw(17,12,3,1,'p');
+   draw(23,14,6,5,'x');draw(24,13,5,5,'x');draw(25,14,3,3,'w');draw(26,15,1,1,'p')
+  }
+  if(pose==='dash'||pose==='ready'){
+   draw(21,17,9,4,'x');draw(22,18,7,2,'w');draw(25,18,2,1,'p');draw(11,7,3,1,'x');draw(23,7,3,1,'x')
+  }
+  if(pose==='crown'){
+   g.fillStyle='#ffdc39';g.fillRect(12,2,10,2);for(let x of [12,16,20])g.fillRect(x,0,2,3);draw(16,2,2,1,'r')
+  }
+ }
  return c.toDataURL()
 }
 const cats=[sprite(false),sprite(true)];
+const catPoses=[0,1].map(i=>Object.fromEntries(['dash','ready','joy','ouch','sad','crown','cheer'].map(p=>[p,sprite(i,p)])));
 function logo(){
  const chars={W:[99,99,99,107,107,127,119,99],O:[62,127,99,99,99,99,127,62],R:[126,127,99,127,126,108,102,99],D:[124,126,103,99,99,103,126,124],U:[99,99,99,99,99,99,127,62],S:[63,127,96,126,63,3,127,126],H:[99,99,99,127,127,99,99,99]};
  const c=document.createElement('canvas');c.width=154;c.height=29;
@@ -462,7 +447,7 @@ class Relay{
   const hash=s=>crypto.subtle.digest('SHA-256',enc.encode(s));
   this.key=await crypto.subtle.importKey('raw',await hash('key-v2/'+code),'AES-GCM',false,['encrypt','decrypt']);
   if(this.closed)return;
-  this.topic='wordrush/duel-2/'+Array.from(new Uint8Array(await hash('topic-v2/'+code)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
+  this.topic='wordrush/duel-21/'+Array.from(new Uint8Array(await hash('topic-v2/'+code)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
   this.sockets=new Set;
   for(let url of ['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']) this.connect(url);
   this.ping=setInterval(()=>{for(let ws of this.connections)if(ws.readyState===1)ws.send(packet(192,[]))},14000);
@@ -481,7 +466,7 @@ class Relay{
     const b=d.subarray(p,p+n);p+=n;
     if(type===2&&b[1]===0)ws.send(packet(130,[0,1,...field(this.topic),0]));
     if(type===9&&b[2]===0){this.connections.add(ws);this.onStatus(true)}
-    if(type===3&&b.length<5000)this.receive(b.slice(2+256*b[0]+b[1]));
+    if(type===3&&b.length<60000)this.receive(b.slice(2+256*b[0]+b[1]));
    }
   };
   ws.onclose=()=>{clearTimeout(timer);this.connections.delete(ws);this.sockets.delete(ws);
@@ -529,30 +514,32 @@ function flag(n){
  bar(0,24,white)+'<circle cx="18" cy="12" r="7.3" fill="#de1945"/>',
  bar(0,12,red)+bar(12,12,white),bar(0,24,red)+star(18,12,9),
  bar(0,24,red)+bar(4,16,white)+bar(8,8,'#2b2b6c'),
- bar(0,12,blue)+bar(12,12,red)+'<path fill="white" d="M0 0L19 12 0 24z"/><circle cx="7" cy="12" r="3" fill="#ffd52b"/>'+star(2,4,1.4)+star(2,20,1.4)+star(14,12,1.4)
+ bar(0,12,blue)+bar(12,12,red)+'<path fill="white" d="M0 0L19 12 0 24z"/><circle cx="7" cy="12" r="3" fill="#ffd52b"/>'+star(2,4,1.4)+star(2,20,1.4)+star(14,12,1.4),
+ bar(0,24,white)+'<path fill="#224db2" d="M0 0h12v24H0z"/><path fill="#ef3649" d="M24 0h12v24H24z"/>',
+ bar(0,8,'#161329')+bar(8,8,red)+bar(16,8,'#ffcb31'),
+ bar(0,24,'#c71d35')+bar(6,12,'#ffc635')+'<path fill="#c71d35" d="M9 10h5v4l-2.5 2L9 14z"/>',
+ bar(0,24,'#de123c')+bar(10,4,white)+'<path fill="white" d="M10 0h4v24h-4z"/>'
  ][n]+'</svg>'
 }
 const escapeText=s=>String(s).replace(/[&<>"']/g,v=>'&#'+v.charCodeAt(0)+';');
 let audio,sound=true,toastTimer;
 function beep(freq=520,d=.09,delay=0){
- if(!sound)return;
+ if(!sound||!volume.fx)return;
  try{
   audio??=new AudioContext();if(audio.state==='suspended')audio.resume();
   const o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime+delay;
-  o.type='square';o.frequency.value=freq;v.gain.setValueAtTime(.035,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+d)
+  o.type='square';o.frequency.value=freq;v.gain.setValueAtTime(.035*volume.fx,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+d)
  }catch{}
 }
 function toast(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTimer=setTimeout(()=>$('#toast').textContent='',3200)}
 function showDialog(html){popup.innerHTML=html+'<button class="btn gold" onclick="popup.close()">Got it</button>';popup.showModal()}
-$('#info').onclick=()=>showDialog('<h2>How to play</h2><p>Create a room and share your invite. Both players pick a translation before the timer runs out.</p><p>Tap an answer or press 1–4. A correct answer earns 100 points, plus up to 50 for speed. Wrong answers and timeouts earn zero.</p><p>Most points wins. Review your words after the duel or face the practice bot any time.</p><p class="mini">Keep both tabs open. Use a nickname and only share your code with your opponent.</p>');
+
 $('#sound').innerHTML=icon('sound');$('#full').innerHTML=icon('full');
-$('#sound').onclick=()=>{sound=!sound;$('#sound').innerHTML=icon(sound?'sound':'mute');beep()};
+
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Fullscreen is unavailable in this browser.')}};
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#fighters').innerHTML=cats.map((c,i)=>'<div class="fighter '+(i?'b':'a')+'"><img alt="" src="'+c+'"></div>').join('');
-function animate(i,ok){
- let f=$(i?'.fighter.b':'.fighter.a');f.classList.add(ok?'jump':'miss');setTimeout(()=>f.classList.remove('jump','miss'),550)
-}
+
 let nickname='';try{nickname=localStorage.getItem('wr-name')||''}catch{}
 const back='<button class="back" type="button" onclick="home()">Main menu</button>';
 function home(){
@@ -562,12 +549,13 @@ function home(){
  <div class="stack"><button class="btn gold" onclick="setup('host')">${icon('plus')}Create room</button>
  <button class="btn" onclick="setup('guest')">${icon('join')}Join room</button>
  <button class="btn purple" onclick="setup('bot')">${icon('bot')}Practice</button></div>
+ <button class="progressBtn" onclick="progressDialog()"><span>★</span> Word mastery <b>${masteredTotal()}</b></button>
  <div class="strip" aria-label="Create a room by language">${languages.map((l,i)=>`<button aria-label="${l}" onclick="setup('host',${i})">${flag(i)}</button>`).join('')}</div></section>`
 }
 
 ;
 // The audio lives alongside index.html. No network service is needed to pronounce a word.
-const clips=new Map(), narrator=7;
+const clips=new Map(), narrator=languages.length;
 let currentVoice=null, voiceToken=0;
 function audioUrl(l,w){return 'audio/'+(l===narrator?'announcer':codes[l])+'/'+w+'.mp3'}
 function warm(l,w){
@@ -588,39 +576,30 @@ function speak(l,w,slow=false,manual=true){
  silence();
  const token=voiceToken;
  const clip=warm(l,w);currentVoice=clip;
- clip.currentTime=0;clip.volume=l===narrator?.72:1;
+ if(manual&&volume.word===0)toast('Pronunciation muted in audio settings');
+ clip.currentTime=0;clip.volume=l===narrator?volume.voice:volume.word;
  clip.preservesPitch=true;clip.playbackRate=slow?.75:1;
  clip.play()?.catch(e=>{
   if(token!==voiceToken||e.name==='AbortError'||l===narrator)return;
   toast(e.name==='NotAllowedError'?'Tap the speaker to hear the word.':'Couldn’t load the recording. Check the audio folder.')
  })
 }
-function announce(i){if(sound)speak(narrator,i,false,false)}
+function announce(i){if(sound&&volume.voice)speak(narrator,i,false,false)}
 function playWord(l,w,slow){
  speak(l,w,slow)
 }
 function soundButtons(l,w,large=false){
  return `<div class="soundPair${large?' large':''}"><button type="button" class="hear" aria-label="Play pronunciation" onclick="playWord(${l},${w},false)">${icon('sound')}${large?' Replay':''}</button><button type="button" class="hear slow" aria-label="Play slowly" onclick="playWord(${l},${w},true)">0.75×</button></div>`
 }
-$('#sound').onclick=()=>{
- sound=!sound;$('#sound').innerHTML=icon(sound?'sound':'mute');if(!sound&&phase!=='play')silence();
- if(sound)beep();toast(sound?'Sound on':'Effects and announcer off · Word audio still available')
-};
-$('#info').onclick=()=>showDialog(`<h2>How to play</h2>
-<p>Choose a mode and share your room link. Pick a translation with a tap or keys 1–4. A correct answer earns 100 points and up to 50 more for speed.</p>
-<p><b>Listening</b> lets you replay the word at full or slow speed. <b>Memory</b> gives both players a minute to study the same ten words. <b>Survival</b> costs one heart per miss or timeout. When a cat runs out of hearts, the other wins. Points break ties.</p>
-<p>Missed words can return. Keep the tab open to keep your room and win tally. The speaker toggle controls music cues and commentary. Word playback stays available.</p>
-<p class="mini">AI voices by ElevenLabs · Use a nickname and share your room code only with your friend.</p>`);
-
 
 ;
 const types={
  classic:['Classic','Race to translate before the clock runs out.','✦'],
  listen:['Listening','Hear the word and pick its meaning. Replay at full or slow speed.','♫'],
  memory:['Memory','Study the same 10 words for 60 seconds, then race to remember them.','▤'],
- survival:['Survival','Five hearts each. A wrong answer or timeout costs a heart.','♥']
+ survival:['Survival','Lose a heart on a miss. The clock speeds up every 5 rounds.','♥']
 };
-const standard={m:'classic',l:-1,n:10,t:10,d:0,h:true};
+const standard={m:'classic',l:-1,n:10,t:10,d:0,h:true,level:0,best:1,hear:false};
 const emojis=['🔥','😂','😱','👏'];
 let editRoom=false;
 function choices(list,current){
@@ -635,9 +614,11 @@ function setup(kind,language=-1,room='',editing=false){
  ${join?`<label>Room code<input id="code" class="code" maxlength="8" autocomplete="off" spellcheck="false" required minlength="8" placeholder="XXXXXXXX" value="${escapeText(room)}"></label>`:`
  <div class="modes" role="group" aria-label="Game mode">${Object.entries(types).map(([m,t])=>`<button type="button" data-mode="${m}"><span aria-hidden="true">${t[2]}</span>${t[0]}</button>`).join('')}</div>
  <div class="hint" id="tip" aria-live="polite"></div>
- <label>Language<select id="lang">${choices([[-1,'Mixed • All 7 languages'],...languages.map((l,i)=>[i,i===0?'Chinese (Mainland Mandarin)':l])],base.l)}</select></label>
+ <label>Language<select id="lang">${choices([[-1,'Mixed • All 11 languages'],...languages.map((l,i)=>[i,i===0?'Chinese (Mainland Mandarin)':l])],base.l)}</select></label>
+ <div class="row"><label>Difficulty<select id="level">${choices([[0,'Beginner'],[1,'Intermediate'],[2,'Advanced'],[3,'All levels']],base.level)}</select></label><label>Series<select id="series">${choices([[1,'Single duel'],[3,'Best of 3'],[5,'Best of 5']],base.best)}</select></label></div>
  <div class="row"><label id="length">Rounds<select id="rounds">${choices([5,10,20].map(n=>[n,n]),base.n)}</select></label>
  <label>Timer<select id="timer">${choices([6,10,15].map(n=>[n,n+' sec']),base.t)}</select></label></div>
+ <label class="check" id="soundRule"><input type="checkbox" id="listenOnly" ${base.hear&&base.m!=='listen'?'checked':''}>Listening only</label>
  <label id="translate">Translate<select id="direction">${choices([[0,'Into English'],[1,'From English'],[2,'Both ways']],base.d)}</select></label>
  <label class="check" id="roman"><input type="checkbox" id="hints" ${base.h?'checked':''}>Show reading hints</label>`}
  <button type="submit" class="btn gold">${editing?(solo?'Start practice':'Update room'):join?'Join duel':solo?'Play vs bot':'Get invite link'}</button>
@@ -645,11 +626,20 @@ function setup(kind,language=-1,room='',editing=false){
  let variant=base.m;
  if(!join){
   const buttons=document.querySelectorAll('.modes button');
+  function levelNames(){
+   const current=+$('#level').value||0,l=+$('#lang').value;
+   $('#level').innerHTML=choices(levels.map((_,i)=>[i,bandName(i,l)]),current);
+  }
+  $('#lang').onchange=levelNames;levelNames();
   function select(m){
    variant=m;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
    $('#tip').textContent=types[m][1];
    $('#length').hidden=['memory','survival'].includes(m);
-   $('#translate').hidden=$('#roman').hidden=m==='listen'
+   $('#soundRule').hidden=!['memory','survival'].includes(m);
+   const listening=m==='listen'||(!$('#soundRule').hidden&&$('#listenOnly').checked);
+   $('#translate').hidden=$('#roman').hidden=listening;
+   $('#listenOnly').onchange=()=>select(m);
+   if(m==='survival'&&listening)$('#tip').textContent='Five hearts. Hear each word and choose its meaning. No text hints.'
   }
   buttons.forEach(b=>b.onclick=()=>{select(b.dataset.mode);beep(680,.065)});select(variant)
  }
@@ -658,19 +648,20 @@ function setup(kind,language=-1,room='',editing=false){
   if(!editing){nickname=$('#name').value.trim().slice(0,14);try{localStorage.setItem('wr-name',nickname)}catch{}}
   const code=join?$('#code').value.trim().toUpperCase():editing?roomCode:randomId(8);
   if(![...code].every(c=>alphabet.includes(c))||code.length!==8)return toast('Check the 8-character room code.');
-  const s=join?null:{m:variant,l:+$('#lang').value,n:variant==='memory'?10:variant==='survival'?96:+$('#rounds').value,t:+$('#timer').value,d:variant==='listen'?0:+$('#direction').value,h:variant!=='listen'&&$('#hints').checked};
+  const hear=!join&&(variant==='listen'||(!$('#soundRule').hidden&&$('#listenOnly').checked));
+  const s=join?null:{level:+$('#level').value,best:+$('#series').value||1,hear,m:variant,l:+$('#lang').value,n:variant==='memory'?10:variant==='survival'?96:+$('#rounds').value,t:+$('#timer').value,d:hear?0:+$('#direction').value,h:!hear&&!!$('#hints').checked};
   if(!editing)return launch(kind,code,s);
-  editRoom=false;cfg=s;again=remotePick=false;
+  if(cfg.best!==s.best||seriesDone())wins=[0,0];runback=null;editRoom=false;cfg=s;again=remotePick=false;
   if(solo)return begin();
   scores=[0,0];streaks=[0,0];hearts=[5,5];match=null;step++;phase='lobby';lobby();send()
  }
 }
 function cancelEdit(){editRoom=false;phase==='end'?results(false):lobby()}
-function settings(s){return `<div class="settings"><b>${types[s.m][0]} · ${s.l===0?'Mainland Mandarin':languages[s.l]||'Mixed languages'}</b><div>${s.m==='survival'?'5 hearts':s.n+' rounds'} · ${s.t}s · ${['Into English','From English','Both ways'][s.d]}</div></div>`}
+function settings(s){return `<div class="settings"><b>${types[s.m][0]} · ${s.l===0?'Mainland Mandarin':languages[s.l]||'Mixed languages'}</b><div>${s.m==='survival'?'5 hearts':s.n+' rounds'} · ${s.t}s · ${isListening(s)?'Audio only':['Into English','From English','Both ways'][s.d]} · ${bandName(s.level,s.l)} · ${s.best>1?'Best of '+s.best:'Single duel'}</div></div>`}
 function players(){
- return `<section class="scores">${names.map((n,i)=>`<div class="player p${i}"><img alt="" src="${cats[i]}"><div><b>${escapeText(n)}${i===seat?' · You':''}</b><strong>${scores[i]}</strong>
+ return `<section class="scores">${names.map((n,i)=>`<div class="player p${i}"><img alt="" src="${cats[i]}"><div><b>${escapeText(n)}${i===seat?' · You':''}</b>${cfg.m==='survival'?'':`<strong>${scores[i]}</strong>`}
  ${cfg.m==='survival'?`<div class="hearts" aria-label="${hearts[i]} hearts remaining">${'♥'.repeat(hearts[i])}<span>${'♥'.repeat(5-hearts[i])}</span></div>`:''}
- </div><span class="bubble"></span></div>`).join(`<div class="versus">${wins[0]} : ${wins[1]}<small>WINS</small></div>`)}</section>`
+ </div><span class="bubble"></span></div>`).join(`<div class="versus">${wins[0]} : ${wins[1]}<small>${cfg.best>1?'BO'+cfg.best:'WINS'}</small></div>`)}</section>`
 }
 async function copyInvite(){
  const link=location.protocol==='file:'?roomCode:location.origin+location.pathname+'#'+roomCode;
@@ -693,7 +684,7 @@ function react(i,j){
  const b=$('.p'+i+' .bubble');if(!b)return;
  b.textContent=emojis[j];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
  clearTimeout(b.timeout);b.timeout=setTimeout(()=>b.classList.remove('pop'),1700);
- if(cfg.m!=='listen')beep(450+j*105,.07)
+ performCat(i,['cheer','joy','ouch','cheer'][j]);if(!isListening())beep(450+j*105,.07)
 }
 let nextEmote=0;
 function emote(i){if(now()<nextEmote)return;nextEmote=now()+1200;react(seat,i);relay?.send({kind:'emo',emoji:i},peer)}
@@ -702,19 +693,19 @@ function term(id,l,english=false,hints=true){
  return '<span lang="'+(english?'en':codes[l])+'">'+a+'</span>'+(b&&hints?'<small>'+b+'</small>':'')
 }
 function studyScreen(){
- const cards=study.map(([w,l])=>`<section class="flash"><div>${flag(l)}<b>${term(w,l)}</b></div><div class="translation">${words[w][0]}</div>${soundButtons(l,w)}</section>`).join('');
+ const cards=study.map(([w,l])=>`<section class="flash"><div>${flag(l)}<b>${term(w,l,false,cfg.h)}</b></div><div class="translation">${words[w][0]}${l===0?' · '+hskLabel(w):''}</div>${soundButtons(l,w)}</section>`).join('');
  stage.innerHTML=`<div class="match study"><div class="studyHead"><h2>Memory Battle</h2><strong id="studytime">60s</strong></div>
  <div class="gridCards">${cards}</div><button id="ready" class="btn gold" onclick="skipStudy()">I'm ready</button><button class="exit" onclick="leave()">Leave duel</button></div>`;
  announce(11);study.forEach(([w,l])=>warm(l,w))
 }
 function questionScreen(q){
- const hear=cfg.m==='listen';
+ const hear=isListening();
  const head=hear?`<div class="wave" aria-label="Listen to the word">${[10,20,36,23,48,31,16,42,26,34,21,10].map(v=>`<i style="height:${v}px"></i>`).join('')}</div>${soundButtons(q.l,q.w,true)}`:
  `<h1>${term(q.w,q.l,q.rev,cfg.h)}</h1>${!q.rev?soundButtons(q.l,q.w):''}`;
  stage.innerHTML=`<div class="match arena"><div id="board">${players()}</div>
- <div class="track"><div id="timebar"></div></div>
+ ${battleStrip()}<div class="track"><div id="timebar"></div></div>
  <div class="word">
- <div class="lang">${flag(q.l)}${q.rev?'Into ':''}${languages[q.l]} · ${cfg.m==='survival'?'Round '+(round+1):(round+1)+' / '+cfg.n} ${q.review?'· Retry':''}</div>
+ <div class="lang">${flag(q.l)}${q.rev?'Into ':''}${languages[q.l]} · ${sudden?'Sudden death':cfg.m==='survival'?'Round '+(round+1):(round+1)+' / '+deckSize()} ${q.review?'· Retry':''}</div>
  <div class="prompt">${head}</div><div id="time"></div></div>
  <div class="answers">${q.choices.map((id,i)=>`<button class="btn" onclick="choose(${i})"><kbd>${i+1}</kbd><span>${term(id,q.l,!q.rev,cfg.h)}</span></button>`).join('')}</div>
  <div id="feedback" aria-live="polite">${hear?'Pick what you heard':'Pick the translation'}</div>
@@ -734,27 +725,134 @@ function shuffle(a){
 }
 
 ;
+// HSK 3.0 wordlists, see README for source and license. 0 indicates a supplemental phrase.
+const hsk=[0,1,0,1,0,0,1,1,3,1,1,1,1,3,3,4,3,1,2,2,2,2,3,5,0,0,0,2,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,3,1,1,3,1,1,1,2,2,1,1,1,1,2,1,1,1,1,1,1,3,1,2,1,2,1,2,1,1,1,0,1,1,1,2,0,1,1,1,1,3,1,1,1,3,1,3,1,1,2,2,2,5,5,2,0,1,2,2,2,6,1,5,3,1,4,1,2,1,2,0,1,4,1,1,3,3,3,3,3,3,1,1,1,1,1,1,2,0,2,2,1,3,3,6,0,6,1,1,2,2,1,2,1,1,1,2,1,3,2,2,2,2,2,2,0,0,4,0,6,4,1,1,1,3,0,5,1,0,0,0,3,5,1,1,1,0,1,1,2,1,1,1,2,3,1,1,4,1,1,1,1,1,1,1,4,1,1,2,1,3,1,1,1,1,3,4,6,4,3,2,2,2,2,5,3,4,4,0,4,3,3,3,4,3,2,2,3,3,4,4,2,3,2,2,0,2,0,2,3,4,2,3,3,2,3,4,5,3,4,2,4,4,2,4,3,3,3,3,3,3,5,2,5,3,6,5,3,3,3,4,4,3,4,4,3,4,3,2,4,3,3,2,0,2,3,3,3,4,2,4,3,0];
+function tier(w,l){
+ if(l===0&&hsk[w])return hsk[w]===1?0:hsk[w]<=3?1:2;
+ return w<96?0:w<216?1:2
+}
+function bandName(level,l){return l===0?['HSK 1 + extras','HSK 2–3 + extras','HSK 4–6 + extras','All levels'][level]:levels[level]}
+function hskLabel(w){return hsk[w]?'HSK '+hsk[w]:'Extra'}
+const levels=['Beginner','Intermediate','Advanced','All levels'];
+const isListening=(s=cfg)=>s.m==='listen'||!!s.hear;
+let sudden=false,runback=null,replaySize=0,beatTime=0,beatIndex=0;
+function deckSize(){return replaySize||cfg.n}
+function seconds(){return cfg.m==='survival'?Math.max(3,cfg.t-Math.floor(round/5)):cfg.t}
+function seriesDone(){return cfg?.best>1&&wins.some(n=>n>cfg.best/2)}
+function retryDeck(){
+ const map=new Map();
+ for(const [w,l,a,b] of historyLog)if(!a||!b)map.set(l+'-'+w,[w,l]);
+ return [...map.values()]
+}
+function duelAgain(review=false){
+ if(!seat)runback=review||runback?.length?retryDeck():null;
+ if(seat)wantReview=review;
+ if(mode==='bot'||(!seat&&remotePick))return begin();
+ again=true;send();$('#rematch').disabled=true;
+ if($('#mistakes'))$('#mistakes').disabled=true;
+ $('#remind').textContent='Waiting for your friend…'
+}
+let wantReview=false;
+const memoryKey='wordrush-mastery-21';
+function readSave(key){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+function save(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
+let mastery=readSave(memoryKey),recorded='';
+function remember(){
+ const stamp=match+'-'+round;
+ if(recorded===stamp)return;
+ recorded=stamp;
+ const q=deck[round],k=q.l+'-'+q.w,old=mastery[k]||[0,0,0];
+ const success=!!gain(q,picks[seat]);
+ mastery[k]=[old[0]+1,old[1]+Number(success),success?old[2]+1:0];save(memoryKey,mastery)
+}
+function masteredTotal(){return Object.values(mastery).filter(v=>v[2]>=3).length}
+function progressDialog(l=0,filter='seen'){
+ const seen=words.map((_,w)=>[w,mastery[l+'-'+w]]).filter(r=>r[1]);
+ const done=seen.filter(r=>r[1][2]>=3).length;
+ const rows=seen.filter(([w,a])=>filter==='seen'||(filter==='learning'?a[2]<3:a[2]>=3)).sort((a,b)=>a[1][2]-b[1][2]);
+ const content=`<h2>Word mastery</h2><p>Get a word right three times in a row to master it. A miss restarts its streak on this device.</p>
+ <div class="row"><label>Language<select onchange="progressDialog(+this.value)">${choices(languages.map((n,i)=>[i,n]),l)}</select></label><label>Show<select onchange="progressDialog(${l},this.value)">${choices([['seen','All seen'],['learning','Learning'],['done','Mastered']],filter)}</select></label></div>
+ <p class="win">${done} / 300 mastered · ${seen.length} seen</p><div class="review">${rows.map(([w,a])=>`<section>${flag(l)}<div>${term(w,l)}<small>${words[w][0]}${l===0?' · '+hskLabel(w):''} · ${a[1]}/${a[0]} correct</small></div>${soundButtons(l,w)}<b class="win">${a[2]>=3?'★':a[2]+'/3'}</b></section>`).join('')||'<p>No words in this view yet.</p>'}</div>`;
+ if(popup.open)popup.close();showDialog(content)
+}
+const volume={fx:.85,voice:.68,word:1,...readSave('wr-mix')};
+function adjust(ch,v){
+ volume[ch]=Number(v)/100;save('wr-mix',volume);$('#vol-'+ch).textContent=v+'%';
+ if(currentVoice)currentVoice.volume=currentVoice.src.includes('/announcer/')?volume.voice:volume.word;
+ $('#sound').innerHTML=icon(Object.values(volume).some(Boolean)?'sound':'mute')
+}
+$('#sound').innerHTML=icon(Object.values(volume).some(Boolean)?'sound':'mute');
+$('#sound').onclick=()=>showDialog('<h2>Audio settings</h2>'+[['word','Pronunciation'],['voice','Announcer'],['fx','Game sounds']].map(([key,title])=>`<label class="volume">${title}<b id="vol-${key}">${Math.round(volume[key]*100)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(volume[key]*100)}" oninput="adjust('${key}',this.value)" onchange="${key==='fx'?'beep()':key==='voice'?'announce(5)':'playWord(cfg?.l>=0?cfg.l:0,0,false)'}"></label>`).join('')+'<p class="mini">Set a slider to zero to mute it. Match timers keep running.</p>');
+$('#info').onclick=()=>showDialog(`<h2>How to play</h2><p>Share an invite link or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
+<p><b>Classic & Listening</b> · Correct answers earn 100 points plus up to 50 for speed. Listening hides the written prompt. Tap Replay to hear it again.</p>
+<p><b>Memory</b> · Study ten words together for 60 seconds. Both players can finish early. Try listening only for the quiz.</p>
+<p><b>Survival</b> · Five hearts. A miss or timeout costs one. The timer drops a second every five rounds down to three. If both lose their last heart together, the first round with only one correct answer decides the duel.</p>
+<p><b>Series</b> · First to two or three wins. Tied games don’t count. A mistakes rematch uses only the words either player missed and counts toward the series. In Survival, they repeat until someone wins.</p><p class="mini">Only share your room link with your friend. Voices by ElevenLabs.</p>`);
+function battleStrip(){
+ return `<div class="battle" aria-hidden="true">${[0,1].map(i=>`<div class="miniCat cat${i}"><img src="${cats[i]}" alt=""><i></i></div>`).join('')}<b>${sudden?'SUDDEN DEATH':clutch()?'LAST HEART':runback||replaySize?'SECOND CHANCE':cfg.best>1?'BEST OF '+cfg.best:'VS'}</b></div>`
+}
+function clutch(){return cfg?.m==='survival'&&(sudden||hearts.every(v=>v===1))}
+function intensity(){
+ const on=clutch()&&['play','reveal'].includes(phase);
+ document.body.classList[on?'add':'remove']('clutch');
+ if(on&&now()>beatTime&&!localPaused&&volume.fx){
+  const step=sudden?.37:.5;
+  beatTime=now()+step*1000;
+  const bass=[110,110,130.81,110,98,98,82.41,98][beatIndex++%8];
+  beep(bass,.21);beep(bass*2,.1,.115);
+  if(!isListening()){
+   beep(bass*3,.1,step/2);
+   if(sudden||beatIndex%2===0)beep(bass*4,.09,step*.76)
+  }
+ }
+}
+function performCat(i,state){
+ const face=catPoses[i][state]||cats[i];
+ for(let f of [$(i?'.fighter.b':'.fighter.a'),$('.miniCat.cat'+i),$('.player.p'+i)]){
+  if(!f)continue;
+  const img=f.querySelector?.('img');if(!img)continue;
+  clearTimeout(f.animTimer);img.src=face;f.dataset.pose=state;
+  if(!['crown','sad','idle'].includes(state))f.animTimer=setTimeout(()=>{f.dataset.pose='idle';img.src=cats[i]},state==='ready'?1800:1250)
+ }
+}
+function animate(i,ok){
+ const rivalOK=gain(deck[round],picks[1-i]);
+ performCat(i,ok?(rivalOK?'joy':'dash'):'ouch');
+ if(ok&&!rivalOK)$('.battle')?.classList.add('blast'+i);
+ if(ok&&rivalOK)$('.battle')?.classList.add('clash')
+}
+function resetCats(){beatTime=beatIndex=0;[0,1].forEach(i=>performCat(i,'idle'));document.body.classList.remove('clutch')}
+
+;
 let hearts,streaks,wins,study,studyReady,guestReady,misses=[],localPaused=false,pausedAt=0,lastEmote=0;
 function makeQuestion(w,l,rev,review=false){
- const groups=[0,6,18,28,38,44,56,64,78,84,96],end=groups.findIndex(i=>i>w);
+ const groups=[0,6,18,28,38,44,56,64,78,84,96,...Array.from({length:17},(_,k)=>108+k*12)],end=groups.findIndex(i=>i>w);
  const related=shuffle(words.map((_,i)=>i).filter(i=>i>=groups[end-1]&&i<groups[end]&&i!==w));
  return {w,l,rev,review,choices:shuffle([w,...related.slice(0,3)])}
 }
 function makeDeck(s){
- let langs=[],ids=shuffle(words.map((_,i)=>i));
- const pool=shuffle(misses.filter(a=>s.l<0||a[1]===s.l));
- const used=new Set();
- const result=ids.slice(0,s.n).map((w,i)=>{
+ if(runback?.length)return shuffle(runback).map(([w,l],i)=>makeQuestion(w,l,s.d===2?i%2:s.d,true));
+ const allowed=(w,l)=>s.level===3||tier(w,l)===s.level;
+ const pool=shuffle(misses.filter(([w,l])=>allowed(w,l)&&(s.l<0||l===s.l)));
+ const byLanguage=languages.map((_,l)=>shuffle(words.map((_,w)=>w).filter(w=>allowed(w,l))));
+ let langs=[],result=[],seen=new Set();
+ const count=s.l<0?s.n:Math.min(s.n,byLanguage[s.l].length);
+ for(let i=0;i<count;i++){
   if(!langs.length)langs=shuffle(languages.map((_,k)=>k));
-  let l=s.l<0?langs.pop():s.l,review=false;
-  if(i%4===2&&pool.length&&s.m!=='memory'){
-   const [id,lang]=pool.pop();
-   const j=ids.indexOf(id);
-   if(!used.has(id)&&j>=i){[ids[i],ids[j]]=[ids[j],ids[i]];l=lang;review=true}
+  let l=s.l<0?langs.pop():s.l,review=false,w;
+  if(i%4===2&&s.m!=='memory'){
+   while(pool.length){
+    const [id,lang]=pool.pop(),idx=byLanguage[lang].indexOf(id);
+    if(idx<0)continue;
+    byLanguage[lang].splice(idx,1);w=id;l=lang;review=true;break
+   }
   }
-  w=ids[i];used.add(w);
-  return makeQuestion(w,l,s.d===2?i%2:s.d,review)
- });
+  if(w===undefined){
+   const list=byLanguage[l],idx=list.findIndex(v=>!seen.has(v));
+   w=list.splice(idx<0?0:idx,1)[0]
+  }
+  seen.add(w);result.push(makeQuestion(w,l,s.d===2?i%2:s.d,review))
+ }
  return result
 }
 function noteMiss(q,points){
@@ -765,16 +863,18 @@ function noteMiss(q,points){
  if(q.review||cfg.m==='memory')return;
  // Repeat at most one word per four rounds, after several unrelated prompts.
  const i=round+3+Math.floor(Math.random()*2);
- if(i<cfg.n&&!deck.slice(Math.max(round+1,i-2),i+3).some(q=>q.review))
+ if(i<deck.length&&!deck.slice(Math.max(round+1,i-2),i+3).some(q=>q.review))
   deck[i]=makeQuestion(q.w,q.l,cfg.d===2?1-q.rev:q.rev,true)
 }
 function stopGame(){
+ resetCats();runback=null;wantReview=false;replaySize=0;sudden=false;
  silence();clearInterval(timer);clearInterval(pulse);clearTimeout(retry);
  if(relay){let old=relay;relay=null;old.send({kind:'leave'},peer).finally(()=>old.close())}
  phase='idle';match=null;peer=null;locked=null;again=false;lastPacket=-1;step=0;pausedAt=0;localPaused=false;editRoom=false;lastEmote=0;
  document.body.classList.remove('paused')
 }
 function resetBoard(){
+ resetCats();sudden=false;replaySize=0;wantReview=false;
  scores=[0,0];hearts=[5,5];streaks=[0,0];picks=[null,null];locked=null;historyLog=[];round=0;study=[];deck=[];
  studyReady=false;guestReady=false;again=false;remotePick=false
 }
@@ -786,7 +886,7 @@ function launch(m,code,options){
  stopGame();beep();mode=m;cfg=options;roomCode=code;seat=+(mode==='guest');
  names=['Orange cat',mode==='bot'?'Mochi Bot':'Blue cat'];if(nickname)names[seat]=nickname;
  wins=[0,0];misses=[];resetBoard();phase='lobby';lastSeen=opened=now();
- [0,1,2,3,4,5,6,7,8,9,10,11].forEach(w=>warm(narrator,w));
+ [0,1,2,3,4,5,6,7,8,9,10,11,12,13].forEach(w=>warm(narrator,w));
  if(mode==='bot')return begin();
  relay=new Relay(code,receive,(ok,msg)=>{
   if(msg)return fail(msg);
@@ -802,31 +902,31 @@ function launch(m,code,options){
 function send(){
  if(!relay)return;
  if(seat){
-  relay.send({kind:peer?'player':'hello',name:names[1],match,round,pick:locked,again,ready:studyReady},peer);return
+  relay.send({kind:peer?'player':'hello',name:names[1],match,round,pick:locked,again,review:wantReview,ready:studyReady},peer);return
  }
  if(!peer)return;
- relay.send({kind:'state',name:names[0],cfg,phase,match,round,scores,wins,hearts,streaks,step,remaining:Math.max(0,deadline-(pausedAt||now())),
+ relay.send({kind:'state',name:names[0],cfg,phase,match,round,sudden,replaySize,review:!!runback,scores,wins,hearts,streaks,step,remaining:Math.max(0,deadline-(pausedAt||now())),
   q:['play','reveal','count'].includes(phase)?deck[round]:null,study:phase==='study'?study:null,
-  preload:cfg.m==='listen'&&phase==='reveal'&&deck[round+1]?[deck[round+1].w,deck[round+1].l]:null,
+  preload:isListening()&&phase==='reveal'&&deck[round+1]?[deck[round+1].w,deck[round+1].l]:null,
   picks:phase==='reveal'?picks:null,done:!!picks?.[0],again,log:phase==='end'?historyLog:null},peer)
 }
 function validCfg(s){
- return s&&Object.hasOwn(types,s.m)&&Number.isInteger(s.l)&&s.l>=-1&&s.l<languages.length&&[5,10,20,96].includes(s.n)&&[6,10,15].includes(s.t)&&[0,1,2].includes(s.d)
+ return s&&Object.hasOwn(types,s.m)&&Number.isInteger(s.l)&&s.l>=-1&&s.l<languages.length&&[1,3,5].includes(s.best)&&[0,1,2,3].includes(s.level)&&typeof s.hear==='boolean'&&typeof s.h==='boolean'&&[5,10,20,96].includes(s.n)&&[6,10,15].includes(s.t)&&[0,1,2].includes(s.d)
 }
-function validPick(p){return Array.isArray(p)&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<4&&Number.isFinite(p[1])&&p[1]>=0&&p[1]<=cfg.t*1000}
+function validPick(p,t=seconds()){return Array.isArray(p)&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<4&&Number.isFinite(p[1])&&p[1]>=0&&p[1]<=t*1000}
 function validWord(w,l){return Number.isInteger(w)&&w>=0&&w<words.length&&Number.isInteger(l)&&l>=0&&l<languages.length}
 function validState(m){
  const pair=(a,max)=>Array.isArray(a)&&a.length===2&&a.every(i=>Number.isSafeInteger(i)&&i>=0&&i<=max);
- if(!pair(m.scores,15000)||!pair(m.hearts,5)||!pair(m.streaks,96)||!pair(m.wins,100000))return false;
- if(!Number.isInteger(m.round)||m.round<0||m.round>96)return false;
+ if(!pair(m.scores,15000)||!pair(m.hearts,5)||!pair(m.streaks,2048)||!pair(m.wins,100000))return false;
+ if(!Number.isInteger(m.round)||m.round<0||m.round>2048||!Number.isInteger(m.replaySize)||m.replaySize<0||m.replaySize>2048||typeof m.sudden!=='boolean')return false;
  if(m.phase==='lobby')return true;
  if(typeof m.match!=='string'||!Number.isFinite(m.remaining))return false;
- if(m.phase==='study')return Array.isArray(m.study)&&m.study.length===10&&m.study.every(p=>Array.isArray(p)&&validWord(p[0],p[1]));
- if(m.phase==='end')return Array.isArray(m.log)&&m.log.length<=96&&m.log.every(p=>Array.isArray(p)&&validWord(p[0],p[1])&&pair(p.slice(2),150));
+ if(m.phase==='study')return Array.isArray(m.study)&&m.study.length===(m.replaySize||10)&&m.study.every(p=>Array.isArray(p)&&validWord(p[0],p[1]));
+ if(m.phase==='end')return Array.isArray(m.log)&&m.log.length<=2048&&m.log.every(p=>Array.isArray(p)&&validWord(p[0],p[1])&&pair(p.slice(2),150));
  if(!['count','play','reveal'].includes(m.phase))return false;
  const q=m.q;
  if(!q||!validWord(q.w,q.l)||!Array.isArray(q.choices)||q.choices.length!==4||!q.choices.includes(q.w)||!q.choices.every(w=>validWord(w,q.l)))return false;
- return m.phase!=='reveal'||(Array.isArray(m.picks)&&m.picks.length===2&&m.picks.every(p=>p===null||validPick(p)))
+ return m.phase!=='reveal'||(Array.isArray(m.picks)&&m.picks.length===2&&m.picks.every(p=>p===null||validPick(p,m.cfg.t)))
 }
 function receive(m){
  if(!relay||!Number.isSafeInteger(m.i))return;
@@ -847,10 +947,10 @@ function receive(m){
   if(m.match!==match)return;
   if(phase==='study'&&m.ready)guestReady=true;
   if(phase==='play'&&m.round===round&&!picks[1]&&validPick(m.pick)){
-   picks[1]=[m.pick[0],Math.max(m.pick[1],Math.floor(cfg.t*1000-(deadline-(pausedAt||now()))-500),0)];check()
+   picks[1]=[m.pick[0],Math.max(m.pick[1],Math.min(seconds()*1000,Math.floor(seconds()*1000-(deadline-(pausedAt||now()))-500)),0)];check()
   }
   if(phase==='end'&&m.again){
-   remotePick=true;if(again&&!editRoom)begin();else if($('#remind'))$('#remind').textContent='Your friend wants a rematch!'
+   remotePick=true;if(m.review&&retryDeck().length)runback=retryDeck();if(again&&!editRoom)begin();else if($('#remind'))$('#remind').textContent=m.review?'Your friend wants to replay mistakes!':'Your friend wants a rematch!'
   }
   return
  }
@@ -866,10 +966,11 @@ function receive(m){
  }
  if(m.match!==match){match=m.match;resetBoard();step=-1}
  if(m.step<step)return;
+ sudden=m.sudden;replaySize=m.replaySize;
  if(m.step===step){
   if(localPaused||Math.abs(deadline-now()-m.remaining)>900)deadline=now()+m.remaining;
   if(phase==='play'&&m.done&&!locked&&$('#feedback'))$('#feedback').textContent='Opponent locked in!';
-  if(phase==='end'&&m.again&&!again&&$('#remind'))$('#remind').textContent='Your friend wants a rematch!';
+  if(phase==='end'&&m.again&&!again&&$('#remind'))$('#remind').textContent=m.review?'Your friend wants to replay mistakes!':'Your friend wants a rematch!';
   return
  }
  clearInterval(timer);silence();step=m.step;phase=m.phase;round=m.round;scores=m.scores;hearts=m.hearts;streaks=m.streaks;
@@ -884,7 +985,8 @@ function receive(m){
 }
 function begin(){
  if(seat)return;
- clearInterval(timer);silence();editRoom=false;resetBoard();match=randomId();deck=makeDeck(cfg);step++;
+ clearInterval(timer);silence();editRoom=false;if(seriesDone())wins=[0,0];
+ resetBoard();match=randomId();deck=makeDeck(cfg);replaySize=runback?deck.length:0;step++;
  if(cfg.m==='memory'){
   study=shuffle(deck.map(q=>[q.w,q.l]));phase='study';deadline=now()+60000;studyScreen();send();startLoop()
  }else startCount()
@@ -907,7 +1009,7 @@ function tick(){
   if(!seat){deadline+=now()-pausedAt;botAt+=now()-pausedAt}
   localPaused=false;pausedAt=0;document.body.classList.remove('paused');send()
  }
- const left=deadline-now();
+ intensity();const left=deadline-now();
  if(phase==='study'){
   $('#studytime').textContent=Math.max(0,Math.ceil(left/1000))+'s';
   if(!seat&&(left<=0||studyReady&&(mode==='bot'||guestReady)))startCount()
@@ -916,57 +1018,61 @@ function tick(){
   if($('#count').textContent!==String(n||'GO!')){$('#count').textContent=n||'GO!';beep(n?480:960)}
   if(!seat&&!n)nextQuestion()
  }else if(phase==='play'){
-  $('#timebar').style.width=Math.max(0,Math.min(100,left/(cfg.t*10)))+'%';$('#timebar').style.background=left<3000?'#ff808c':'';
+  $('#timebar').style.width=Math.max(0,Math.min(100,left/(seconds()*10)))+'%';$('#timebar').style.background=left<3000?'#ff808c':'';
   $('#time').textContent=Math.max(0,left/1000).toFixed(1)+'s';
   if(mode==='bot'&&!picks[1]&&now()>botAt){
    const q=deck[round],right=q.choices.indexOf(q.w);
-   picks[1]=[Math.random()<.66?right:(right+1+Math.floor(Math.random()*3))%4,Math.round(cfg.t*1000-left)];check()
+   picks[1]=[Math.random()<.66?right:(right+1+Math.floor(Math.random()*3))%4,Math.min(seconds()*1000,Math.round(seconds()*1000-left))];check()
   }
   if(!seat&&phase==='play'&&left<-(mode==='bot'?0:400))finishRound()
  }else if(phase==='reveal'&&!seat&&left<=0){round++;nextQuestion()}
 }
 function winner(){
- const delta=cfg.m==='survival'&&hearts[0]!==hearts[1]?hearts[0]-hearts[1]:scores[0]-scores[1];
+ const delta=cfg.m==='survival'?hearts[0]-hearts[1]:scores[0]-scores[1];
  return delta>0?0:delta<0?1:-1
 }
 function nextQuestion(){
- if(round>=cfg.n||(cfg.m==='survival'&&hearts.includes(0))){
+ const survival=cfg.m==='survival';
+ if(survival&&hearts.every(h=>h===0)){sudden=true;hearts=[1,1]}
+ if((!survival&&round>=deckSize())||(survival&&hearts.includes(0))){
+  runback=null;
   if(winner()!==-1)wins[winner()]++;
   phase='end';step++;send();return results()
  }
- phase='play';step++;picks=[null,null];locked=null;deadline=now()+cfg.t*1000;
- botAt=now()+cfg.t*(190+Math.random()*490);
+ if(round===deck.length)deck.push(...makeDeck(cfg));
+ phase='play';step++;picks=[null,null];locked=null;deadline=now()+seconds()*1000;
+ botAt=now()+seconds()*(190+Math.random()*490);
  send();showQuestion()
 }
 function showQuestion(){
  silence();const q=deck[round];questionScreen(q);
  warm(q.l,q.w);
- if(cfg.m==='listen')speak(q.l,q.w,false,false);
+ intensity();if(isListening())speak(q.l,q.w,false,false);
  else if(round===0)announce(1);
  if(!seat&&deck[round+1])warm(deck[round+1].l,deck[round+1].w);
  startLoop()
 }
 function choose(i){
  if(phase!=='play'||locked||now()>deadline||popup.open||localPaused)return;
- locked=[i,Math.max(0,Math.round(cfg.t*1000-deadline+now()))];picks[seat]=locked;
- beep(640);document.querySelectorAll('.answers button').forEach((el,j)=>{el.disabled=true;if(i===j)el.classList.add('gold')});
+ locked=[i,Math.max(0,Math.min(seconds()*1000,Math.round(seconds()*1000-deadline+now())))];picks[seat]=locked;
+ performCat(seat,'ready');beep(640);document.querySelectorAll('.answers button').forEach((el,j)=>{el.disabled=true;if(i===j)el.classList.add('gold')});
  $('#feedback').textContent='Answer locked!';send();if(!seat)check()
 }
 function check(){
  if(picks.every(Boolean))finishRound();
  else if(picks[1])$('#feedback').textContent='Opponent locked in!'
 }
-function gain(q,p){return p&&q.choices[p[0]]===q.w?100+Math.max(0,Math.round(50*(1-p[1]/(cfg.t*1000)))):0}
+function gain(q,p){return p&&q.choices[p[0]]===q.w?cfg.m==='survival'?1:100+Math.max(0,Math.round(50*(1-p[1]/(seconds()*1000)))):0}
 function finishRound(){
  if(phase!=='play')return;
- let q=deck[round];phase='reveal';step++;deadline=now()+2400;
- const pts=picks.map(p=>gain(q,p));scores=scores.map((s,i)=>s+pts[i]);
+ let q=deck[round];phase='reveal';step++;deadline=now()+(streaks.some(n=>n===19)?2800:2400);
+ const pts=picks.map(p=>gain(q,p));if(cfg.m!=='survival')scores=scores.map((s,i)=>s+pts[i]);
  streaks=streaks.map((s,i)=>pts[i]?s+1:0);
  if(cfg.m==='survival')hearts=hearts.map((h,i)=>pts[i]?h:h-1);
  noteMiss(q,pts);historyLog.push([q.w,q.l,...pts]);send();reveal()
 }
 function reveal(){
- const q=deck[round];silence();questionScreen(q);
+ const q=deck[round];silence();questionScreen(q);remember();intensity();
  let points=picks.map(p=>gain(q,p));points.forEach((v,i)=>animate(i,v>0));
  const mine=points[seat],combo=streaks[seat];
  const note=570+Math.min(7,combo)*62;
@@ -976,35 +1082,37 @@ function reveal(){
   el.disabled=true;if(q.choices[i]===q.w)el.classList.add('green');else if(picks[seat]?.[0]===i)el.classList.add('red')
  });
  $('.prompt').innerHTML=`<h1>${term(q.w,q.l,false,true)}</h1>${soundButtons(q.l,q.w)}`;
- $('#time').textContent=words[q.w][0];$('#timebar').style.width='0%';
- $('#feedback').textContent=(mine?(combo>=2?'🔥 '+combo+'× combo':'Correct!')+' +'+mine:picks[seat]?'Miss! +0':'Time’s up!')+'  ·  Rival +'+points[1-seat];
- if(cfg.m==='survival'&&!mine&&hearts[seat]===1)announce(8);
- else if([3,5,8].includes(combo))announce(5+[3,5,8].indexOf(combo));
+ $('#time').textContent=words[q.w][0]+(q.l===0?' · '+hskLabel(q.w):'');$('#timebar').style.width='0%';
+ const survival=cfg.m==='survival',tiedOut=survival&&hearts.every(h=>!h);
+ $('#feedback').textContent=survival?(tiedOut?'Sudden death · Only one correct wins':(mine?(combo>=2?combo+'× streak':'Safe!'):'−1 ♥')+'  ·  Rival '+(points[1-seat]?'safe':'−1 ♥')):(mine?(combo>=2?'🔥 '+combo+'× combo':'Correct!')+' +'+mine:picks[seat]?'Miss! +0':'Time’s up!')+'  ·  Rival +'+points[1-seat];
+ if(mine&&combo===3){beep(1120,.14,.18);beep(1480,.21,.25)}
+ if(tiedOut&&!sudden)announce(13);
+ else if(survival&&!mine&&hearts[seat]===1)announce(8);
+ else if([5,10,15,20].includes(combo))announce(({5:5,10:6,15:7,20:12})[combo]);
  else if(!picks[seat])announce(10);
- else if(sound&&cfg.m!=='listen')speak(q.l,q.w,false,false);
+ else if(sound&&!isListening())speak(q.l,q.w,false,false);
  startLoop()
 }
 function results(withSound=true){
  clearInterval(timer);silence();document.body.classList.remove('paused');localPaused=false;pausedAt=0;
- const win=winner(),won=win===seat,correct=historyLog.filter(r=>r[seat+2]>0).length;
+ resetCats();const win=winner(),won=win===seat,correct=historyLog.filter(r=>r[seat+2]>0).length;
  if(withSound){
   [440,554,659,880].forEach((f,i)=>beep(won?f:f*.65,.22,.11*i));
   announce(win<0?4:won?(correct===historyLog.length?9:2):3)
  }
- const detail=cfg.m==='survival'?'Hearts left · '+hearts[0]+' – '+hearts[1]:win<0?'Evenly matched':Math.abs(scores[0]-scores[1])+' point gap';
+ const mistakes=retryDeck().length;
+ const detail=sudden?'Sudden death':cfg.m==='survival'?'Hearts left · '+hearts[0]+' – '+hearts[1]:win<0?'Evenly matched':Math.abs(scores[0]-scores[1])+' point gap';
  stage.innerHTML=`<section class="match result">
- <div class="summary"><h1 class="win">${won?'Victory!':win<0?'It’s a draw!':'Defeat'}</h1>
+ <div class="summary"><h1 class="win">${seriesDone()?(won?'Series won!':'Series lost'):won?'Victory!':win<0?'It’s a draw!':'Defeat'}</h1>
  <div>${correct} / ${historyLog.length} correct · ${detail}</div></div>
  ${players()}
- <div class="review">${historyLog.slice().sort((x,y)=>!!x[seat+2]-!!y[seat+2]).map(r=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}</small></div>${soundButtons(r[1],r[0])}<b class="${r[seat+2]?'win':'lose'}">${r[seat+2]?'+'+r[seat+2]:'Miss'}</b></section>`).join('')}</div>
- ${emoteBar()}<div class="row"><button class="btn gold" id="rematch" onclick="rematch()">${mode==='bot'?'Play again':'Rematch'}</button>
+ <div class="review">${historyLog.slice().sort((x,y)=>!!x[seat+2]-!!y[seat+2]).map(r=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}${r[1]===0?' · '+hskLabel(r[0]):''}</small></div>${soundButtons(r[1],r[0])}<b class="${r[seat+2]?'win':'lose'}">${r[seat+2]?(cfg.m==='survival'?'✓':'+'+r[seat+2]):'Miss'}</b></section>`).join('')}</div>
+ ${emoteBar()}${mistakes?`<button id="mistakes" class="btn purple" onclick="duelAgain(true)">Replay mistakes · ${mistakes}</button>`:''}<div class="row"><button class="btn gold" id="rematch" onclick="rematch()">${seriesDone()?'New series':cfg.best>1?'Next duel':mode==='bot'?'Play again':'Rematch'}</button>
  ${seat?'':'<button class="btn" onclick="setup(mode,-1,roomCode,true)">Settings</button>'}</div>
  <div id="remind" class="exit">${remotePick?'Your friend wants a rematch!':'Session wins · '+wins.join(' – ')}</div><button class="exit" onclick="home()">Main menu</button></section>`;
+ [0,1].forEach(i=>performCat(i,win<0?'joy':win===i?'crown':'sad'))
 }
-function rematch(){
- if(mode==='bot'||(!seat&&remotePick))return begin();
- again=true;send();$('#rematch').disabled=true;$('#rematch').textContent='Waiting…';$('#remind').textContent='Waiting for your friend…'
-}
+function rematch(){duelAgain(false)}
 addEventListener('keydown',e=>{if(phase==='play'&&!e.repeat&&/^[1-4]$/.test(e.key))choose(Number(e.key)-1)});
 const invite=location.hash.slice(1).toUpperCase();
 if(invite.length===8&&[...invite].every(c=>alphabet.includes(c)))setup('guest',-1,invite);else home();

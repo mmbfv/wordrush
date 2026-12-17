@@ -1,25 +1,46 @@
-# WordRush V2
+# WordRush 2.1
 
-A two-player vocabulary game with 96 entries in each of seven languages, including mainland Mandarin with simplified characters and optional pinyin.
+Open the [game](https://mmbfv.github.io/wordrush/), create a room and send the link to one friend. Keep both tabs open. Refresh both browsers before joining a new room after an update. Earlier versions have separate rooms. Practice works with Mochi Bot.
 
-## Publish on GitHub Pages
+## Rules
 
-Extract the ZIP directly into the root of your WordRush checkout. Replace the old `index.html` and keep `audio/` next to it. Commit and push the extracted files to your Pages branch. No build, account setup, API key or database is required. Players on the old version should refresh before joining a V2 room.
+Choose one of 11 languages or mix them. Each language includes 300 words and short expressions at three difficulties. Mandarin uses simplified characters and optional pinyin. Choose a single duel, first to two wins or first to three. A tie awards neither side a win.
 
-## Play
+- In Classic and Listening, each correct answer earns 100 points and up to 50 extra for speed. Click or press 1–4. Listening offers normal and 0.75× replays.
+- In Memory, study ten cards together for 60 seconds or both press ready. Try a listening-only quiz after the study phase.
+- In Survival, each player starts with five hearts. A miss or timeout costs a heart. Each five rounds reduce the time limit by one second down to three seconds. If both players run out together, they get one heart each and keep dueling until exactly one player is right. Survival has no points. Listening can be enabled here too.
+- Replay mistakes draws only from the last duel’s missed words, including either player's misses. Each word appears once in a review deck. Survival reshuffles the review deck as needed. These duels count toward a series. A new series resets wins.
+- Word mastery is personal to the current browser. Earn a star by answering a word correctly three times consecutively across duels. A miss resets that word’s streak.
+- Use the speaker menu to adjust pronunciation, announcer and effects separately. Three correct answers play a chime. Spoken streaks start at five.
 
-Create a room, choose a mode and send the invite link to a friend. Keep the host tab open. You can also play against Mochi Bot. Click an answer or press 1–4. A correct answer earns 100 points plus up to 50 speed points. Use the speaker or 0.75× button to repeat a word. If your browser blocks automatic playback, tap Replay.
+## Hosting and privacy
 
-- **Classic** offers 5, 10 or 20 questions in either translation direction or a mix.
-- **Listening** plays the recording first. Pick the English meaning.
-- **Memory** gives both players 60 seconds with the same ten words. Both can finish studying early. The quiz shuffles those words.
-- **Survival** starts each player with five hearts. Misses and timeouts cost one heart. Survive longer to win. Points break ties if both players are eliminated together or survive the full deck with equal hearts.
+GitHub Pages serves index.html and audio/ directly. No build step or runtime API key is required. The local MP3s include 3,300 vocabulary clips and 14 announcer clips generated with ElevenLabs. The zero-based vocabulary indexes follow the word table in index.html. Pronunciation and translations may contain errors.
 
-Missed words can reappear in later rounds or matches. Memory always tests the original ten study cards. Choose Rematch to keep playing, or use Settings as the host to change the next game. Session wins reset when you leave.
+Online rooms use public EMQX and HiveMQ relays. Game messages use the shared room code for encryption. Only share it with your opponent and use a nickname. Nickname, audio settings and mastery are saved locally. Scores last for the room session.
 
-## Audio and privacy
+## Mandarin level references
 
-The game uses 672 AI-generated vocabulary recordings and 12 announcer lines created with ElevenLabs. The eight subfolders under `audio/` contain numbered MP3 files. Vocabulary file numbers match the zero-based row order in the word list in `index.html`. The game plays these local files without calling ElevenLabs.
+HSK bands are based on the [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) HSK 3.0 lists in wordlists/exclusive/new. For some adjectives the base word is used without 的. The game also includes 26 supplemental entries marked Extra. These decks cover a selection of vocabulary, not a full syllabus.
 
-Online duels use public EMQX and HiveMQ relays. Game messages are encrypted using the shared room code. Only give that code to the person you want to play. Use a nickname. Your last nickname is saved in this browser. The room and its scores are temporary. If both relays are unavailable you can still practice against the bot.
+MIT License
 
+Copyright (c) 2026 Yanis Zafirópulos
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
