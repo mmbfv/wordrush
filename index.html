@@ -371,6 +371,23 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
 .ghostIntro p{margin:0}
 .ghostCat{width:104px;image-rendering:pixelated;justify-self:center;animation:float 2.4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
+.rankCard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;justify-content:stretch;width:100%;text-align:left;background:#1f1746;border:2px solid #645095;border-radius:12px;padding:7px 14px;color:white}
+.rankCard img{width:44px;image-rendering:pixelated}
+.rankCard b{display:block;color:var(--gold);font-size:1.05rem}
+.rankCard small{display:block;color:#e1dcff;font-size:.88rem;font-weight:600;line-height:1.25}
+.paws{display:flex;gap:5px}
+.paws i{width:15px;height:15px;border-radius:50%;background:#160f36;border:2px solid #786595}
+.paws .on{background:var(--gold);border-color:#fff392}
+.rankUp{border-color:var(--gold);animation:rankUp .7s 2 alternate}
+@keyframes rankUp{to{box-shadow:0 0 22px #ffda4b;transform:scale(1.02)}}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.ladder div{background:#1f1746;border:2px solid #4d3d7c;border-radius:10px;padding:8px 2px;font-size:.88rem}
+.ladder img{width:50px;image-rendering:pixelated;display:block;margin:0 auto 4px}
+.ladder b,.ladder small{display:block}
+.ladder .here{border-color:var(--gold)}.ladder .here small{color:var(--gold)}
+.ladder .locked img{filter:brightness(0) opacity(.55)}
+.ladder .locked b{color:#a99bd0}
+@media(min-width:851px) and (max-height:820px){.setup{gap:7px;padding-block:12px}.setup #tip{min-height:1.33em}.setup .rankCard{padding-block:4px}}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div id="dust"></div>
 <div id="fighters" aria-hidden="true"></div>
@@ -466,8 +483,8 @@ function landscape(){
   g.restore()
  }
 }
-function sprite(blue,pose="idle"){
- const palette={x:'#221739',o:blue?'#757bef':'#ff8a36',a:blue?'#acbdff':'#ffbf57',t:blue?'#4647a6':'#ce4930',p:'#ff8295',w:'#fff4dc',s:'#f6c6ab',r:blue?'#18c7dc':'#f32c54',d:blue?'#247bbd':'#ac1d48',h:blue?'#80fbfd':'#ff7880'};
+function sprite(blue,pose="idle",look={}){
+ const palette={x:'#221739',o:blue?'#757bef':'#ff8a36',a:blue?'#acbdff':'#ffbf57',t:blue?'#4647a6':'#ce4930',p:'#ff8295',w:'#fff4dc',s:'#f6c6ab',r:blue?'#18c7dc':'#f32c54',d:blue?'#247bbd':'#ac1d48',h:blue?'#80fbfd':'#ff7880',...look.coat};
  const rows=[
  '         xxx          xxx',
  '        xaaoxx      xxoaax',
@@ -498,6 +515,8 @@ function sprite(blue,pose="idle"){
  const c=document.createElement('canvas');c.width=30;c.height=26;const g=c.getContext('2d');
  rows.forEach((line,y)=>[...line].forEach((key,x)=>{if(palette[key]){g.fillStyle=palette[key];g.fillRect(x,y,1,1)}}));
  const draw=(x,y,w,h,k)=>{g.fillStyle=palette[k];g.fillRect(x,y,w,h)};
+ if(look.tufts)for(const x of [9,24])draw(x-1,0,4,2,'x');
+ if(look.stripes)for(const [x,y,w] of [[9,8,2],[9,10,3],[25,8,2],[24,10,3],[12,18,2],[18,16,2],[10,21,3]])draw(x,y,w,1,'x');
  if(pose!=='idle'){
   for(let x of [14,22]){
    draw(x-2,8,5,3,'a');draw(x-1,10,3,1,'w');
@@ -756,6 +775,7 @@ function setup(kind,language=-1,room='',editing=false){
  let selected=editing?getLanguages(base):language>=0?[language]:savedLanguages();
  stage.innerHTML=`<form class="panel setup">
  <h1>${editing?'Next match':group?'Party room':join?'Join room':kind==='record'?'Ghost duel':solo?'Practice':'Create room'}</h1>${kind==='record'?'<div class="hint">Play now against Mochi, then send the link. Your friend races a replay of your cat whenever they like.</div>':''}
+ ${kind==='bot'&&!recording?rankCard():''}
  ${!editing?`<label>Nickname<input id="name" autocomplete="off" maxlength="14" placeholder="${join?'Blue cat':'Orange cat'}" value="${escapeText(nickname)}"></label>`:''}
  ${join?`<label>Room code<input id="code" class="code" maxlength="9" autocomplete="off" spellcheck="false" required minlength="8" placeholder="XXXXXXXX" value="${escapeText(room)}"></label>`:`
  <div class="modes" role="group" aria-label="Game mode">${Object.entries(types).filter(([m])=>m!=="last"||group).sort(([a],[b])=>Number(a==='last')-Number(b==='last')).map(([m,t])=>`<button type="button" data-mode="${m}"><span aria-hidden="true">${t[2]}</span>${t[0]}</button>`).join('')}</div>
@@ -914,6 +934,7 @@ function remember(){
  recorded=stamp;
  const q=deck[round],k=q.l+'-'+q.w,old=mastery[k]||[0,0,0];
  const success=!!gain(q,picks[seat]);
+ mochiLearns(q,success,picks[seat]);
  mastery[k]=[old[0]+1,old[1]+Number(success),success?old[2]+1:0];save(memoryKey,mastery)
 }
 function masteredTotal(){return Object.values(mastery).filter(v=>v[2]>=3).length}
@@ -935,6 +956,7 @@ function adjust(ch,v){
 $('#sound').innerHTML=icon(Object.values(volume).some(Boolean)?'sound':'mute');
 $('#sound').onclick=()=>showDialog('<h2>Audio settings</h2>'+[['word','Pronunciation'],['voice','Announcer'],['fx','Game sounds']].map(([key,title])=>`<label class="volume">${title}<b id="vol-${key}">${Math.round(volume[key]*100)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(volume[key]*100)}" oninput="adjust('${key}',this.value)" onchange="${key==='fx'?'beep()':key==='voice'?'announce(5)':'playWord(cfg?.l>=0?cfg.l:0,0,false)'}"></label>`).join('')+'<p class="mini">Set a slider to zero to mute it. Match timers keep running.</p>');
 $('#info').onclick=()=>showDialog(`<h2>How to play</h2><p><b>Mystery Word</b> · One secret word a day, the same for everyone. Hear it, then guess the English meaning. Each miss unlocks a language closer to English. Yellow means the right category. Finishing keeps your streak. Every seventh day in a row earns a cat nap, which covers one missed day.</p><p><b>Ghost duel</b> · Play a round, then send the link. Your friend gets the same words and races a replay of your cat whenever they like. Any 1v1 or practice match can be sent from its result screen.</p><p>Duel a friend, host a party for 2–8, or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
+<p><b>Mochi and ranks</b> · Mochi learns how well you know each language and plays close to your level. Beat it in Practice to earn paws. Three paws take you up a rank, from Kitten to Tiger. Ghost recordings and mistake replays don’t count.</p>
 <p><b>Classic & Listening</b> · Correct answers earn 100 points plus up to 50 for speed. Listening hides the written prompt. Tap Replay to hear it again.</p>
 <p><b>Memory</b> · Study ten words together for 60 seconds. Everyone can opt to finish early. Try listening only for the quiz.</p>
 <p><b>Survival</b> · Five hearts. A miss or timeout costs one. The timer drops a second every five rounds down to three. If both lose their last heart together, the first round with only one correct answer decides the duel.</p>
@@ -1528,6 +1550,80 @@ function shareGhost(){
 addEventListener('hashchange',()=>{if(ghostCode())openGhost()});
 
 ;
+// Mochi keeps up with you: it learns how often you're right and how fast, then plays near that level.
+// Ranks are the visible climb. Each one asks for a stronger Mochi, so Tiger can't be won on easy words alone.
+const mochiKey='wr-mochi',pawsPerRank=3;
+// edge: how far above or below your own accuracy Mochi plays. floor: the least it plays at that rank. pace: its answer time against yours.
+const ranks=[
+ {name:'Kitten',edge:-.14,floor:.3,pace:1.3},
+ {name:'Tabby',edge:-.1,floor:.4,pace:1.22,coat:{o:'#a98467',a:'#d9b896',t:'#6b4a3a'}},
+ {name:'Alley Cat',edge:-.07,floor:.48,pace:1.16,coat:{o:'#6c7a89',a:'#9fb0bd',t:'#3e4857'}},
+ {name:'Bobcat',edge:-.05,floor:.56,pace:1.1,coat:{o:'#c8803f',a:'#edb979',t:'#6d3a1e'}},
+ {name:'Lynx',edge:-.03,floor:.64,pace:1.05,tufts:true,coat:{o:'#b9b2a4',a:'#e8e2d2',t:'#80766a'}},
+ {name:'Panther',edge:-.015,floor:.71,pace:1,coat:{o:'#3d3560',a:'#5d5388',t:'#2a2348',w:'#d8cdf0',s:'#a99bd0'}},
+ {name:'Tiger',edge:0,floor:.78,pace:.96,stripes:true,coat:{o:'#e9eefb',a:'#ffffff',t:'#2b2440',s:'#c9d3ee'}}
+];
+const mochiCats=ranks.map((r,i)=>i?{idle:sprite(true,'idle',r),...Object.fromEntries(Object.keys(catPoses[1]).map(p=>[p,sprite(true,p,r)]))}:{idle:cats[1],...catPoses[1]});
+function loadMochi(){
+ const s=readSave(mochiKey),whole=(v,max)=>Number.isInteger(v)&&v>=0?Math.min(v,max):0,skill={};
+ for(const [k,v] of Object.entries(s.skill||{}))if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))skill[k]=[Math.max(-2,Math.min(4,v[0])),Math.max(0,v[1])];
+ return {rank:whole(s.rank,ranks.length-1),paws:whole(s.paws,pawsPerRank-1),wins:whole(s.wins,1e6),pace:Number.isFinite(s.pace)?Math.max(800,Math.min(12000,s.pace)):3300,skill}
+}
+let mochi=loadMochi(),rankNews=null,botHit=false;
+// Skill is kept per language, because being great at Spanish says little about your Arabic. Memory is separate: you've just studied those words.
+const skillKey=q=>cfg.m==='memory'?'memory':String(q.l);
+function skillOf(key){
+ if(mochi.skill[key])return mochi.skill[key];
+ // An unseen language starts between a beginner's level and your average elsewhere.
+ const known=Object.entries(mochi.skill).filter(([k])=>k!=='memory').map(([,v])=>v[0]);
+ return [key==='memory'?1.5:known.length?.25+known.reduce((a,b)=>a+b,0)/known.length/2:.5,0]
+}
+const chanceOf=q=>1/(1+Math.exp((cfg.m==='memory'?0:tier(q.w,q.l)*.5)-skillOf(skillKey(q))[0]));
+// Called once per answer. Ghost races and repeated mistakes don't count, since you've already seen those words.
+function mochiLearns(q,hit,pick){
+ if(mode==='ghost'||q.review)return;
+ const key=skillKey(q),[level,seen]=skillOf(key);
+ mochi.skill[key]=[Math.max(-2,Math.min(4,level+(hit-chanceOf(q))*Math.max(.18,.7/(1+seen*.12)))),seen+1];
+ if(hit)mochi.pace=Math.max(800,Math.min(12000,mochi.pace+(pick[1]-mochi.pace)*.12));
+ save(mochiKey,mochi)
+}
+function mochiPlan(q){
+ const r=ranks[mochi.rank],limit=seconds()*1000;
+ botHit=Math.random()<Math.min(.97,Math.max(r.floor-tier(q.w,q.l)*.05,chanceOf(q)+r.edge));
+ return Math.min(limit*.9,Math.max(700,mochi.pace*r.pace*(.6+Math.random()*.8)))
+}
+const ranked=()=>mode==='bot'&&!recording&&!replaySize;
+// A win earns a paw and three paws earn the next rank. A loss costs one paw, but never a rank. Kittens lose nothing.
+function scoreRank(){
+ rankNews=null;if(!ranked())return;
+ const before=mochi.rank,win=winner();
+ if(win===0){
+  mochi.wins++;
+  if(mochi.rank<ranks.length-1&&++mochi.paws===pawsPerRank){mochi.rank++;mochi.paws=0}
+ }else if(win===1&&mochi.rank)mochi.paws=Math.max(0,mochi.paws-1);
+ rankNews={up:mochi.rank>before,win};save(mochiKey,mochi)
+}
+function dressMochi(on){
+ const look=mochiCats[on?mochi.rank:0];
+ cats[1]=look.idle;Object.assign(catPoses[1],look)
+}
+const pawRow=()=>mochi.rank===ranks.length-1?'':`<span class="paws" role="img" aria-label="${mochi.paws} of ${pawsPerRank} paws">${Array.from({length:pawsPerRank},(_,i)=>`<i class="${i<mochi.paws?'on':''}"></i>`).join('')}</span>`;
+function rankGoal(){
+ if(mochi.rank===ranks.length-1)return `Top rank · ${mochi.wins} wins against Mochi`;
+ const left=pawsPerRank-mochi.paws;
+ return `Beat Mochi ${left===1?'once':left===2?'twice':'3 times'}${mochi.paws?' more':''} to reach ${ranks[mochi.rank+1].name}`
+}
+function rankCard(news){
+ const line=!news?rankGoal():news.up?'Rank up! Mochi will play harder now.':news.win===0?(mochi.rank===ranks.length-1?rankGoal():'+1 paw · '+rankGoal()):news.win<0?'A draw keeps your paws':mochi.rank?'Mochi took a paw. Your rank is safe.':'Kittens never lose paws';
+ return `<button type="button" class="rankCard${news?.up?' rankUp':''}" onclick="rankDialog()" aria-label="Your rank: ${ranks[mochi.rank].name}. Show all ranks"><img alt="" src="${mochiCats[mochi.rank].idle}"><span><b>${ranks[mochi.rank].name}</b><small>${line}</small></span>${pawRow()}</button>`
+}
+function rankDialog(){
+ showDialog(`<h2>Your climb</h2><p>Beat Mochi in Practice to earn a paw. Three paws take you up a rank. A loss costs a paw, but never a rank.</p>
+ <div class="ladder">${ranks.map((r,i)=>`<div class="${i>mochi.rank?'locked':i===mochi.rank?'here':''}"><img alt="" src="${mochiCats[i].idle}"><b>${r.name}</b>${i===mochi.rank?'<small>You</small>':''}</div>`).join('')}</div>
+ <p class="mini">Mochi learns your accuracy and speed in each language and plays close to it. Every rank makes it sharper.</p>`)
+}
+
+;
 let hearts,streaks,wins,study,studyReady,guestReady,misses=[],localPaused=false,pausedAt=0,lastEmote=0;
 function makeQuestion(w,l,rev,review=false){
  const groups=[0,6,18,28,38,44,56,64,78,84,96,...Array.from({length:17},(_,k)=>108+k*12)],end=groups.findIndex(i=>i>w);
@@ -1562,7 +1658,7 @@ function noteMiss(q,points){
 }
 function stopGame(){
  if(party){party.close();party=null}
- resetCats();recording=false;runback=null;wantReview=false;replaySize=0;sudden=false;
+ dressMochi(false);resetCats();recording=false;runback=null;wantReview=false;replaySize=0;sudden=false;
  silence();clearInterval(timer);clearInterval(pulse);clearTimeout(retry);
  if(relay){let old=relay;relay=null;old.send({kind:'leave'},peer).finally(()=>old.close())}
  phase='idle';match=null;peer=null;locked=null;again=false;lastPacket=-1;step=0;pausedAt=0;localPaused=false;editRoom=false;lastEmote=0;
@@ -1682,7 +1778,7 @@ function receive(m){
 function begin(){
  if(seat)return;
  clearInterval(timer);silence();editRoom=false;if(seriesDone())wins=[0,0];
- resetBoard();match=randomId();deck=mode==='ghost'?ghost.deck.slice():makeDeck(cfg);replaySize=runback||mode==='ghost'?deck.length:0;step++;
+ dressMochi(mode==='bot');resetBoard();match=randomId();deck=mode==='ghost'?ghost.deck.slice():makeDeck(cfg);replaySize=runback||mode==='ghost'?deck.length:0;step++;
  if(mode==='ghost')countTry();
  if(cfg.m==='memory'){
   study=shuffle(deck.map(q=>[q.w,q.l]));phase='study';deadline=now()+60000;studyScreen();send();startLoop()
@@ -1720,7 +1816,7 @@ function tick(){
   $('#time').textContent=Math.max(0,left/1000).toFixed(1)+'s';
   if(mode==='bot'&&!picks[1]&&now()>botAt){
    const q=deck[round],right=q.choices.indexOf(q.w);
-   picks[1]=[Math.random()<.66?right:(right+1+Math.floor(Math.random()*3))%4,Math.min(seconds()*1000,Math.round(seconds()*1000-left))];check()
+   picks[1]=[botHit?right:(right+1+Math.floor(Math.random()*3))%4,Math.min(seconds()*1000,Math.round(seconds()*1000-left))];check()
   }
   if(mode==='ghost'&&!picks[1]&&now()>=botAt){picks[1]=ghost.picks[round];check()}
   if(!seat&&phase==='play'&&left<-(offline()?0:400))finishRound()
@@ -1736,11 +1832,12 @@ function nextQuestion(){
  if((!survival&&round>=deckSize())||(survival&&(hearts.includes(0)||mode==='ghost'&&round>=deck.length))){
   runback=null;
   if(winner()!==-1)wins[winner()]++;
+  scoreRank();
   phase='end';step++;send();return results()
  }
  if(round===deck.length)deck.push(...makeDeck(cfg));
  phase='play';step++;picks=[null,null];locked=null;deadline=now()+seconds()*1000;
- botAt=mode==='ghost'?now()+(ghost.picks[round]?.[1]??Infinity):now()+seconds()*(190+Math.random()*490);
+ botAt=mode==='ghost'?now()+(ghost.picks[round]?.[1]??Infinity):now()+(mode==='bot'?mochiPlan(deck[round]):Infinity);
  send();showQuestion()
 }
 function showQuestion(){
@@ -1798,6 +1895,7 @@ function results(withSound=true){
  resetCats();const win=winner(),won=win===seat,correct=historyLog.filter(r=>r[seat+2]>0).length;
  if(withSound){
   [440,554,659,880].forEach((f,i)=>beep(won?f:f*.65,.22,.11*i));
+  if(ranked()&&rankNews?.up)[660,880,1100,1320].forEach((f,i)=>beep(f,.16,.6+.12*i));
   announce(win<0?4:won?(correct===historyLog.length?9:2):3)
  }
  const mistakes=retryDeck().length,race=mode==='ghost',lead=race||recording;
@@ -1806,6 +1904,7 @@ function results(withSound=true){
  <div class="summary"><h1 class="win">${seriesDone()?(won?'Series won!':'Series lost'):won?'Victory!':win<0?'It’s a draw!':'Defeat'}</h1>
  <div>${correct} / ${historyLog.length} correct · ${detail}</div></div>
  ${players()}
+ ${ranked()?rankCard(rankNews):''}
  <div class="review">${historyLog.slice().sort((x,y)=>!!x[seat+2]-!!y[seat+2]).map(r=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}${r[1]===0?' · '+hskLabel(r[0]):''}</small></div>${soundButtons(r[1],r[0])}<b class="${r[seat+2]?'win':'lose'}">${r[seat+2]?(cfg.m==='survival'?'✓':'+'+r[seat+2]):'Miss'}</b></section>`).join('')}</div>
  ${emoteBar()}${myRun()?`<button class="btn ${lead?'gold':'ghostBtn'}" id="sendGhost" onclick="shareGhost()">${icon('ghost')} ${lead?'Send my ghost':'Send as ghost duel'}</button>`:''}${mistakes?`<button id="mistakes" class="btn purple" onclick="${race?'practiceMistakes()':'duelAgain(true)'}">Replay mistakes · ${mistakes}</button>`:''}<div class="row"><button class="btn ${lead?'':'gold'}" id="rematch" onclick="rematch()">${race?'Race again':seriesDone()?'New series':cfg.best>1?'Next duel':mode==='bot'?'Play again':'Rematch'}</button>
  ${race?'<button class="btn" onclick="newGhost()">New words</button>':seat?'':'<button class="btn" onclick="setup(mode,-1,roomCode,true)">Settings</button>'}</div>

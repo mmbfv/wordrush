@@ -10,6 +10,10 @@ One secret word a day, the same for everyone, picked from the date on your devic
 
 Choose Play a friend, then Ghost duel. Play a round against Mochi and send the link. Your friend gets the same words, choices and clock, and races a replay of your cat whenever they like. No room or open tab is needed. Any 1v1 or practice match can also be sent from its result screen. The link itself holds the nickname, words, answers and times, so anyone who has it can play it. In Survival the race lasts as many rounds as the recorded run, and the cat with more hearts wins. Sudden death rounds are not recorded. After a race, Send my ghost passes on your own run and New words records a fresh one with the same settings.
 
+## Mochi and ranks
+
+In Practice, Mochi learns your accuracy in each language and your answer speed, then plays close to that level. A win earns a paw and three paws take you up a rank: Kitten, Tabby, Alley Cat, Bobcat, Lynx, Panther, Tiger. A loss costs one paw but never a rank, and a Kitten loses nothing. Higher ranks make Mochi more accurate and faster. Matches recorded for a ghost duel and mistake replays don't change your rank. Rank and skill are saved in the current browser.
+
 ## Rules
 
 Pick any combination of 20 languages. The game shuffles each group of selected languages before using one again. Short matches can cover a subset. The picker remembers your choices on this device. Rising difficulty moves from beginner through intermediate to advanced over the match, or every five rounds in heart modes. Each language includes 300 words and short expressions at three difficulties. Mandarin uses simplified characters and optional pinyin. For 1v1, choose a single duel, first to two wins or first to three. A tie awards neither side a win.
