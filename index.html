@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WordRush • Language Duels & Parties</title>
+<title>Language Rush • Language Duels & Parties</title>
 <meta name="description" content="Play online with 2–8 friends across 20 languages. Or sharpen your skills against a bot.">
 <style>*{box-sizing:border-box}
 :root{--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
@@ -195,7 +195,7 @@ kbd{position:absolute;left:9px;top:10px;font-size:.82rem;color:#704981}
 .volume{margin:21px 0}.volume b{float:right;color:var(--gold)}.volume input{padding:0;accent-color:var(--gold);cursor:pointer}
 dialog .review{padding:4px 8px;margin-bottom:12px}
 .progressBtn{color:#fff7e2;background:#251943ed;border:2px solid #735799;border-radius:22px;padding:8px 18px;font-size:.96rem;box-shadow:0 3px var(--ink)}
-.progressBtn span,.progressBtn b{color:var(--gold)}.home{gap:clamp(16px,3.8vh,38px)}
+.progressBtn span,.progressBtn b{color:var(--gold)}.home{gap:clamp(16px,3.8vh,38px)}.home .logo{width:min(78vw,600px,62vh);margin-inline:auto}
 .strip{gap:clamp(4px,.75vw,12px);max-width:96vw;padding:10px 12px}
 .strip .flag{width:min(6.6vw,35px)}
 .battle{position:relative;display:flex;justify-content:center;align-items:center;height:78px;border:3px solid #1e143e;border-radius:13px;background:linear-gradient(#3c2868d9,#7e4588c7 73%,#ecac81 74%,#b9607d 78%,#493266 79%);box-shadow:0 3px #201535;overflow:hidden;isolation:isolate}
@@ -244,7 +244,7 @@ dialog .review{padding:4px 8px;margin-bottom:12px}
 .hearts{font-size:1.45rem}
 @media(min-width:851px) and (max-width:1180px){.playing .fighter{width:13vw;left:8%}.playing .fighter.b{left:92%}}
 @media(max-width:850px){.playing #fighters{opacity:0}.playing main{padding-block:70px 20px}.strip{padding:10px 8px}.strip button{padding:0}.hearts{font-size:1.02rem;letter-spacing:0}.player{gap:4px}.player img{width:32px}.battle{height:65px}.miniCat{width:51px;left:5%}.cat1{left:auto;right:5%}.battle b{font-size:.8rem;letter-spacing:.08em}.arena .word{min-height:155px}.arena{gap:10px}.arena .answers button{min-height:65px}.setup .row{gap:7px}.setup select{padding-inline:8px 22px;font-size:.92rem;background-position:right 5px center}.setup h1{font-size:1.52rem}.arena .word{padding-block:8px}.review section{min-width:0}}
-@media(max-width:650px){.home{gap:3vh}.strip{gap:1.6vw}.strip .flag{width:6.4vw}.home .logo{width:94vw}.progressBtn{padding:7px 13px}.home .stack{width:min(67vw,290px)}.fighter{bottom:17%;width:22vw}.versus{font-size:.89rem}.versus small{font-size:.65rem}.scores{gap:4px}.setup .modes button{min-height:40px}}
+@media(max-width:650px){.home{gap:3vh}.strip{gap:1.6vw}.strip .flag{width:6.4vw}.home .logo{width:min(94vw,46vh)}.progressBtn{padding:7px 13px}.home .stack{width:min(67vw,290px)}.fighter{bottom:8.8%;width:min(22vw,10.5vh);left:14%}.fighter.b{left:86%}.versus{font-size:.89rem}.versus small{font-size:.65rem}.scores{gap:4px}.setup .modes button{min-height:40px}}
 @media(max-width:390px){.hearts{font-size:.85rem}.player img{width:25px}.player b{font-size:.76rem}.arena .answers button{font-size:1rem}.arena .scores{padding-inline:6px}.lang{font-size:.82rem}}
 @media(max-height:765px){.arena{gap:9px}.arena .word{min-height:140px;padding-block:7px;gap:4px}.arena .prompt{min-height:80px}.arena .answers button{min-height:55px}.arena .scores{padding-block:7px}.arena .battle{height:59px}.arena .miniCat{width:45px}.home{gap:15px}.home .stack{gap:10px}.home .stack .btn{min-height:48px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -359,6 +359,8 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
 .daily details .review{margin-top:8px}
 .daily details .review section{grid-template-columns:auto minmax(0,1fr) auto}
 .daily details .review section>span:last-child{display:none}
+@media(max-width:380px){.home .subtitle{font-size:.72rem;letter-spacing:.12em;white-space:nowrap}}
+@media(max-width:345px){.home .stack .dailyBtn{font-size:.95rem;grid-template-columns:18px 1fr auto;white-space:nowrap}.home .stack .btn{min-height:43px}.home .stack{gap:8px}.home{margin-bottom:16px}}
 @media(max-width:410px){.daily{padding:18px 12px}.daily .soundPair{gap:4px}.daily .hear{min-width:38px;padding:5px 7px}.daily .review .hear{width:auto}.daily .review .soundPair{flex-direction:row}}
 .home .ghostBtn,.result .ghostBtn{--fill:#c9d6ff;--shine:#eef2ff;--rim:#8d9be0}
 .friends h1{font-size:2.2rem;text-shadow:0 3px var(--ink)}
@@ -466,6 +468,8 @@ function landscape(){
    if(r()<.25)pine(x,y,Math.floor((10+r()*28)*(1-x/w*1.65)),col)
    rect(x,y,1,251-y,col)
   }
+  // Phones get a lower cliff so the cats fit under the menu. Row 228 of 250 matches .fighter's bottom:8.8%.
+  if(innerWidth<=650)g.translate(0,28);
   for(let i=0;i<45;i++){
    let x=r()*w*.31,y=195+r()*12;
    oval(x,y,7,5,'#1c1949');oval(x,y,5,3,'#463181')
@@ -543,21 +547,23 @@ function sprite(blue,pose="idle",look={}){
 const cats=[sprite(false),sprite(true)];
 const catPoses=[0,1].map(i=>Object.fromEntries(['dash','ready','joy','ouch','sad','crown','cheer'].map(p=>[p,sprite(i,p)])));
 function logo(){
- const chars={W:[99,99,99,107,107,127,119,99],O:[62,127,99,99,99,99,127,62],R:[126,127,99,127,126,108,102,99],D:[124,126,103,99,99,103,126,124],U:[99,99,99,99,99,99,127,62],S:[63,127,96,126,63,3,127,126],H:[99,99,99,127,127,99,99,99]};
- const c=document.createElement('canvas');c.width=154;c.height=29;
+ const chars={L:[96,96,96,96,96,96,127,127],A:[62,127,99,99,127,127,99,99],N:[99,115,123,127,111,103,99,99],G:[63,127,96,103,103,99,127,62],E:[127,127,96,126,126,96,127,127],R:[126,127,99,127,126,108,102,99],U:[99,99,99,99,99,99,127,62],S:[63,127,96,126,63,3,127,126],H:[99,99,99,127,127,99,99,99]};
+ const c=document.createElement('canvas');c.width=142;c.height=60;
  const g=c.getContext('2d');
+ // Each line is a word, its left and top edge, pixel size and four face colors.
+ const lines=[['LANGUAGE',6,4,2,['#fff','#fffdf2','#eef2ff','#c6ceff']],['RUSH',10,26,3,['#fff48a','#ffde4f','#ffc233','#ff9626']]];
  function letters(edge,dy,color){
-  [...'WORDRUSH'].forEach((k,i)=>chars[k].forEach((bits,y)=>{
+  for(const [word,left,top,s,face] of lines)[...word].forEach((k,i)=>chars[k].forEach((bits,y)=>{
    for(let j=0;j<7;j++)if(bits&(64>>j)){
-    let x=6+16*i+j*2+Math.floor((7-y)/2)+(i>=4?12:0);
-    g.fillStyle=color||(! (i>=4)?['#fff','#fffdf2','#eef2ff','#c6ceff']:['#fff48a','#ffde4f','#ffc233','#ff9626'])[y>>1];
-    g.fillRect(x-edge,y*2+4+dy-edge,2+edge*2,2+edge*2)
+    const x=left+8*s*i+j*s+Math.floor((7-y)*s/4);
+    g.fillStyle=color||face[y>>1];
+    g.fillRect(x-edge,y*s+top+dy-edge,s+edge*2,s+edge*2)
    }
   }))
  }
  letters(3,5,'#211334');letters(3,0,'#211334');letters(1,4,'#653372');letters(1,2,'#211334');letters(0,0);
- const bolt=['       yyyyyy','      yyyyyy','     yyyyyy','    yyyyyy','   yyyyyy','  yyyyyyyyyyy',' yyyyyyyyyyy','     yyyyyy','    yyyyyy','   yyyyy','   yyyy','  yyy',' yy','y'];
- for(let e of [2,0])bolt.forEach((l,y)=>[...l].forEach((v,x)=>{if(v==='y'){g.fillStyle=e?'#211334':y<5?'#fff782':'#ffb424';g.fillRect(69+x-e,1+y*2-e,1+2*e,2+2*e)}}));
+ const bolt=['        yyyyyyyy','       yyyyyyyy','      yyyyyyyy','     yyyyyyyy','    yyyyyyyy','   yyyyyyyyyyyyy','  yyyyyyyyyyyyy','       yyyyyyy','      yyyyyy','     yyyyyy','    yyyyy','   yyyyy','  yyyy','  yy'];
+ for(let e of [2,0])bolt.forEach((l,y)=>[...l].forEach((v,x)=>{if(v==='y'){g.fillStyle=e?'#211334':y<5?'#fff782':'#ffb424';g.fillRect(115+x-e,26+y*2-e,1+2*e,2+2*e)}}));
  return c.toDataURL()
 }
 const brand=logo();
@@ -709,7 +715,7 @@ function friends(){
 function home(){
  stopGame();document.body.className='';$('#toast').textContent='';
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- stage.innerHTML=`<section class="home"><div><img class="logo" alt="WordRush" src="${brand}"><div class="subtitle">20 languages · 2–8 players</div></div>
+ stage.innerHTML=`<section class="home"><div><img class="logo" alt="Language Rush" src="${brand}"><div class="subtitle">20 languages · 2–8 players</div></div>
  <div class="stack">${dailyButton()}<button class="btn gold" onclick="friends()">${icon('friends')}Play a friend</button>
  <button class="btn purple" onclick="setup('bot')">${icon('bot')}Practice</button></div>
  <button class="progressBtn" onclick="progressDialog()"><span>★</span> Word mastery <b>${masteredTotal()}</b></button>
@@ -1430,7 +1436,7 @@ function guessDaily(w){
 function dailyGrid(){return daily.guesses.map((g,i)=>flagEmoji[daily.clues[i]]+dailyMark(g)).join(' ')}
 function shareText(){
  const n=liveStreak();
- return `WordRush Mystery #${daily.day}  ${dailyWon()?daily.guesses.length:'X'}/${dailyTries}\n${dailyGrid()}${n>1?`\n🔥 ${n} days`:''}`+(location.protocol==='file:'?'':'\n'+location.origin+location.pathname+'#daily')
+ return `Language Rush Mystery #${daily.day}  ${dailyWon()?daily.guesses.length:'X'}/${dailyTries}\n${dailyGrid()}${n>1?`\n🔥 ${n} days`:''}`+(location.protocol==='file:'?'':'\n'+location.origin+location.pathname+'#daily')
 }
 async function shareDaily(){
  return shareOut(shareText(),'Result copied! Paste it to a friend.')
@@ -1535,9 +1541,9 @@ function ghostText(){
  if(mode==='ghost'){
   const them=ghostScore(ghost),win=winner(),unit=cfg.m==='survival'?' hearts':'',tries=ghostTries(),who=ghost.name?ghost.name+'’s ghost':'a ghost';
   const line=win===0?`I beat ${who} ${mine}–${them}${unit}`:win===1?`I lost to ${who} ${mine}–${them}${unit}`:`I tied with ${who} ${mine}–${them}${unit}`;
-  return `${line} in WordRush (${what})${tries>1?`, try ${tries}`:''}. Now race mine:\n${url}`
+  return `${line} in Language Rush (${what})${tries>1?`, try ${tries}`:''}. Now race mine:\n${url}`
  }
- const score=cfg.m!=='survival'?`I scored ${mine} in WordRush`:mine?`I survived ${run.length} rounds of WordRush with ${mine} of 5 hearts`:`I lasted ${run.length} rounds of WordRush Survival`;
+ const score=cfg.m!=='survival'?`I scored ${mine} in Language Rush`:mine?`I survived ${run.length} rounds of Language Rush with ${mine} of 5 hearts`:`I lasted ${run.length} rounds of Language Rush Survival`;
  return `${score} (${what}). Race my ghost:\n${url}`
 }
 async function shareOut(text,done){

@@ -1,4 +1,4 @@
-# WordRush 3
+# Language Rush
 
 Open the [game](https://mmbfv.github.io/wordrush/), choose Play a friend, create a duel or a party for 2–8 players and share the invite link. You can also enter the code under Join room. Duels use eight characters. Party codes start with P and have nine characters. Keep the host tab open and active. Everyone should refresh after an update. Practice works with Mochi Bot.
 
