@@ -2,6 +2,10 @@
 
 Open the [game](https://mmbfv.github.io/wordrush/), create a duel or a party for 2–8 players and share the invite link. You can also enter the code under Join room. Duels use eight characters. Party codes start with P and have nine characters. Keep the host tab open and active. Everyone should refresh after an update. Practice works with Mochi Bot.
 
+## Mystery Word
+
+One secret word a day, the same for everyone, picked from the date on your device. Hear it and guess the English meaning in six tries. Each miss or skip unlocks a language closer to English. Yellow means the right category, red means the wrong one. Finishing the puzzle keeps your streak, solved or not. Every seventh day in a row earns a cat nap that covers one missed day, up to two saved. Share result copies a grid without the answer. Add #daily to the game link to open the puzzle directly. Streaks are saved in the current browser.
+
 ## Rules
 
 Pick any combination of 20 languages. The game shuffles each group of selected languages before using one again. Short matches can cover a subset. The picker remembers your choices on this device. Rising difficulty moves from beginner through intermediate to advanced over the match, or every five rounds in heart modes. Each language includes 300 words and short expressions at three difficulties. Mandarin uses simplified characters and optional pinyin. For 1v1, choose a single duel, first to two wins or first to three. A tie awards neither side a win.

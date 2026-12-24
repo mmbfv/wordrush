@@ -333,6 +333,33 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
 }
 @media(max-width:380px){.slot small{display:none}.slot .pcat{width:22px}.slot{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){.slot,.pcat,.slot:after,.slot .pcat,.podium>div{animation:none!important}}
+.home .dailyBtn{--fill:#ffa9cf;--shine:#ffd9ea;--rim:#d9689f}
+.dailyBtn small{font-size:.77rem;white-space:nowrap;background:#251946;color:#ffc6df;border-radius:8px;padding:4px 7px}
+.home .stack .dailyBtn{grid-template-columns:30px 1fr auto}
+.daily{display:grid;gap:12px;width:min(100%,520px)}
+.daily p{margin:0}
+.daily form{gap:7px}
+.daily form input{margin-top:0}
+.clues{display:grid;gap:7px;text-align:left}
+.clues section{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 11px;background:#211846;border:2px solid #67569c;border-radius:11px}
+.clues small,.clues em{display:block;font-style:normal;overflow-wrap:anywhere}
+.clues small{color:#dacfff;margin-top:2px}
+.clues em small{display:inline;margin-left:7px}
+.clues .now{border-color:var(--mint);background:#243758}
+.clues .hit{border-color:#64efbc;background:#1d4f50}
+.clues .close{border-color:var(--gold)}
+.clues .cold{border-color:#ff828c}
+#matches{display:flex;flex-wrap:wrap;gap:7px;min-height:40px}
+#matches button{background:#4b3b80;border:1px solid #8776c0;border-radius:9px;padding:8px 12px;min-height:40px}
+.daily .row button:not(.btn){background:#1f1746;border:2px solid #645095;border-radius:10px;padding:9px;font-size:.92rem;min-height:42px}
+.dailyEnd>b{font-size:1.5rem}
+.dailyEnd p{font-size:1.15rem}.dailyEnd strong{color:var(--gold)}
+.dailyEnd .grid{font-size:1.25rem;margin-top:8px;line-height:1.5}
+.daily summary{cursor:pointer;font-weight:bold;color:var(--mint);padding:6px}
+.daily details .review{margin-top:8px}
+.daily details .review section{grid-template-columns:auto minmax(0,1fr) auto}
+.daily details .review section>span:last-child{display:none}
+@media(max-width:410px){.daily{padding:18px 12px}.daily .soundPair{gap:4px}.daily .hear{min-width:38px;padding:5px 7px}.daily .review .hear{width:auto}.daily .review .soundPair{flex-direction:row}}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div id="dust"></div>
 <div id="fighters" aria-hidden="true"></div>
@@ -640,7 +667,7 @@ function home(){
  stopGame();document.body.className='';$('#toast').textContent='';
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  stage.innerHTML=`<section class="home"><div><img class="logo" alt="WordRush" src="${brand}"><div class="subtitle">20 languages · 2–8 players</div></div>
- <div class="stack"><button class="btn gold" onclick="setup('host')">${icon('plus')}1v1 duel</button>
+ <div class="stack">${dailyButton()}<button class="btn gold" onclick="setup('host')">${icon('plus')}1v1 duel</button>
  <button class="btn partyBtn" onclick="setup('party')"><span aria-hidden="true">♛</span> Party room <small>2–8</small></button>
  <button class="btn" onclick="setup('guest')">${icon('join')}Join room</button>
  <button class="btn purple" onclick="setup('bot')">${icon('bot')}Practice</button></div>
@@ -885,7 +912,7 @@ function adjust(ch,v){
 }
 $('#sound').innerHTML=icon(Object.values(volume).some(Boolean)?'sound':'mute');
 $('#sound').onclick=()=>showDialog('<h2>Audio settings</h2>'+[['word','Pronunciation'],['voice','Announcer'],['fx','Game sounds']].map(([key,title])=>`<label class="volume">${title}<b id="vol-${key}">${Math.round(volume[key]*100)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(volume[key]*100)}" oninput="adjust('${key}',this.value)" onchange="${key==='fx'?'beep()':key==='voice'?'announce(5)':'playWord(cfg?.l>=0?cfg.l:0,0,false)'}"></label>`).join('')+'<p class="mini">Set a slider to zero to mute it. Match timers keep running.</p>');
-$('#info').onclick=()=>showDialog(`<h2>How to play</h2><p>Duel a friend, host a party for 2–8, or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
+$('#info').onclick=()=>showDialog(`<h2>How to play</h2><p><b>Mystery Word</b> · One secret word a day, the same for everyone. Hear it, then guess the English meaning. Each miss unlocks a language closer to English. Yellow means the right category. Finishing keeps your streak. Every seventh day in a row earns a cat nap, which covers one missed day.</p><p>Duel a friend, host a party for 2–8, or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
 <p><b>Classic & Listening</b> · Correct answers earn 100 points plus up to 50 for speed. Listening hides the written prompt. Tap Replay to hear it again.</p>
 <p><b>Memory</b> · Study ten words together for 60 seconds. Everyone can opt to finish early. Try listening only for the quiz.</p>
 <p><b>Survival</b> · Five hearts. A miss or timeout costs one. The timer drops a second every five rounds down to three. If both lose their last heart together, the first round with only one correct answer decides the duel.</p>
@@ -1259,6 +1286,121 @@ class PartyRoom{
 }
 
 ;
+// Mystery Word: one secret word a day, the same for everyone. The date picks the word, so no server is needed.
+const dailyStart=Date.UTC(2026,11,23),dailyTries=6;
+const dailyDay=()=>{const d=new Date();return Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-dailyStart)/864e5)+1)};
+// Clue categories follow the order of the word table. Each entry is [first word, category].
+const topics=[[0,'Greetings'],[6,'Food & drink'],[18,'Animals'],[28,'Numbers'],[38,'Colors'],[44,'Nature & weather'],[56,'People'],[64,'Places & travel'],[74,'Everyday things'],[78,'Time'],[84,'Actions'],[96,'Body'],[108,'Everyday things'],[120,'Directions'],[132,'Places & travel'],[144,'Describing words'],[156,'Nature & weather'],[168,'Food & drink'],[180,'Actions'],[204,'Feelings'],[216,'Work'],[228,'Society'],[240,'Ideas'],[252,'Actions'],[288,'Describing words']];
+const topicOf=w=>topics.findLast(t=>t[0]<=w)[1];
+// One language from each group, from furthest from English to closest.
+const clueGroups=[[0,1,2,4,5],[3,6,18,19],[16,17],[7,9,11,12],[10,14,15],[8,13]];
+// These sound like English in too many languages to be a mystery.
+const giveaways=new Set([7,8,13,14,15,62,63,66,69,70,100,116,132,133,134,136,137,171]);
+// Skip these languages for these words: too close to English, or the same as another word.
+const tells={0:[3],16:[17],23:[6],25:[6,17],26:[3],34:[16],60:[6],65:[17],68:[17],72:[6],98:[1],105:[1],115:[2],119:[6],139:[1],143:[6],160:[1],169:[16],174:[17],212:[17]};
+const flagEmoji=['CN','KR','JP','ID','VN','TH','PH','FR','DE','ES','DK','IT','BR','NL','SE','NO','PL','RU','TR','SA'].map(c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))));
+function seeded(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dailyPuzzle(day){
+ const pool=words.map((_,w)=>w).filter(w=>w<216&&!giveaways.has(w)),turn=Math.floor((day-1)/pool.length);
+ const order=seeded(7919*(turn+1));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(order()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const w=pool[(day-1)%pool.length],pick=seeded(104729+day);
+ return {w,clues:clueGroups.map(g=>{const a=g.filter(l=>!tells[w]?.includes(l));return a[Math.floor(pick()*a.length)]})}
+}
+const dailyKey='wr-daily',dailyStatsKey='wr-daily-stats';
+let daily=null,dailyTimer,dailyText=false;
+function loadDaily(){
+ const day=dailyDay();
+ if(daily?.day!==day){
+  const old=readSave(dailyKey),valid=old.day===day&&Array.isArray(old.guesses)&&old.guesses.length<=dailyTries&&old.guesses.every(g=>g===-1||validWord(g,0));
+  daily={day,guesses:valid?old.guesses:[],...dailyPuzzle(day)}
+ }
+ return daily
+}
+const dailyWon=()=>daily.guesses.at(-1)===daily.w;
+const dailyDone=()=>dailyWon()||daily.guesses.length>=dailyTries;
+function dailyStats(){return {streak:0,best:0,played:0,wins:0,naps:0,last:0,...readSave(dailyStatsKey)}}
+// A saved cat nap covers one missed day.
+function liveStreak(s=dailyStats()){return s.last&&dailyDay()-s.last-1<=s.naps?s.streak:0}
+function recordDaily(){
+ const s=dailyStats(),missed=daily.day-s.last-1;
+ if(daily.day<=s.last)return;
+ if(s.last&&missed<=s.naps){s.naps-=missed;s.streak++}else{s.streak=1;s.naps=0}
+ if(s.streak%7===0)s.naps=Math.min(2,s.naps+1);
+ s.best=Math.max(s.best,s.streak);s.played++;s.wins+=Number(dailyWon());s.last=daily.day;save(dailyStatsKey,s)
+}
+function dailyButton(){
+ loadDaily();const n=liveStreak();
+ return `<button class="btn dailyBtn" onclick="openDaily()"><span aria-hidden="true">?</span> Mystery Word <small>${dailyDone()?'✓ Done':n?'🔥 '+n:'Daily'}</small></button>`
+}
+const dailyMark=g=>g===-1?'⬛':g===daily.w?'🟩':topicOf(g)===topicOf(daily.w)?'🟨':'🟥';
+function openDaily(){beep();silence();document.body.className='playing';dailyText=false;loadDaily();renderDaily();if(!dailyDone())speak(daily.clues[daily.guesses.length],daily.w,false,false)}
+function renderDaily(){
+ clearInterval(dailyTimer);
+ const done=dailyDone(),won=dailyWon(),used=daily.guesses.length,shown=done?used:used+1,s=dailyStats();
+ const rows=daily.clues.slice(0,shown).map((l,i)=>{
+  const g=daily.guesses[i],hit=g===daily.w,close=g>=0&&topicOf(g)===topicOf(daily.w);
+  const note=g===undefined?'What does it mean?':g===-1?'Skipped':hit?words[g][0]:`${words[g][0]} · ${close?'right category: ':'not '}${topicOf(g)}`;
+  return `<section class="${g===undefined?'now':g===-1?'':hit?'hit':close?'close':'cold'}">${flag(l)}<div><b>${languages[l]}</b>${dailyText||done?`<em>${term(daily.w,l)}</em>`:''}<small>${note}</small></div>${soundButtons(l,daily.w)}</section>`
+ }).join('');
+ stage.innerHTML=`<section class="panel daily"><h1>Mystery Word <span class="win">#${daily.day}</span></h1>
+ ${done?`<div class="dailyEnd"><b class="${won?'win':'lose'}">${won?['First try!','Brilliant!','Great ear!','Got it!','Nice save!','Phew!'][used-1]:'Not today'}</b><p>The word was <strong>${words[daily.w][0]}</strong></p><div class="grid">${dailyGrid()}</div></div>`
+ :`<p>One word, spoken in a new language after each guess. What does it mean in English?</p>`}
+ <div class="clues">${rows}</div>
+ ${done?`<button class="btn gold" onclick="shareDaily()">${icon('copy')} Share result</button>
+ <div class="personal"><div>Streak<b>🔥 ${liveStreak(s)}</b></div><div>Best<b>${s.best}</b></div><div>Solved<b>${s.wins}/${s.played}</b></div><div>Cat naps<b>${s.naps}</b></div></div>
+ <p class="mini" id="dailyNext"></p>
+ <details><summary>Hear it in all 20 languages</summary><div class="review">${allLanguages.map(l=>`<section>${flag(l)}<div><b>${languages[l]}</b><small>${term(daily.w,l)}</small></div>${soundButtons(l,daily.w)}<span></span></section>`).join('')}</div></details>
+ <button class="btn purple" onclick="setup('host')">Duel a friend</button>`
+ :`<form id="guessForm" autocomplete="off"><label for="guess">Guess ${used+1} of ${dailyTries}</label><input id="guess" placeholder="Type an English word" autocapitalize="off" spellcheck="false" autocomplete="off"><div id="matches"></div></form>
+ <div class="row"><button type="button" onclick="dailyText=!dailyText;renderDaily()">${dailyText?'Hide':'Show'} writing</button><button type="button" onclick="guessDaily(-1)">${used+1<dailyTries?'Skip to next language':'Give up'}</button></div>`}
+ ${back}</section>`;
+ daily.clues.slice(0,shown).forEach(l=>warm(l,daily.w));
+ if(done){dailyCountdown();dailyTimer=setInterval(dailyCountdown,1000);return}
+ const input=$('#guess');
+ input.oninput=()=>{$('#matches').innerHTML=dailyMatches(input.value).map(w=>`<button type="button" onclick="guessDaily(${w})">${words[w][0]}</button>`).join('')};
+ $('#guessForm').onsubmit=e=>{
+  e.preventDefault();
+  const list=dailyMatches(input.value),text=plainWord(input.value),exact=list.filter(w=>plainWord(words[w][0])===text);
+  if(exact.length===1)guessDaily(exact[0]);
+  else if(list.length===1)guessDaily(list[0]);
+  else toast(list.length?'Pick a word from the list.':'That word isn’t in the game. Try another.')
+ }
+}
+const plainWord=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z ]/g,'').trim().replace(/^to /,'');
+function dailyMatches(value){
+ const text=plainWord(value);if(!text)return [];
+ return words.map((r,w)=>[plainWord(r[0]),w]).filter(([s,w])=>s.includes(text)&&!daily.guesses.includes(w))
+  .sort(([a],[b])=>Number(b===text)-Number(a===text)||Number(b.startsWith(text))-Number(a.startsWith(text))||a.localeCompare(b)).slice(0,6).map(a=>a[1])
+}
+function guessDaily(w){
+ if(!daily||dailyDone()||w!==-1&&(!validWord(w,0)||daily.guesses.includes(w)))return;
+ daily.guesses.push(w);save(dailyKey,{day:daily.day,guesses:daily.guesses});
+ const done=dailyDone(),won=dailyWon();
+ if(done)recordDaily();
+ renderDaily();
+ if(won)[440,554,659,880].forEach((f,i)=>beep(f,.22,.11*i));else beep(170,.19);
+ if(done){performCat(0,won?'crown':'sad');performCat(1,won?'joy':'sad');scrollTo(0,0);speak(daily.clues[daily.guesses.length-1],daily.w,false,false)}
+ else speak(daily.clues[daily.guesses.length],daily.w,false,false)
+}
+function dailyGrid(){return daily.guesses.map((g,i)=>flagEmoji[daily.clues[i]]+dailyMark(g)).join(' ')}
+function shareText(){
+ const n=liveStreak();
+ return `WordRush Mystery #${daily.day}  ${dailyWon()?daily.guesses.length:'X'}/${dailyTries}\n${dailyGrid()}${n>1?`\n🔥 ${n} days`:''}`+(location.protocol==='file:'?'':'\n'+location.origin+location.pathname+'#daily')
+}
+async function shareDaily(){
+ const text=shareText();
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('Result copied! Paste it to a friend.')}catch{prompt('Copy your result',text)}
+}
+function dailyCountdown(){
+ const el=$('#dailyNext');if(!el)return clearInterval(dailyTimer);
+ if(dailyDay()!==daily.day){clearInterval(dailyTimer);el.innerHTML='<button class="btn gold" onclick="openDaily()">Play the new word</button>';return}
+ const d=new Date(),left=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/1000));
+ el.textContent=`Next word in ${Math.floor(left/3600)}h ${String(Math.floor(left/60)%60).padStart(2,'0')}m ${String(left%60).padStart(2,'0')}s`
+}
+
+;
 let hearts,streaks,wins,study,studyReady,guestReady,misses=[],localPaused=false,pausedAt=0,lastEmote=0;
 function makeQuestion(w,l,rev,review=false){
  const groups=[0,6,18,28,38,44,56,64,78,84,96,...Array.from({length:17},(_,k)=>108+k*12)],end=groups.findIndex(i=>i>w);
@@ -1543,6 +1685,6 @@ function results(withSound=true){
 function rematch(){duelAgain(false)}
 addEventListener('keydown',e=>{if((party||phase==='play')&&!e.repeat&&/^[1-4]$/.test(e.key))choose(Number(e.key)-1)});
 const invite=location.hash.slice(1).toUpperCase();
-if((invite.length===8||partyCode(invite))&&[...invite].every(c=>alphabet.includes(c)))setup('guest',-1,invite);else home();
+if((invite.length===8||partyCode(invite))&&[...invite].every(c=>alphabet.includes(c)))setup('guest',-1,invite);else{home();if(invite==='DAILY')openDaily()}
 
 </script></body></html>
