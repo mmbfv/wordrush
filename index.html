@@ -360,6 +360,17 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
 .daily details .review section{grid-template-columns:auto minmax(0,1fr) auto}
 .daily details .review section>span:last-child{display:none}
 @media(max-width:410px){.daily{padding:18px 12px}.daily .soundPair{gap:4px}.daily .hear{min-width:38px;padding:5px 7px}.daily .review .hear{width:auto}.daily .review .soundPair{flex-direction:row}}
+.home .ghostBtn,.result .ghostBtn{--fill:#c9d6ff;--shine:#eef2ff;--rim:#8d9be0}
+.friends h1{font-size:2.2rem;text-shadow:0 3px var(--ink)}
+.friends .btn small{font-size:.77rem;white-space:nowrap;background:#251946;color:#ffe791;border-radius:8px;padding:4px 7px}
+.home.friends .stack .btn{grid-template-columns:30px 1fr auto}
+.ghostBtn small{font-size:.77rem;white-space:nowrap;background:#251946;color:#d3dcff;border-radius:8px;padding:4px 7px}
+.home .stack .ghostBtn{grid-template-columns:30px 1fr auto}
+.ghostly .fighter.b,.ghostly .player.p1 img,.ghostly .miniCat.cat1,.ghostCat{opacity:.55;filter:drop-shadow(0 0 7px #a9e6ff)}
+.ghostIntro{gap:12px}
+.ghostIntro p{margin:0}
+.ghostCat{width:104px;image-rendering:pixelated;justify-self:center;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div id="dust"></div>
 <div id="fighters" aria-hidden="true"></div>
@@ -608,6 +619,8 @@ class Relay{
 ;
 const $=q=>document.querySelector(q), stage=$('#stage'),popup=$('#popup');
 const icons={
+friends:'M3 2h4v3h10V2h4v15h-3v3H6v-3H3zM7 9v4h3V9zM14 9v4h3V9z',
+ghost:'M6 2h12v3h3v17h-4v-3h-3v3h-4v-3H7v3H3V5h3zM7 8v5h4V8zM14 8v5h4V8z',
 plus:'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
 join:'M13 2h9v20h-9v-3h6V5h-6zM8 5l8 7-8 7v-5H2v-4h6z',
 bot:'M11 1h2v4h5v2h3v3h2v6h-2v4H3v-4H1v-6h2V7h3V5h5zM6 8v9h12V8zM8 10h2v4H8zM14 10h2v4h-2z',
@@ -663,13 +676,22 @@ $('#fighters').innerHTML=cats.map((c,i)=>'<div class="fighter '+(i?'b':'a')+'"><
 
 let nickname='';try{nickname=localStorage.getItem('wr-name')||''}catch{}
 const back='<button class="back" type="button" onclick="home()">Main menu</button>';
+const backFriends='<button class="back" type="button" onclick="friends()">Back</button>';
+function friends(){
+ stopGame();beep();document.body.className='';
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ stage.innerHTML=`<section class="home friends"><h1>Play a friend</h1>
+ <div class="stack"><button class="btn gold" onclick="setup('host')">${icon('plus')}1v1 duel <small>Live</small></button>
+ <button class="btn ghostBtn" onclick="setup('record')">${icon('ghost')}Ghost duel <small>Anytime</small></button>
+ <button class="btn partyBtn" onclick="setup('party')"><span aria-hidden="true">♛</span> Party room <small>2–8</small></button>
+ <button class="btn" onclick="setup('guest')">${icon('join')}Join room <small>Code</small></button></div>
+ <button class="exit" onclick="home()">Main menu</button></section>`
+}
 function home(){
  stopGame();document.body.className='';$('#toast').textContent='';
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  stage.innerHTML=`<section class="home"><div><img class="logo" alt="WordRush" src="${brand}"><div class="subtitle">20 languages · 2–8 players</div></div>
- <div class="stack">${dailyButton()}<button class="btn gold" onclick="setup('host')">${icon('plus')}1v1 duel</button>
- <button class="btn partyBtn" onclick="setup('party')"><span aria-hidden="true">♛</span> Party room <small>2–8</small></button>
- <button class="btn" onclick="setup('guest')">${icon('join')}Join room</button>
+ <div class="stack">${dailyButton()}<button class="btn gold" onclick="friends()">${icon('friends')}Play a friend</button>
  <button class="btn purple" onclick="setup('bot')">${icon('bot')}Practice</button></div>
  <button class="progressBtn" onclick="progressDialog()"><span>★</span> Word mastery <b>${masteredTotal()}</b></button>
  <button class="pickLang" id="homeLang" onclick="pickLanguages()">${langSummary(savedLanguages())}</button></section>`
@@ -730,24 +752,24 @@ function choices(list,current){
 }
 function setup(kind,language=-1,room='',editing=false){
  beep();silence();document.body.className='playing';editRoom=editing;
- const join=kind==='guest',solo=kind==='bot',group=kind==='party',base=editing?cfg:{...standard,l:language};
+ const join=kind==='guest',solo=kind==='bot'||kind==='record',group=kind==='party',base=editing?cfg:{...standard,l:language};
  let selected=editing?getLanguages(base):language>=0?[language]:savedLanguages();
  stage.innerHTML=`<form class="panel setup">
- <h1>${editing?'Next match':group?'Party room':join?'Join room':solo?'Practice':'Create room'}</h1>
+ <h1>${editing?'Next match':group?'Party room':join?'Join room':kind==='record'?'Ghost duel':solo?'Practice':'Create room'}</h1>${kind==='record'?'<div class="hint">Play now against Mochi, then send the link. Your friend races a replay of your cat whenever they like.</div>':''}
  ${!editing?`<label>Nickname<input id="name" autocomplete="off" maxlength="14" placeholder="${join?'Blue cat':'Orange cat'}" value="${escapeText(nickname)}"></label>`:''}
  ${join?`<label>Room code<input id="code" class="code" maxlength="9" autocomplete="off" spellcheck="false" required minlength="8" placeholder="XXXXXXXX" value="${escapeText(room)}"></label>`:`
  <div class="modes" role="group" aria-label="Game mode">${Object.entries(types).filter(([m])=>m!=="last"||group).sort(([a],[b])=>Number(a==='last')-Number(b==='last')).map(([m,t])=>`<button type="button" data-mode="${m}"><span aria-hidden="true">${t[2]}</span>${t[0]}</button>`).join('')}</div>
  <div class="hint" id="tip" aria-live="polite"></div>
  <button type="button" class="pickLang" id="mix">${langSummary(selected)}</button>
- <div class="row"><label>Difficulty<select id="level">${choices([[0,'Beginner'],[1,'Intermediate'],[2,'Advanced'],[3,'All levels']],base.level)}</select></label><label ${group?'hidden':''}>Series<select id="series">${choices([[1,'Single duel'],[3,'Best of 3'],[5,'Best of 5']],base.best)}</select></label></div>
+ <div class="row"><label>Difficulty<select id="level">${choices([[0,'Beginner'],[1,'Intermediate'],[2,'Advanced'],[3,'All levels']],base.level)}</select></label><label ${group||kind==='record'?'hidden':''}>Series<select id="series">${choices([[1,'Single duel'],[3,'Best of 3'],[5,'Best of 5']],base.best)}</select></label></div>
  <div class="row"><label id="length">Rounds<select id="rounds">${choices([5,10,20].map(n=>[n,n]),base.n)}</select></label>
  <label>Timer<select id="timer">${choices([6,10,15].map(n=>[n,n+' sec']),base.t)}</select></label></div>
  <label class="check"><input type="checkbox" id="rise" ${base.rise?'checked':''}>Increase difficulty as we play</label>
  <label class="check" id="soundRule"><input type="checkbox" id="listenOnly" ${base.hear&&base.m!=='listen'?'checked':''}>Listening only</label>
  <label id="translate">Translate<select id="direction">${choices([[0,'Into English'],[1,'From English'],[2,'Both ways']],base.d)}</select></label>
  <label class="check" id="roman"><input type="checkbox" id="hints" ${base.h?'checked':''}>Show reading hints</label>`}
- <button type="submit" class="btn gold">${editing?(solo?'Start practice':'Update room'):join?'Join room':solo?'Play vs bot':'Get invite link'}</button>
- ${editing?'<button type="button" class="back" onclick="cancelEdit()">Cancel</button>':back}</form>`;
+ <button type="submit" class="btn gold">${editing?(solo?'Start practice':'Update room'):join?'Join room':kind==='record'?'Play my round':solo?'Play vs bot':'Get invite link'}</button>
+ ${editing?'<button type="button" class="back" onclick="cancelEdit()">Cancel</button>':kind==='bot'?back:backFriends}</form>`;
  let variant=base.m;
  if(!join){
   const buttons=document.querySelectorAll('.modes button');
@@ -789,7 +811,7 @@ function settings(s){return `<div class="settings"><b>${types[s.m][0]} · ${lang
 function players(){
  return `<section class="scores">${names.map((n,i)=>`<div class="player p${i}"><img alt="" src="${cats[i]}"><div><b>${escapeText(n)}${i===seat?' · You':''}</b>${cfg.m==='survival'?'':`<strong>${scores[i]}</strong>`}
  ${cfg.m==='survival'?`<div class="hearts" aria-label="${hearts[i]} hearts remaining">${'♥'.repeat(hearts[i])}<span>${'♥'.repeat(5-hearts[i])}</span></div>`:''}
- </div><span class="bubble"></span></div>`).join(`<div class="versus">${wins[0]} : ${wins[1]}<small>${cfg.best>1?'BO'+cfg.best:'WINS'}</small></div>`)}</section>`
+ </div><span class="bubble"></span></div>`).join(mode==='ghost'?'<div class="versus">VS</div>':`<div class="versus">${wins[0]} : ${wins[1]}<small>${cfg.best>1?'BO'+cfg.best:'WINS'}</small></div>`)}</section>`
 }
 async function copyInvite(){
  const link=location.protocol==='file:'?roomCode:location.origin+location.pathname+'#'+roomCode;
@@ -806,7 +828,7 @@ function lobby(){
  ${connected&&!seat?'<button class="btn gold" onclick="begin()">Start duel</button><button onclick="setup(mode,-1,roomCode,true)">Change settings</button>':''}
  ${connected?emoteBar():''}${back}</section>`
 }
-function emoteBar(){return mode==='bot'?'':`<div class="emotes">${emojis.map((s,i)=>`<button aria-label="${['Fire','Laugh','Shocked','Applause'][i]}" onclick="emote(${i})">${s}</button>`).join('')}</div>`}
+function emoteBar(){return offline()?'':`<div class="emotes">${emojis.map((s,i)=>`<button aria-label="${['Fire','Laugh','Shocked','Applause'][i]}" onclick="emote(${i})">${s}</button>`).join('')}</div>`}
 function react(i,j){
  if(!Number.isInteger(j)||!emojis[j])return;
  const b=$('.p'+i+' .bubble');if(!b)return;
@@ -876,7 +898,7 @@ function retryDeck(){
 function duelAgain(review=false){
  if(!seat)runback=review||runback?.length?retryDeck():null;
  if(seat)wantReview=review;
- if(mode==='bot'||(!seat&&remotePick))return begin();
+ if(offline()||(!seat&&remotePick))return begin();
  again=true;send();$('#rematch').disabled=true;
  if($('#mistakes'))$('#mistakes').disabled=true;
  $('#remind').textContent='Waiting for your friend…'
@@ -912,13 +934,13 @@ function adjust(ch,v){
 }
 $('#sound').innerHTML=icon(Object.values(volume).some(Boolean)?'sound':'mute');
 $('#sound').onclick=()=>showDialog('<h2>Audio settings</h2>'+[['word','Pronunciation'],['voice','Announcer'],['fx','Game sounds']].map(([key,title])=>`<label class="volume">${title}<b id="vol-${key}">${Math.round(volume[key]*100)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(volume[key]*100)}" oninput="adjust('${key}',this.value)" onchange="${key==='fx'?'beep()':key==='voice'?'announce(5)':'playWord(cfg?.l>=0?cfg.l:0,0,false)'}"></label>`).join('')+'<p class="mini">Set a slider to zero to mute it. Match timers keep running.</p>');
-$('#info').onclick=()=>showDialog(`<h2>How to play</h2><p><b>Mystery Word</b> · One secret word a day, the same for everyone. Hear it, then guess the English meaning. Each miss unlocks a language closer to English. Yellow means the right category. Finishing keeps your streak. Every seventh day in a row earns a cat nap, which covers one missed day.</p><p>Duel a friend, host a party for 2–8, or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
+$('#info').onclick=()=>showDialog(`<h2>How to play</h2><p><b>Mystery Word</b> · One secret word a day, the same for everyone. Hear it, then guess the English meaning. Each miss unlocks a language closer to English. Yellow means the right category. Finishing keeps your streak. Every seventh day in a row earns a cat nap, which covers one missed day.</p><p><b>Ghost duel</b> · Play a round, then send the link. Your friend gets the same words and races a replay of your cat whenever they like. Any 1v1 or practice match can be sent from its result screen.</p><p>Duel a friend, host a party for 2–8, or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
 <p><b>Classic & Listening</b> · Correct answers earn 100 points plus up to 50 for speed. Listening hides the written prompt. Tap Replay to hear it again.</p>
 <p><b>Memory</b> · Study ten words together for 60 seconds. Everyone can opt to finish early. Try listening only for the quiz.</p>
 <p><b>Survival</b> · Five hearts. A miss or timeout costs one. The timer drops a second every five rounds down to three. If both lose their last heart together, the first round with only one correct answer decides the duel.</p>
 <p><b>Party</b> · Ready up, then the host starts. Last Cat Standing gives you three hearts. Lose them all and cheer from the sidelines. If everyone goes out together, the last contenders get one heart back. Rising difficulty starts at beginner and climbs twice.</p><p><b>Series</b> · First to two or three wins. Tied games don’t count. A mistakes rematch uses only the words either player missed and counts toward the series. In Survival, they repeat until someone wins.</p><p class="mini">Only share your room link with your friend. Voices by ElevenLabs.</p>`);
 function battleStrip(){
- return `<div class="battle" aria-hidden="true">${[0,1].map(i=>`<div class="miniCat cat${i}"><img src="${cats[i]}" alt=""><i></i></div>`).join('')}<b>${sudden?'SUDDEN DEATH':clutch()?'LAST HEART':runback||replaySize?'SECOND CHANCE':cfg.best>1?'BEST OF '+cfg.best:'VS'}</b></div>`
+ return `<div class="battle" aria-hidden="true">${[0,1].map(i=>`<div class="miniCat cat${i}"><img src="${cats[i]}" alt=""><i></i></div>`).join('')}<b>${mode==='ghost'&&!clutch()?'GHOST RACE':sudden?'SUDDEN DEATH':clutch()?'LAST HEART':runback||replaySize?'SECOND CHANCE':cfg.best>1?'BEST OF '+cfg.best:'VS'}</b></div>`
 }
 function clutch(){return cfg?.m==='survival'&&(sudden||hearts.every(v=>v===1))}
 function intensity(){
@@ -1389,9 +1411,7 @@ function shareText(){
  return `WordRush Mystery #${daily.day}  ${dailyWon()?daily.guesses.length:'X'}/${dailyTries}\n${dailyGrid()}${n>1?`\n🔥 ${n} days`:''}`+(location.protocol==='file:'?'':'\n'+location.origin+location.pathname+'#daily')
 }
 async function shareDaily(){
- const text=shareText();
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text);toast('Result copied! Paste it to a friend.')}catch{prompt('Copy your result',text)}
+ return shareOut(shareText(),'Result copied! Paste it to a friend.')
 }
 function dailyCountdown(){
  const el=$('#dailyNext');if(!el)return clearInterval(dailyTimer);
@@ -1399,6 +1419,113 @@ function dailyCountdown(){
  const d=new Date(),left=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/1000));
  el.textContent=`Next word in ${Math.floor(left/3600)}h ${String(Math.floor(left/60)%60).padStart(2,'0')}m ${String(left%60).padStart(2,'0')}s`
 }
+
+;
+// Ghost duels: a link holds one player's whole run (words, choices, picks and times), so a friend can race it later without a server.
+const ghostModes=['classic','listen','memory','survival'],ghostTimers=[6,10,15],ghostMax=120,ghostKey='wr-ghosts';
+let ghost=null,recording=false,runLog=[];
+const offline=()=>mode==='bot'||mode==='ghost';
+const ghostTime=(s,r)=>1000*(s.m==='survival'?Math.max(3,s.t-Math.floor(r/5)):s.t);
+// The finished rounds of this device's player. Sudden death is left out because its length depends on the rival.
+function myRun(){
+ const run=[];
+ for(let i=0;i<Math.min(historyLog.length,ghostMax);i++){
+  if(!runLog[i])return null;
+  if(runLog[i].sudden)break;
+  run.push(runLog[i])
+ }
+ return run.length?run:null
+}
+function checksum(s){let n=7;for(const c of s)n=(n*33+alphabet.indexOf(c))%1021;return alphabet[n>>5]+alphabet[n&31]}
+function packGhost(name,s,run){
+ let bits='';
+ const put=(v,n)=>{bits+=v.toString(2).padStart(n,'0')},label=enc.encode(name);
+ put(1,4);put(ghostModes.indexOf(s.m),3);put(+!!s.hear,1);put(+!!s.h,1);put(+!!s.rise,1);put(s.level,2);put(s.d,2);put(ghostTimers.indexOf(s.t),2);
+ put(run.length,7);put(label.length,6);label.forEach(b=>put(b,8));
+ run.forEach(({q,pick},r)=>{
+  put(q.w,10);put(q.l,6);put(+!!q.rev,1);q.choices.forEach(w=>put(w,10));
+  put(pick?pick[0]:4,3);put(pick?Math.min(ghostTime(s,r),Math.max(0,Math.round(pick[1]))):0,14)
+ });
+ let out='';
+ for(let i=0;i<bits.length;i+=5)out+=alphabet[parseInt(bits.slice(i,i+5).padEnd(5,'0'),2)];
+ return out+checksum(out)
+}
+// Links come from outside, so every field is checked. Returns null when anything is off.
+function unpackGhost(code){
+ code=String(code).toUpperCase();
+ if(code.length<12||code.length>3000||[...code].some(c=>!alphabet.includes(c))||checksum(code.slice(0,-2))!==code.slice(-2))return null;
+ const bits=[...code.slice(0,-2)].map(c=>alphabet.indexOf(c).toString(2).padStart(5,'0')).join('');
+ let at=0;
+ const get=n=>{at+=n;return at>bits.length?NaN:parseInt(bits.slice(at-n,at),2)};
+ if(get(4)!==1)return null;
+ const s={m:ghostModes[get(3)],hear:!!get(1),h:!!get(1),rise:!!get(1),level:get(2),d:get(2),t:ghostTimers[get(2)],best:1,group:true},size=get(7),bytes=get(6);
+ if(!s.m||!s.t||s.d>2||!size||size>ghostMax||bytes>56)return null;
+ const name=dec.decode(Uint8Array.from({length:bytes},()=>get(8))).trim().slice(0,14),deck=[],picks=[];
+ for(let r=0;r<size;r++){
+  const q={w:get(10),l:get(6),rev:get(1),review:false,choices:[get(10),get(10),get(10),get(10)]},i=get(3),ms=get(14);
+  if(!validWord(q.w,q.l)||!q.choices.includes(q.w)||new Set(q.choices).size!==4||!q.choices.every(w=>validWord(w,q.l))||!(i<=4)||!(ms<=ghostTime(s,r)))return null;
+  deck.push(q);picks.push(i===4?null:[i,ms])
+ }
+ s.langs=[...new Set(deck.map(q=>q.l))].sort((a,b)=>a-b);s.l=s.langs.length===1?s.langs[0]:-1;
+ s.n=s.m==='survival'?96:size;
+ return {name,cfg:s,deck,picks,id:code.slice(-16)}
+}
+function ghostScore(g){
+ return g.deck.reduce((sum,q,r)=>{
+  const p=g.picks[r],hit=p&&q.choices[p[0]]===q.w;
+  return g.cfg.m==='survival'?sum-Number(!hit):sum+(hit?100+Math.round(50*(1-p[1]/ghostTime(g.cfg,r))):0)
+ },g.cfg.m==='survival'?5:0)
+}
+const ghostCode=()=>/^#g=/i.test(location.hash)?location.hash.slice(3):'';
+const ghostTries=()=>readSave(ghostKey)[ghost.id]||0;
+function countTry(){
+ const list=Object.entries(readSave(ghostKey)).filter(([k])=>k!==ghost.id).slice(-49);
+ save(ghostKey,Object.fromEntries([...list,[ghost.id,ghostTries()+1]]))
+}
+function clearLink(){if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function openGhost(){
+ stopGame();if(popup.open)popup.close();silence();
+ document.body.className='playing ghostly';ghost=unpackGhost(ghostCode());
+ if(!ghost){
+  document.body.className='playing';
+  stage.innerHTML=`<section class="panel box"><h2>This ghost got away</h2><p>The link looks cut off or damaged. Ask your friend to copy it again.</p>${back}</section>`;return
+ }
+ const score=ghostScore(ghost),tries=ghostTries(),n=ghost.deck.length,name=escapeText(ghost.name||'A friend');
+ stage.innerHTML=`<form class="panel box ghostIntro"><img class="ghostCat" alt="" src="${cats[1]}"><h1>${name} challenges you!</h1>
+ <p>${ghost.cfg.m==='survival'?(score?`Their cat finished ${n} rounds with ${score} of 5 hearts. Keep more to win.`:`Their cat lasted ${n} rounds. Outlast it to win.`):`Same words, same clock. Beat <strong class="win">${score}</strong> points to win.`}</p>
+ ${settings({...ghost.cfg,n})}
+ <label>Nickname<input id="name" autocomplete="off" maxlength="14" placeholder="Orange cat" value="${escapeText(nickname)}"></label>
+ <button type="submit" class="btn gold">${icon('ghost')} Race the ghost</button>
+ ${tries?`<div class="mini">You’ve raced this ghost ${tries===1?'once':tries+' times'}.</div>`:''}${back}</form>`;
+ $('form').onsubmit=e=>{
+  e.preventDefault();nickname=$('#name').value.trim().slice(0,14);try{localStorage.setItem('wr-name',nickname)}catch{}
+  launch('ghost','',ghost.cfg)
+ }
+}
+// Play fresh words with the same settings, to answer with a ghost of your own.
+function newGhost(){clearLink();launch('record','',{...cfg,group:false})}
+function practiceMistakes(){
+ clearLink();runback=retryDeck();mode='bot';names[1]='Mochi Bot';wins=[0,0];document.body.classList.remove('ghostly');begin()
+}
+function ghostText(){
+ const run=myRun(),url=location.href.split('#')[0]+'#g='+packGhost(nickname,cfg,run);
+ const mine=ghostScore({cfg,deck:run.map(r=>r.q),picks:run.map(r=>r.pick)}),what=`${types[cfg.m][0]}, ${langLabel(getLanguages(cfg))}`;
+ if(mode==='ghost'){
+  const them=ghostScore(ghost),win=winner(),unit=cfg.m==='survival'?' hearts':'',tries=ghostTries(),who=ghost.name?ghost.name+'’s ghost':'a ghost';
+  const line=win===0?`I beat ${who} ${mine}–${them}${unit}`:win===1?`I lost to ${who} ${mine}–${them}${unit}`:`I tied with ${who} ${mine}–${them}${unit}`;
+  return `${line} in WordRush (${what})${tries>1?`, try ${tries}`:''}. Now race mine:\n${url}`
+ }
+ const score=cfg.m!=='survival'?`I scored ${mine} in WordRush`:mine?`I survived ${run.length} rounds of WordRush with ${mine} of 5 hearts`:`I lasted ${run.length} rounds of WordRush Survival`;
+ return `${score} (${what}). Race my ghost:\n${url}`
+}
+async function shareOut(text,done){
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast(done)}catch{prompt('Copy this and send it',text)}
+}
+function shareGhost(){
+ return shareOut(ghostText(),location.protocol==='file:'?'Copied! This test link only opens on this computer.':'Ghost link copied! Paste it to a friend.')
+}
+addEventListener('hashchange',()=>{if(ghostCode())openGhost()});
 
 ;
 let hearts,streaks,wins,study,studyReady,guestReady,misses=[],localPaused=false,pausedAt=0,lastEmote=0;
@@ -1427,7 +1554,7 @@ function noteMiss(q,points){
  if(old>=0)misses.splice(old,1);
  if(points.every(Boolean))return;
  misses.push([q.w,q.l]);if(misses.length>30)misses.shift();
- if(q.review||cfg.m==='memory')return;
+ if(q.review||cfg.m==='memory'||mode==='ghost')return;
  // Repeat at most one word per four rounds, after several unrelated prompts.
  const i=deck.findIndex((a,k)=>k>=round+3&&a.l===q.l&&(!cfg.rise||tier(q.w,q.l)===tier(a.w,a.l)));
  if(i>=0&&!deck.slice(Math.max(round+1,i-2),i+3).some(q=>q.review))
@@ -1435,15 +1562,15 @@ function noteMiss(q,points){
 }
 function stopGame(){
  if(party){party.close();party=null}
- resetCats();runback=null;wantReview=false;replaySize=0;sudden=false;
+ resetCats();recording=false;runback=null;wantReview=false;replaySize=0;sudden=false;
  silence();clearInterval(timer);clearInterval(pulse);clearTimeout(retry);
  if(relay){let old=relay;relay=null;old.send({kind:'leave'},peer).finally(()=>old.close())}
  phase='idle';match=null;peer=null;locked=null;again=false;lastPacket=-1;step=0;pausedAt=0;localPaused=false;editRoom=false;lastEmote=0;
- document.body.classList.remove('paused')
+ document.body.classList.remove('paused','ghostly')
 }
 function resetBoard(){
  resetCats();sudden=false;replaySize=0;wantReview=false;
- scores=[0,0];hearts=[5,5];streaks=[0,0];picks=[null,null];locked=null;historyLog=[];round=0;study=[];deck=[];
+ scores=[0,0];hearts=[5,5];streaks=[0,0];picks=[null,null];locked=null;historyLog=[];runLog=[];round=0;study=[];deck=[];
  studyReady=false;guestReady=false;again=false;remotePick=false
 }
 function fail(reason){
@@ -1451,11 +1578,12 @@ function fail(reason){
  stage.innerHTML='<section class="panel box"><h2>Room closed</h2><p>'+escapeText(reason)+'</p>'+back+'</section>'
 }
 function launch(m,code,options){
- stopGame();beep();mode=m;cfg=options;roomCode=code;seat=+(mode==='guest');
- names=['Orange cat',mode==='bot'?'Mochi Bot':'Blue cat'];if(nickname)names[seat]=nickname;
+ stopGame();beep();recording=m==='record';mode=recording?'bot':m;cfg=options;roomCode=code;seat=+(mode==='guest');
+ names=['Orange cat',mode==='bot'?'Mochi Bot':mode==='ghost'?ghost.name||'Ghost cat':'Blue cat'];if(nickname)names[seat]=nickname;
  wins=[0,0];misses=[];resetBoard();phase='lobby';lastSeen=opened=now();
  [0,1,2,3,4,5,6,7,8,9,10,11,12,13].forEach(w=>warm(narrator,w));
- if(mode==='bot')return begin();
+ if(mode==='ghost')document.body.classList.add('ghostly');
+ if(offline())return begin();
  relay=new Relay(code,receive,(ok,msg)=>{
   if(msg)return fail(msg);
   if(!peer&&phase==='lobby')lobby();
@@ -1554,7 +1682,8 @@ function receive(m){
 function begin(){
  if(seat)return;
  clearInterval(timer);silence();editRoom=false;if(seriesDone())wins=[0,0];
- resetBoard();match=randomId();deck=makeDeck(cfg);replaySize=runback?deck.length:0;step++;
+ resetBoard();match=randomId();deck=mode==='ghost'?ghost.deck.slice():makeDeck(cfg);replaySize=runback||mode==='ghost'?deck.length:0;step++;
+ if(mode==='ghost')countTry();
  if(cfg.m==='memory'){
   study=shuffle(deck.map(q=>[q.w,q.l]));phase='study';deadline=now()+60000;studyScreen();send();startLoop()
  }else startCount()
@@ -1581,7 +1710,7 @@ function tick(){
  intensity();const left=deadline-now();
  if(phase==='study'){
   $('#studytime').textContent=Math.max(0,Math.ceil(left/1000))+'s';
-  if(!seat&&(left<=0||studyReady&&(mode==='bot'||guestReady)))startCount()
+  if(!seat&&(left<=0||studyReady&&(offline()||guestReady)))startCount()
  }else if(phase==='count'){
   const n=Math.max(0,Math.ceil(left/1000));
   if($('#count').textContent!==String(n||'GO!')){$('#count').textContent=n||'GO!';beep(n?480:960)}
@@ -1593,7 +1722,8 @@ function tick(){
    const q=deck[round],right=q.choices.indexOf(q.w);
    picks[1]=[Math.random()<.66?right:(right+1+Math.floor(Math.random()*3))%4,Math.min(seconds()*1000,Math.round(seconds()*1000-left))];check()
   }
-  if(!seat&&phase==='play'&&left<-(mode==='bot'?0:400))finishRound()
+  if(mode==='ghost'&&!picks[1]&&now()>=botAt){picks[1]=ghost.picks[round];check()}
+  if(!seat&&phase==='play'&&left<-(offline()?0:400))finishRound()
  }else if(phase==='reveal'&&!seat&&left<=0){round++;nextQuestion()}
 }
 function winner(){
@@ -1602,15 +1732,15 @@ function winner(){
 }
 function nextQuestion(){
  const survival=cfg.m==='survival';
- if(survival&&hearts.every(h=>h===0)){sudden=true;hearts=[1,1]}
- if((!survival&&round>=deckSize())||(survival&&hearts.includes(0))){
+ if(survival&&mode!=='ghost'&&hearts.every(h=>h===0)){sudden=true;hearts=[1,1]}
+ if((!survival&&round>=deckSize())||(survival&&(hearts.includes(0)||mode==='ghost'&&round>=deck.length))){
   runback=null;
   if(winner()!==-1)wins[winner()]++;
   phase='end';step++;send();return results()
  }
  if(round===deck.length)deck.push(...makeDeck(cfg));
  phase='play';step++;picks=[null,null];locked=null;deadline=now()+seconds()*1000;
- botAt=now()+seconds()*(190+Math.random()*490);
+ botAt=mode==='ghost'?now()+(ghost.picks[round]?.[1]??Infinity):now()+seconds()*(190+Math.random()*490);
  send();showQuestion()
 }
 function showQuestion(){
@@ -1629,7 +1759,7 @@ function choose(i){
  $('#feedback').textContent='Answer locked!';send();if(!seat)check()
 }
 function check(){
- if(picks.every(Boolean))finishRound();
+ if(picks.every(Boolean)||mode==='ghost'&&picks[0]&&!ghost.picks[round])finishRound();
  else if(picks[1])$('#feedback').textContent='Opponent locked in!'
 }
 function gain(q,p){return p&&q.choices[p[0]]===q.w?cfg.m==='survival'?1:100+Math.max(0,Math.round(50*(1-p[1]/(seconds()*1000)))):0}
@@ -1642,7 +1772,7 @@ function finishRound(){
  noteMiss(q,pts);historyLog.push([q.w,q.l,...pts]);send();reveal()
 }
 function reveal(){
- const q=deck[round];silence();questionScreen(q);remember();intensity();
+ const q=deck[round];silence();questionScreen(q);remember();intensity();runLog[round]={q,pick:picks[seat],sudden};
  let points=picks.map(p=>gain(q,p));points.forEach((v,i)=>animate(i,v>0));
  const mine=points[seat],combo=streaks[seat];
  const note=570+Math.min(7,combo)*62;
@@ -1653,7 +1783,7 @@ function reveal(){
  });
  $('.prompt').innerHTML=`<h1>${term(q.w,q.l,false,true)}</h1>${soundButtons(q.l,q.w)}`;
  $('#time').textContent=words[q.w][0]+(q.l===0?' · '+hskLabel(q.w):'');$('#timebar').style.width='0%';
- const survival=cfg.m==='survival',tiedOut=survival&&hearts.every(h=>!h);
+ const survival=cfg.m==='survival',tiedOut=survival&&mode!=='ghost'&&hearts.every(h=>!h);
  $('#feedback').textContent=survival?(tiedOut?'Sudden death · Only one correct wins':(mine?(combo>=2?combo+'× streak':'Safe!'):'−1 ♥')+'  ·  Rival '+(points[1-seat]?'safe':'−1 ♥')):(mine?(combo>=2?'🔥 '+combo+'× combo':'Correct!')+' +'+mine:picks[seat]?'Miss! +0':'Time’s up!')+'  ·  Rival +'+points[1-seat];
  if(mine&&combo===3){beep(1120,.14,.18);beep(1480,.21,.25)}
  if(tiedOut&&!sudden)announce(13);
@@ -1670,21 +1800,21 @@ function results(withSound=true){
   [440,554,659,880].forEach((f,i)=>beep(won?f:f*.65,.22,.11*i));
   announce(win<0?4:won?(correct===historyLog.length?9:2):3)
  }
- const mistakes=retryDeck().length;
+ const mistakes=retryDeck().length,race=mode==='ghost',lead=race||recording;
  const detail=sudden?'Sudden death':cfg.m==='survival'?'Hearts left · '+hearts[0]+' – '+hearts[1]:win<0?'Evenly matched':Math.abs(scores[0]-scores[1])+' point gap';
  stage.innerHTML=`<section class="match result">
  <div class="summary"><h1 class="win">${seriesDone()?(won?'Series won!':'Series lost'):won?'Victory!':win<0?'It’s a draw!':'Defeat'}</h1>
  <div>${correct} / ${historyLog.length} correct · ${detail}</div></div>
  ${players()}
  <div class="review">${historyLog.slice().sort((x,y)=>!!x[seat+2]-!!y[seat+2]).map(r=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}${r[1]===0?' · '+hskLabel(r[0]):''}</small></div>${soundButtons(r[1],r[0])}<b class="${r[seat+2]?'win':'lose'}">${r[seat+2]?(cfg.m==='survival'?'✓':'+'+r[seat+2]):'Miss'}</b></section>`).join('')}</div>
- ${emoteBar()}${mistakes?`<button id="mistakes" class="btn purple" onclick="duelAgain(true)">Replay mistakes · ${mistakes}</button>`:''}<div class="row"><button class="btn gold" id="rematch" onclick="rematch()">${seriesDone()?'New series':cfg.best>1?'Next duel':mode==='bot'?'Play again':'Rematch'}</button>
- ${seat?'':'<button class="btn" onclick="setup(mode,-1,roomCode,true)">Settings</button>'}</div>
- <div id="remind" class="exit">${remotePick?'Your friend wants a rematch!':'Session wins · '+wins.join(' – ')}</div><button class="exit" onclick="home()">Main menu</button></section>`;
+ ${emoteBar()}${myRun()?`<button class="btn ${lead?'gold':'ghostBtn'}" id="sendGhost" onclick="shareGhost()">${icon('ghost')} ${lead?'Send my ghost':'Send as ghost duel'}</button>`:''}${mistakes?`<button id="mistakes" class="btn purple" onclick="${race?'practiceMistakes()':'duelAgain(true)'}">Replay mistakes · ${mistakes}</button>`:''}<div class="row"><button class="btn ${lead?'':'gold'}" id="rematch" onclick="rematch()">${race?'Race again':seriesDone()?'New series':cfg.best>1?'Next duel':mode==='bot'?'Play again':'Rematch'}</button>
+ ${race?'<button class="btn" onclick="newGhost()">New words</button>':seat?'':'<button class="btn" onclick="setup(mode,-1,roomCode,true)">Settings</button>'}</div>
+ <div id="remind" class="exit">${race?(ghostTries()>1?'Try '+ghostTries()+' against this ghost':'First try against this ghost'):remotePick?'Your friend wants a rematch!':'Session wins · '+wins.join(' – ')}</div><button class="exit" onclick="home()">Main menu</button></section>`;
  [0,1].forEach(i=>performCat(i,win<0?'joy':win===i?'crown':'sad'))
 }
 function rematch(){duelAgain(false)}
 addEventListener('keydown',e=>{if((party||phase==='play')&&!e.repeat&&/^[1-4]$/.test(e.key))choose(Number(e.key)-1)});
-const invite=location.hash.slice(1).toUpperCase();
-if((invite.length===8||partyCode(invite))&&[...invite].every(c=>alphabet.includes(c)))setup('guest',-1,invite);else{home();if(invite==='DAILY')openDaily()}
+const invite=ghostCode()?'':location.hash.slice(1).toUpperCase();
+if((invite.length===8||partyCode(invite))&&[...invite].every(c=>alphabet.includes(c)))setup('guest',-1,invite);else if(ghostCode())openGhost();else{home();if(invite==='DAILY')openDaily()}
 
 </script></body></html>
