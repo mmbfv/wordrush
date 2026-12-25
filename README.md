@@ -20,7 +20,7 @@ Choose Play a friend, then Ghost duel. Play a round against Mochi and send the l
 
 ## Mochi and ranks
 
-In Practice, Mochi learns your accuracy in each language and your answer speed, then plays close to that level. A win earns a paw and three paws take you up a rank: Kitten, Tabby, Alley Cat, Bobcat, Lynx, Panther, Tiger. A loss costs one paw but never a rank, and a Kitten loses nothing. Higher ranks make Mochi more accurate and faster. Matches recorded for a ghost duel and mistake replays don't change your rank. Rank and skill are saved in the current browser.
+In Practice, Mochi learns your accuracy in each language and your answer speed, then plays close to that level. A win earns a paw and three paws take you up a rank: House Cat, Tabby, Alley Cat, Bobcat, Lynx, Panther, Tiger. A loss costs one paw but never a rank, and a House Cat loses nothing. Higher ranks make Mochi more accurate and faster. Matches recorded for a ghost duel and mistake replays don't change your rank. Rank and skill are saved in the current browser.
 
 ## Rules
 
