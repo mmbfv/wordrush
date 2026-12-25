@@ -464,6 +464,7 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
  .cats-meet .cats-in{right:calc(7% + 74px);max-width:44%}
 }
 @media(prefers-reduced-motion:reduce){.cats-near.cats-spark:after{opacity:0}}
+body{touch-action:manipulation}#fighters,.battle,.b16-perch,.lgCat,.cats-meet{user-select:none;-webkit-user-select:none}
 
 /* The canvas now draws its own fireflies and motes. */
 #dust .spark{display:none}
@@ -3118,14 +3119,15 @@ const Sfx=(()=>{
    chord(k,[57,60,64],0,.55,.065);chord(k,[53,57,65],.5,.5,.065);chord(k,[55,59,62],.98,.26,.06);chord(k,[48,60,64,67],1.2,.85,.075)
   },
   draw:k=>{[[72,0,.18],[76,.17,.18],[74,.34,.18],[72,.51,.5]].forEach(([m,t,d])=>note(k,m,t,d+.05,.17,{w:'triangle',a:.012,spread:4}));chord(k,[53,57,60],0,.5,.07);chord(k,[48,55,64],.51,.6,.07)},
-  meow:k=>{
-   const c=k.r.c,t=k.t,d=.46,o=c.createOscillator(),vib=c.createOscillator(),vg=c.createGain(),env=c.createGain();
+  // n shortens it, for a cat that is being tapped again and again.
+  meow:(k,n)=>{
+   const c=k.r.c,t=k.t,d=n?.27:.46,z=d/.46,o=c.createOscillator(),vib=c.createOscillator(),vg=c.createGain(),env=c.createGain();
    o.setPeriodicWave(k.r.p25);const f=o.frequency,w=k.wobble;
-   f.setValueAtTime(470*w,t);f.exponentialRampToValueAtTime(760*w,t+.13);f.linearRampToValueAtTime(720*w,t+.24);f.exponentialRampToValueAtTime(410*w,t+d);
+   f.setValueAtTime(470*w,t);f.exponentialRampToValueAtTime(760*w,t+.13*z);f.linearRampToValueAtTime(720*w,t+.24*z);f.exponentialRampToValueAtTime(410*w,t+d);
    vib.frequency.value=17;vg.gain.value=9;vib.connect(vg).connect(f);
-   env.gain.setValueAtTime(.0001,t);env.gain.linearRampToValueAtTime(.5,t+.07);env.gain.linearRampToValueAtTime(.42,t+.26);env.gain.exponentialRampToValueAtTime(.0001,t+d);env.connect(k.g);
+   env.gain.setValueAtTime(.0001,t);env.gain.linearRampToValueAtTime(.5,t+.07*z);env.gain.linearRampToValueAtTime(.42,t+.26*z);env.gain.exponentialRampToValueAtTime(.0001,t+d);env.connect(k.g);
    // Mouth shapes: closed "mi", open "ah", round "ow".
-   for(const [v,q,a,b,e] of [[.75,4,480,1050,520],[.36,7,2300,1650,950],[.1,8,3300,3000,2500]]){const p=c.createBiquadFilter(),g=c.createGain();p.type='bandpass';p.Q.value=q;p.frequency.setValueAtTime(a,t);p.frequency.exponentialRampToValueAtTime(b,t+.18);p.frequency.exponentialRampToValueAtTime(e,t+d);g.gain.value=v;o.connect(p).connect(g).connect(env)}
+   for(const [v,q,a,b,e] of [[.75,4,480,1050,520],[.36,7,2300,1650,950],[.1,8,3300,3000,2500]]){const p=c.createBiquadFilter(),g=c.createGain();p.type='bandpass';p.Q.value=q;p.frequency.setValueAtTime(a,t);p.frequency.exponentialRampToValueAtTime(b,t+.18*z);p.frequency.exponentialRampToValueAtTime(e,t+d);g.gain.value=v;o.connect(p).connect(g).connect(env)}
    for(const x of [o,vib]){x.start(t);x.stop(t+d+.02)}k.end=t+d
   },
   purr:k=>{
@@ -3161,13 +3163,18 @@ const Sfx=(()=>{
    if(!Number.isFinite(o.n))o.n=name==='right'||name==='combo'?Math.max(1,streak):0;
    const now=ctx.currentTime,at=now+Math.max(0,Math.min(5,+o.delay||0));let start=at+.004;
    while(recent.length&&recent[0].k.end<now)recent.shift();
-   if(name==='meow'||name==='purr'){
+   if(o.poke){
+    // Every tap is heard at once. Only the oldest calls fade, so a storm of taps stays clear and never gets loud.
+    const live=recent.filter(x=>x.poke&&!x.cut);
+    for(const x of live.slice(0,Math.max(0,live.length-3))){x.cut=true;x.k.g.gain.setTargetAtTime(0,now,.02)}
+    o.vol=(ducked?.4:.8)/Math.sqrt(1+Math.min(3,live.length)*.5)
+   }else if(name==='meow'||name==='purr'){
     if(recent.some(x=>(x.name==='meow'||x.name==='purr')&&x.k.end>at))return
    }else{
     // The rank-up fanfare waits for the win fanfare to finish.
     if(name==='rankup'){const w=recent.find(x=>x.name==='win'||x.name==='perfect');if(w)start=Math.max(start,w.k.end-.35)}
     for(const x of recent){
-     if(!(x.name in rank)||x.cut)continue;
+     if(!(x.name in rank)||x.cut||x.poke)continue;
      const gap=Math.abs(start-x.at);
      if(x.name===name&&(gap<.04||rank[name]>=8&&x.k.end>start))return;
      if(gap>=.04)continue;
@@ -3178,9 +3185,9 @@ const Sfx=(()=>{
     if(recent.length>12&&rank[name]<5)return
    }
    main.out.gain.setTargetAtTime(volume.fx*FX,now,.01);
-   const wobble=steady.has(name)?1+(Math.random()-.5)*.006:2**((Math.random()-.5)*.9/12);
+   const wobble=steady.has(name)?1+(Math.random()-.5)*.006:2**((Math.random()-.5)*.9/12)*2**((o.pitch||0)/12);
    o.vol=Math.max(0,Math.min(1,o.vol??1));
-   const k=make(main,name,start,o,wobble);recent.push({name,at:start,k});
+   const k=make(main,name,start,o,wobble);recent.push({name,at:start,k,poke:o.poke});
    setTimeout(()=>{try{k.g.disconnect()}catch{}},(k.end-now)*1000+900)
   }catch{}
  }
@@ -3719,14 +3726,26 @@ const Cats=(()=>{
  };
  for(const n of ['pointerdown','keydown','wheel','touchstart'])addEventListener(n,awake,{passive:true,capture:true});
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&(Math.abs(e.movementX)+Math.abs(e.movementY))>2)awake()},{passive:true});
+ // Tap a cat anywhere, as fast as you like: every tap answers. The notes climb while you keep going.
+ const catSpots=[['.fighter.a',0],['.fighter.b',1],['.miniCat.cat0',0],['.miniCat.cat1',1],['.player.p0 img',0],['.player.p1 img',1],['.cats-m0',0],['.cats-m1',1],['.b16-cat0',0],['.b16-cat1',1],['.lgCat',0]];
+ const climb=[0,2,4,7,9,12,9,7,4,2],pokes=[{n:0,t:-1e9},{n:0,t:-1e9}];
+ function pokeSound(i){
+  const p=pokes[i],t=performance.now(),again=t-p.t<900;p.n=again?p.n+1:0;p.t=t;
+  if(typeof sfx!=='function')return;
+  sfx('meow',{poke:true,n:again?1:0,pitch:(i?1:-6)+(again?climb[p.n%climb.length]:0)+(Math.random()*1.6-.8)})
+ }
  addEventListener('pointerdown',e=>{
-  if(phase!=='idle'||party||popup.open||e.target.closest?.('button,input,select,a,label,dialog,.panel'))return;
-  const box=document.querySelector('#fighters');if(getComputedStyle(box).opacity==='0')return;
-  pair.forEach((l,i)=>{
-   const r=document.querySelector(i?'.fighter.b':'.fighter.a').getBoundingClientRect();
-   if(l.mood!=='idle'||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
-   l.play(pick(['happy','surprise','smile'].map(a=>a==='happy'?[['happy',12]]:a)));if(typeof sfx==='function')sfx(i?'meow':'purr');if(i)say('poke',{gap:5000})
-  })
+  if(popup.open||e.button>0||e.target.closest?.('button,input,select,a,label,summary,dialog'))return;
+  const hit=catSpots.find(([q])=>{
+   const el=document.querySelector(q);if(!el)return false;
+   if(q.startsWith('.fighter')&&(e.target.closest?.('.panel')||getComputedStyle(document.querySelector('#fighters')).opacity==='0'))return false;
+   const r=el.getBoundingClientRect();return r.width>0&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+  if(!hit)return;
+  const [q,i]=hit,l=pair[i];pokeSound(i);
+  if(l.mood==='idle'||l.mood==='play')l.play(pick(['happy','surprise','smile'].map(a=>a==='happy'?[['happy',12]]:a)));
+  const img=document.querySelector(q),m=img.matches('img')?img:img.querySelector('img');
+  if(m&&!calm())m.animate([{scale:'1.12 .84'},{scale:'.94 1.1',offset:.5},{scale:'1'}],{duration:170,easing:'steps(5)'});
+  if(i&&phase==='idle'&&!party&&q==='.fighter.b')say('poke',{gap:5000})
  });
  let beat=0,lastHat=null;
  setInterval(()=>{
@@ -5818,7 +5837,7 @@ const Island=(()=>{
  // ---------- one living scene ----------
  function scene(canvas,{have,hat='',fresh=[],say=()=>{},done=()=>{}}){
   const V=have.some(i=>byId[i].fly||byId[i].sky)?[W,H,0,0]:[190,154,33,52];canvas.width=V[0];canvas.height=V[1];const g=canvas.getContext('2d'),calm=LR.calm(),t0=now(),own=new Set(have),born={},parts=[];
-  let last=0,raf=0,stopped=false,T=0,pets=0;
+  let last=0,raf=0,stopped=false,T=0,pets=0,petAt=-9;
   fresh.forEach((id,i)=>{if(calm)done(id);else born[id]=.7+i*1.05});
   const cat={x:131,y:132,dir:1,mode:'sit',until:2.5,path:[],hop:-9};
   const heart=(x,y)=>parts.push({k:'heart',x,y,vx:(Math.random()-.5)*9,vy:-15-Math.random()*8,born:T,life:1.5});
@@ -5843,7 +5862,7 @@ const Island=(()=>{
   function pet(){
    const lines=['Purrrr.','That is the good spot.','Mrrp!','Again, please.','Happy cat.'];
    cat.mode='happy';cat.until=T+2;cat.hop=T;cat.path=[];for(let i=0;i<(calm?1:5);i++)heart(cat.x-6+i*3,cat.y-16);
-   sound(pets%2?'meow':'purr',pets%2?760:190);say(lines[pets++%lines.length],'');if(calm)cat.until=1e9
+   typeof sfx==='function'?sfx('meow',{poke:true,n:T-petAt<.9?1:0,pitch:-6+[0,2,4,7,9,12,9,7,4,2][pets%10]}):beep(pets%2?760:190,.12);petAt=T;say(lines[pets++%lines.length],'');if(calm)cat.until=1e9
   }
   // Drawn size of a thing while it is being built: drops in as a light, then springs up from the ground.
   const grow=o=>{const b=born[o.id];if(b===undefined||calm)return 1;const k=(T-b-.35)/.75;return k<=0?0:k>=1?1:1+Math.pow(2,-9*k)*Math.sin((k*9-.75)*2.1)};
