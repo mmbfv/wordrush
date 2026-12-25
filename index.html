@@ -3,7 +3,7 @@
 <title>Language Rush • Language Duels & Parties</title>
 <meta name="description" content="Play online with 2–8 friends across 20 languages. Or sharpen your skills against Mochi, the computer cat.">
 <style>*{box-sizing:border-box}
-:root{--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
+:root{color-scheme:dark;--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
 body{margin:0;min-height:100svh}
 #sky,#dust,#fighters,header{position:fixed;inset:0;pointer-events:none}
 #sky{width:100%;height:100%;image-rendering:pixelated}
@@ -160,6 +160,7 @@ kbd{position:absolute;left:9px;top:10px;font-size:.82rem;color:#704981}
 .study .btn{width:min(100%,340px);justify-self:center}
 .summary{display:grid;gap:5px;padding:12px}
 .summary h1{font-size:2rem}
+.review .tally{display:block;font-style:normal;color:var(--gold)}
 .review{max-height:32svh;padding-block:6px}
 .review section{grid-template-columns:auto minmax(0,1fr) auto 48px;overflow-wrap:anywhere}
 .review section>b{text-align:right}
@@ -283,6 +284,7 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
 .party .btn:disabled{opacity:.65}
 .standings{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.95rem}
 .slot{display:flex;align-items:center;position:relative;border:2px solid #67569c;background:#211846;border-radius:11px;gap:6px;padding:3px 8px;min-height:43px;animation:ranking .5s ease-out;min-width:0}
+.slot .left{font-style:normal;color:#cdbfff;margin-left:6px}
 .slot.mine{border-color:var(--mint);background:#243758}
 .slot b,.podium b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .slot small{color:#cdbfff;font-weight:bold}
@@ -541,8 +543,7 @@ button:active:enabled{transform:translateY(3px) scale(1.02,.94);transition-durat
 @keyframes feel-nudge{25%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
 #timebar[style*="255, 128, 140"]{animation:feel-tense .5s steps(4) infinite alternate}
 @keyframes feel-tense{to{filter:brightness(1.35)}}
-.feel-plus{position:fixed;z-index:4;pointer-events:none;font:900 1.6rem monospace;color:var(--gold);text-shadow:3px 3px var(--ink),-2px 0 var(--ink),0 -2px var(--ink),2px 0 var(--ink);animation:feel-plus .75s both}
-@keyframes feel-plus{0%{transform:translate(-50%,0) scale(.4)}20%{transform:translate(-50%,-26px) scale(1.25)}35%,70%{transform:translate(-50%,-30px);opacity:1}100%{transform:translate(-50%,-52px);opacity:0}}
+.feel-plus{position:fixed;z-index:4;pointer-events:none;font:900 1.6rem monospace;color:var(--gold);text-shadow:3px 3px var(--ink),-2px 0 var(--ink),0 -2px var(--ink),2px 0 var(--ink);transform-origin:50% 50%}
 /* Combo */
 .arena .word{position:relative}
 .feel-combo{position:absolute;right:8px;bottom:7px;width:var(--s);pointer-events:none;transform-origin:50% 100%}
@@ -551,7 +552,7 @@ button:active:enabled{transform:translateY(3px) scale(1.02,.94);transition-durat
 @keyframes feel-flame{to{background-position-x:150%}}
 .feel-combo b{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);white-space:nowrap;font:900 calc(var(--s)*.52)/1 monospace;color:#fff9ed;text-shadow:2px 2px var(--ink),-2px 0 var(--ink),0 -2px var(--ink),2px 0 var(--ink),0 2px var(--ink)}
 .feel-combo small{font-size:.65em}
-.feel-hit{animation:feel-hit .5s .11s both}
+.feel-hit{animation:feel-hit .5s both}
 @keyframes feel-hit{0%{transform:scale(.5,.3)}28%{transform:scale(1.5,1.25) rotate(-6deg)}52%{transform:scale(.88,1.12) rotate(3deg)}76%{transform:scale(1.06,.96)}}
 .feel-drop{animation:feel-drop .72s .11s both}
 .feel-drop i{filter:grayscale(1) brightness(.8);animation:none}
@@ -634,7 +635,7 @@ button:active:enabled{transform:translateY(3px) scale(1.02,.94);transition-durat
 .pp-book.wide{width:min(92vw,900px);height:min(calc(100svh - 150px),600px);display:grid;grid-template-columns:1fr 1fr}
 .pp-book.wide.closed{transform:translateX(-25%)}
 .pp-side{min-width:0;min-height:0;height:100%}
-.pp-page{position:relative;width:100%;height:100%;padding:18px 18px 16px;background-color:var(--pp-paper);background-image:radial-gradient(circle at 50% 50%,#e9d6ae55 0 30%,transparent 31% 34%,#e9d6ae44 35% 38%,transparent 39%),repeating-linear-gradient(135deg,#ecdcb84d 0 2px,transparent 2px 9px);border:4px solid var(--ink);border-radius:6px 16px 16px 6px;box-shadow:inset 0 0 0 3px #fff8e6,inset 14px 0 18px -12px #7a522f66,0 6px #191232;display:flex;flex-direction:column;gap:10px;text-align:left;overflow:hidden;color:var(--pp-ink)}
+.pp-page{color-scheme:light;position:relative;width:100%;height:100%;padding:18px 18px 16px;background-color:var(--pp-paper);background-image:radial-gradient(circle at 50% 50%,#e9d6ae55 0 30%,transparent 31% 34%,#e9d6ae44 35% 38%,transparent 39%),repeating-linear-gradient(135deg,#ecdcb84d 0 2px,transparent 2px 9px);border:4px solid var(--ink);border-radius:6px 16px 16px 6px;box-shadow:inset 0 0 0 3px #fff8e6,inset 14px 0 18px -12px #7a522f66,0 6px #191232;display:flex;flex-direction:column;gap:10px;text-align:left;overflow:hidden;color:var(--pp-ink)}
 .wide .pp-side.l .pp-page,.wide .back .pp-page{border-radius:16px 6px 6px 16px;border-right-width:2px;box-shadow:inset 0 0 0 3px #fff8e6,inset -14px 0 18px -12px #7a522f66,0 6px #191232}
 .wide .pp-side.r .pp-page{border-left-width:2px}
 .pp-page h2{font-size:1.4rem;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px dotted var(--pp-line);padding-bottom:5px}
@@ -691,7 +692,7 @@ button:active:enabled{transform:translateY(3px) scale(1.02,.94);transition-durat
 .pp-legend{border:3px dashed var(--pp-line);border-radius:12px;padding:13px;display:grid;gap:10px}
 .pp-legend>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.9rem}.pp-legend span{display:flex;gap:7px;align-items:center}.pp-legend b{margin-left:auto}.pp-legend i{width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
 .pp-note{position:absolute;inset:0;display:grid;place-items:center;background:#2a184599;border-radius:14px;z-index:5;padding:12px}
-.pp-card{width:min(100%,320px);max-height:100%;overflow:auto;background:#fff6df;border:4px solid var(--ink);border-radius:16px;box-shadow:0 6px #191232;padding:16px 18px 20px;display:grid;justify-items:center;gap:9px;text-align:center;animation:appear .16s ease-out}
+.pp-card{color-scheme:light;width:min(100%,320px);max-height:100%;overflow:auto;background:#fff6df;border:4px solid var(--ink);border-radius:16px;box-shadow:0 6px #191232;padding:16px 18px 20px;display:grid;justify-items:center;gap:9px;text-align:center;animation:appear .16s ease-out}
 .pp-card>.pp-svg{width:168px;height:168px}.pp-card p{margin:0;color:#5c4663;font-size:.95rem;line-height:1.4}.pp-card h3{font-size:1.25rem}
 .pp-card .pp-hello{font-size:1.25rem;font-weight:900;color:var(--pp-ink);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.pp-hello small{font-weight:normal;font-size:.95rem}
 .pp-card .btn{min-height:44px;width:130px;font-size:1rem;padding:4px 14px 8px}.pp-card .pp-small{font-size:.85rem}
@@ -737,7 +738,7 @@ button:active:enabled{transform:translateY(3px) scale(1.02,.94);transition-durat
 .pp-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:7px}.pp-chips .pp-new{padding:6px 9px;gap:9px}.pp-chips .pp-badge{width:32px;height:32px}.pp-chips b{font-size:.88rem;line-height:1.2}.pp-chips small{font-size:.74rem}
 
 .pp-pick{flex-wrap:wrap}.pp-pick>select{flex:1 1 40%;min-width:0}.pp-pick label{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center;font-size:.9rem;font-weight:bold;color:#6d5570;margin:0}
-.pp-more{width:100%;min-height:44px;color:#4a3782;font-weight:bold;text-decoration:underline}
+button.pp-more{width:100%;min-height:44px;color:#4a3782;font-weight:bold;text-decoration:underline}
 @media(max-height:520px){.pp-wordpage .pp-list{flex:none;overflow:visible}.pp-wordpage .pp-tip{display:none}.pp-pick{flex-wrap:nowrap}.pp-pick>select{flex:1 1 30%}.pp-pick label{flex:1 1 38%;font-size:.8rem;gap:5px}}
 @media(max-width:350px){.pp-pick select{font-size:.84rem;padding-inline:8px 24px}}
 
@@ -1014,6 +1015,10 @@ body>svg{position:fixed!important;top:0;left:0}
 /* Under the answers: a line of text and one real button, not two look-alike lumps. */
 .arena #feedback:not(.uxHint){background:none;padding:2px 10px;text-shadow:0 2px var(--ink),0 0 6px var(--ink),0 0 6px var(--ink);font-size:1.05rem}
 .match .exit:is(button){background:#251943;border:2px solid #735799;border-radius:12px;min-height:44px;padding:6px 20px;font-size:.95rem;color:#eee6ff}
+.copyBox{width:min(94vw,440px);display:grid;gap:12px}.copyBox:not([open]){display:none}.copyBox h2{margin:0}
+.copyBox textarea{width:100%;font:inherit;font-size:1rem;color:#fff;background:#1f1746;border:2px solid #645095;border-radius:10px;padding:10px;resize:vertical;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.uxPics img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+@media(max-width:380px){.uxCards section{grid-template-columns:88px minmax(0,1fr);gap:10px}.uxPics img{width:36px;height:36px}}
 
 .lgOn #fighters{opacity:0}
 .lgIntro,.lgEnd{display:grid;gap:12px;width:min(100%,500px)}
@@ -1075,6 +1080,7 @@ body>svg{position:fixed!important;top:0;left:0}
 .lgMap td,.lgMap th{width:40px;height:32px;padding:0;text-align:center;font:900 1rem 'Courier New',monospace;background:#211846;border-radius:5px}
 .lgMap th,.lgMap tr:first-child td{background:none}.lgMap .flag{width:28px}
 .lgMap .yes{background:#2f9f83;color:#fff}.lgMap .no{background:#c5475f;color:#fff}
+.lgWas{display:block}.lgWas+.lgWas{margin-top:8px;font-size:.92em}.lgWas:has(.hear){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;text-align:left}.lgWas:has(.hear) strong{grid-column:1}.lgWas:has(.hear) .hear{grid-column:2;grid-row:1/3}
 .lgSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:650px){
  .lgPlay{gap:10px}.lgWord{padding:10px 8px 12px}.lgDots i{width:17px;height:17px}.lgDots{padding:9px 10px;gap:6px}
@@ -1157,10 +1163,15 @@ body>svg{position:fixed!important;top:0;left:0}
 .wh #foot{display:grid;gap:9px;justify-items:center}.wh #foot>.btn{width:min(100%,540px);font-size:1.2rem}
 .wh #foot .btn:disabled{opacity:1;--fill:#30245c;--rim:#241a4a;--shine:#4d3d86;color:#fff}
 .whTries{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.whTries span{display:flex;align-items:center;gap:7px;background:#211846;border:2px solid var(--h);border-radius:9px;padding:5px 9px;font-weight:bold;font-size:.92rem}.whTries i{width:10px;height:10px;background:var(--h)}.whTries b{color:var(--gold);white-space:nowrap}
+.whTries>span{display:flex;align-items:center;gap:7px;background:#211846;border:2px solid var(--h);border-radius:9px;padding:5px 9px;font-weight:bold;font-size:.92rem}.whTries i{width:10px;height:10px;background:var(--h)}.whTries b{color:var(--gold);white-space:nowrap}
 .wh #foot.kLearn{justify-items:stretch}.wh .kLearn .flag{width:30px;margin-right:4px}.wh .kLearn .btn{width:100%}.wh .kChip{grid-template-columns:20px minmax(0,1fr)}
 @media(min-width:700px){.whMap{height:min(54svh,500px)}.wh #foot.kLearn{width:min(100%,540px);justify-self:center}}
 .wh .kTop h1{font-size:clamp(1rem,4.7vw,1.32rem);white-space:nowrap}.wh .kTop{padding:0 60px}
+#pickList{min-height:44px}
+#whFind{width:100%;min-height:46px;margin:18px 0 10px}
+.whList{display:grid;gap:5px;max-height:46svh;overflow:auto;padding:4px}
+.whItem{min-height:44px;padding:6px 12px;text-align:left;justify-content:flex-start;background:#1f1746;border:2px solid #645095;border-radius:9px;font-size:1rem}.whItem[hidden]{display:none}.whItem:disabled{opacity:.55}.whItem:focus-visible{outline:3px solid var(--gold)}
+.whNone:empty{display:none}
 
 .liBar{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;align-items:center}
 .liBar .btn{font-size:1.25rem;min-height:62px;padding:6px 10px 11px}.liBar .btn svg{width:1.5em;height:1.5em}
@@ -1184,6 +1195,8 @@ body>svg{position:fixed!important;top:0;left:0}
 @media(max-height:760px){.liCat{height:64px}.liCat img{width:74px!important}.liCard{padding:5px 8px 7px;gap:4px}.liBlame{min-height:42px!important}}
 @media(min-width:700px){.liCats{grid-template-columns:repeat(4,1fr)}.li{width:min(100%,760px)}}
 @media(max-height:700px){.liCat{height:52px}.liCat img{width:60px!important}.liBar .btn{min-height:50px}.liBlame{min-height:40px!important;padding-bottom:6px!important}.liSay{margin-top:2px;min-height:28px;padding:2px 9px}}
+/* A phone on its side: all four cats in one row, with their buttons on screen. */
+@media(max-height:500px) and (min-width:560px){.liCats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kGame.li{width:min(100%,760px)}.li .liCard{border-width:3px;padding:4px 6px 6px}.li .liName{font-size:.9rem;gap:5px}.li .liName .flag{width:20px}.li .liSay{font-size:.92rem;padding:2px 6px;min-width:46px;margin-inline:2px}}
 
 
 .dHead{margin-top:8px;font-size:1.4rem}
@@ -1212,15 +1225,13 @@ body>svg{position:fixed!important;top:0;left:0}
 .glue-still *{animation:none!important}
 .home>#homeLang{display:none}
 .glue-row{order:3;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(81vw,345px)}
-.home:not(.start):not(.friends) .glue-row>*{margin:0;width:100%;min-width:0;min-height:62px;border-radius:14px}
+.home:not(.start):not(.friends) .glue-row>*{margin:0;width:100%;min-width:0;border-radius:14px}
 .glue-pass{justify-content:center;gap:10px;padding:6px 10px!important}
 .home .glue-pass span{color:#fff7e2;text-align:left;line-height:1.15}.glue-pass small{display:block;font-size:.76rem;color:var(--gold);font-weight:700}
 .glue-book{width:26px;height:34px;flex:none;background:#a62f4e;border:3px solid var(--ink);border-radius:3px 6px 6px 3px;box-shadow:inset 4px 0 #7c1f3b,inset 0 2px #d9587a;position:relative}
 .glue-book:after{content:'';position:absolute;left:9px;top:8px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
 .glue-fact{background:#1f1746;border-left:4px solid var(--gold);border-radius:8px;padding:10px 13px;text-align:left;font-size:.95rem}
 .glue-main{margin:12px 0;min-height:54px}
-.home:not(.start):not(.friends) .glue-row{align-items:center}
-.home:not(.start):not(.friends) .glue-row>.glue-pass{min-height:58px;max-height:62px}
 
 .glue-hide{display:none!important}
 .glue-hold #ppResult *,.glue-hold #isleNews *,.glue-paused *{animation-play-state:paused!important}
@@ -1253,7 +1264,7 @@ body>svg{position:fixed!important;top:0;left:0}
 @media(max-width:560px){.b16-end{gap:9px}.b16-end>h2.win{font-size:1.75rem}.b16-fact{padding:10px 13px 11px}.b16-fact h3{font-size:1.12rem}.b16-fact p{font-size:.96rem;line-height:1.38}.b16-fact .b16-hearRow{margin-top:7px}.b16-table:has(.b16-end) .b16-perch{height:66px;margin-bottom:-18px}.b16-table:has(.b16-end) .b16-cat{width:58px}.b16-table:has(.b16-end) .b16-bubble{margin-bottom:20px}.b16-table:has(.b16-end){gap:8px}}
 /* Mini games, passport and island: three small tiles, picture above name. */
 .home:not(.start,.friends) .glue-row{align-items:stretch}
-.home:not(.start,.friends) .glue-row>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:70px;max-height:none;margin:0;padding:6px 4px!important;background:#251943ed;border:2px solid #735799;border-radius:14px;color:#fff7e2;font-size:.9rem;font-weight:800;line-height:1.1;position:relative}
+.home:not(.start,.friends) .glue-row>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:70px;order:0;max-height:none;margin:0;padding:6px 4px!important;background:#251943ed;border:2px solid #735799;border-radius:14px;color:#fff7e2;font-size:.9rem;font-weight:800;line-height:1.1;position:relative}
 .home:not(.start,.friends) .glue-row>.glue-minis{background:#8d3f79;border-color:#d97fc0}
 .home .glue-row>button img{width:46px;height:34px;object-fit:contain;margin:0;image-rendering:pixelated}
 .home .glue-row>button span{all:unset;text-align:center;line-height:1.1}
@@ -1262,6 +1273,73 @@ body>svg{position:fixed!important;top:0;left:0}
 #popup h3{margin:6px 0 8px;text-align:left;color:var(--gold);font-size:1.05rem}
 @media(max-height:500px) and (min-width:560px){.home .stack .guessBtn,.home .stack .dailyBtn{font-size:1rem;padding-inline:10px 8px;gap:5px;grid-template-columns:22px minmax(0,1fr) auto}.home .stack .guessBtn small,.home .stack .dailyBtn small{font-size:.7rem;padding:4px 6px}}
 @media(max-height:500px) and (min-width:560px){.home .stack .guessBtn{font-size:.94rem}.home .stack .guessBtn svg,.home .stack .dailyBtn svg{width:19px;height:19px}}
+/* First visit: one line under the first button says what the game is. */
+.guessBtn em{grid-column:2/-1;margin-top:-3px;font:700 .88rem/1.15 'Trebuchet MS',Arial;letter-spacing:0;text-align:left;white-space:normal}
+@media(max-width:380px){.guessBtn em{font-size:.8rem}}
+@media(max-height:500px) and (min-width:560px){.guessBtn em{font-size:.78rem}}
+
+
+/* One pair of cats per match, standing where nothing covers them.
+   Wide screens: the two big cats beside the match. Narrow screens: the small strip. Everything else about them is hidden.
+   --m is the width of what stands in the middle, --g the free space on each side of it. */
+body{--m:640px;--g:calc((100vw - var(--m))/2)}
+body:has(.study){--m:740px}
+.arena .player img,.result .player img{display:none}
+.scores .player>div{border-left:5px solid #ff8a36;padding-left:9px}
+.scores .player.p1>div{border:0 solid #757bef;border-right-width:5px;padding:0 9px 0 0}
+.scores .player:has(img:not([hidden])) .bubble{top:6px}
+/* Small score cats, where they do show, hop on the spot instead of running over names. */
+.player[data-pose=dash] img,.player[data-pose=joy] img,.player[data-pose=cheer] img,.player[data-pose=crown] img{animation:polish-hop .5s steps(6) .12s 2 both!important}
+.player[data-pose=ouch] img{animation:polish-hit .5s steps(6) .3s both!important}
+@keyframes polish-hop{50%{translate:0 -14%}}
+@keyframes polish-hit{30%{filter:brightness(1.8);translate:0 6%}}
+/* The answer lands, the scorer jumps, the shot arrives, the other cat is hit. */
+[data-pose=dash] img{animation-delay:.12s}
+.miniCat[data-pose=ouch] img{animation-delay:.42s}
+.blast0 .cat1:after,.blast1 .cat0:after{animation-delay:.5s}
+
+@media(max-width:999px) and (min-height:501px),(max-width:779px){
+ .playing #fighters{opacity:0}
+ .result .cats-meet{display:block;position:relative;height:84px;border:3px solid #1e143e;border-radius:13px;background:linear-gradient(#3c2868d9,#7e4588c7 73%,#ecac81 74%,#b9607d 78%,#493266 79%);box-shadow:0 3px #201535;overflow:hidden}
+}
+@media(min-width:1000px) and (min-height:501px),(min-width:780px) and (max-height:500px){
+ .playing:not(.lgOn,.kit,.isle-page,.labbing,.lyOn) #fighters{opacity:1}
+ .playing .fighter{--c:min(17vw,26vh,calc(var(--g)*.74));--slack:calc((var(--g) - var(--c))*.3);width:var(--c);left:calc(var(--g)/2)}
+ .playing .fighter.b{left:calc(100% - var(--g)/2)}
+ .match .player img,.cats-meet,.battle .miniCat,.battle:before,.battle:after{display:none!important}
+ /* The strip only stays when it has something to say, such as "Last heart". */
+ .battle{height:auto!important;padding:6px;background:#282051}.battle.plain{display:none}
+ .fighter[data-pose=dash] img{animation:polish-lunge .8s steps(10) .12s both}
+ .fighter[data-pose=ouch] img{animation:polish-fall .8s steps(8) .36s both}
+}
+@keyframes polish-lunge{0%,100%{transform:none}18%{transform:translateX(calc(var(--slack)*-.5)) scaleY(.8)}35%,55%{transform:translate(var(--slack),-11%) rotate(5deg)}}
+@keyframes polish-fall{0%,100%{transform:none}32%{transform:translate(calc(var(--slack)*-1),-9%) rotate(-7deg);filter:brightness(1.8)}65%{transform:translateX(calc(var(--slack)*-.5)) scaleY(.7)}}
+/* A phone on its side: the cats stand beside the menu, not behind it. */
+@media(max-height:500px) and (min-width:560px){
+ body{--m:min(590px,100vw - 284px)}
+ body:not(.playing,.starting) .fighter{width:min(26vh,calc(var(--g)*.86));left:calc(var(--g)/2);bottom:20%}
+ body:not(.playing,.starting) .fighter.b{left:calc(100% - var(--g)/2)}
+}
+/* Points on their way to the score */
+.feel-plus{z-index:6;font-size:1.7rem;white-space:nowrap}
+/* Mystery Word: the four languages keep their place after the answer and show the word. */
+.mwTalk.done{grid-template-columns:74px minmax(0,1fr) 84px}.mwTalk.done .mwPot{display:block}
+.mwSteps b,.mwSteps.told b,.mwSteps.told b.long,.mwSteps.told b.longer{line-height:1.1rem}
+.mwSteps b{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mwSteps.told button{border-color:#67569c;color:#d7caff}.mwSteps.told b{font:900 .95rem/1.1rem 'Trebuchet MS',Arial,sans-serif;color:var(--gold)}
+.mwSteps.told b.long{font-size:.74rem}.mwSteps.told b.longer{font-size:.6rem}
+.mwGo{background:none;border:0;box-shadow:none;padding:0}
+/* Sound bars */
+.lgWave i{transition:height .16s,background .1s}
+.lgWave.live i{background:#3d7f86}.lgWave.live i.on{background:var(--mint)}.lgWave.live i.at{background:#fff;transform:scaleY(1.12)}
+.wave i{animation-play-state:paused}.wave.live i{animation-play-state:running}
+@media(max-height:500px) and (min-width:560px) and (max-width:779px){
+ body{--m:calc(100vw - 112px)}
+ .arena .player img{display:block}
+}
+/* The very smallest screens have no free ground left for the cats at home. A party has its own cats. */
+@media(max-width:340px) and (max-height:600px),(max-width:600px) and (max-height:340px){body:not(.playing) #fighters{opacity:0}}
+@media(max-height:500px){body.playing:has(.slot,.party) #fighters{opacity:0!important}}
 
 #toast[popover]{inset:auto auto auto 50%;margin:0;overflow:visible}
 /* A lost connection: a notice, not a wall. Leaving always works. */
@@ -1316,7 +1394,8 @@ body>svg{position:fixed!important;top:0;left:0}
 const LR={
  fns:{},slots:{},current:'',modules:[],
  on(e,f){(this.fns[e]??=[]).push(f)},
- emit(e,d={}){for(const f of this.fns[e]||[])try{f(d)}catch(x){console.error('[LR]',e,x)}},
+ // Progress is added in these events, so whatever another tab saved is read first (see catchUp in rules.js).
+ emit(e,d={}){catchUp();for(const f of this.fns[e]||[])try{f(d)}catch(x){console.error('[LR]',e,x)}},
  screen(name,d={}){this.current=name;this.emit('screen',{name,...d});this.emit('screen:'+name,d)},
  addSlot(name,f,order=50){(this.slots[name]??=[]).push({f,order});this.slots[name].sort((a,b)=>a.order-b.order)},
  slot(name,d){return (this.slots[name]||[]).map(s=>{try{return s.f(d)||''}catch(x){console.error('[LR] slot',name,x);return ''}}).join('')},
@@ -1588,7 +1667,7 @@ join:'M13 2h9v20h-9v-3h6V5h-6zM8 5l8 7-8 7v-5H2v-4h6z',
 bot:'M11 1h2v4h5v2h3v3h2v6h-2v4H3v-4H1v-6h2V7h3V5h5zM6 8v9h12V8zM8 10h2v4H8zM14 10h2v4h-2z',
 gear:'M10 1h4v3h2l2-2 4 4-2 2v2h3v4h-3v2l2 2-4 4-2-2h-2v3h-4v-3H8l-2 2-4-4 2-2v-2H1v-4h3V8L2 6l4-4 2 2h2zM9 9v6h6V9z',
 card:'M4 1h16v22H4zM8 5v5h3V8h3v2h-3v5h3v-2h3V5zM11 17v3h3v-3z',
-ear:'M2 3h20v13h-9l-5 5v-5H2zM6 8v3h3V8zM10.5 8v3h3V8zM15 8v3h3V8z',
+ear:'M5 11V6h2V4h2V2h7v2h2v2h2v6h-2v3h-2v3h-2v3h-2v1H7v-2H5v-3h3v2h3v-2h2v-3h2v-3h2V7h-2V5h-5v2H8v4zM10 9h4v2h1v3h-2v2h-2v-3h2v-2h-3z',
 sound:'M2 9h4l6-5v16l-6-5H2zM15 8h2v8h-2zM19 5h2v14h-2z',
 mute:'M2 9h4l6-5v16l-6-5H2zM14 10l2-2 2 2 2-2 2 2-2 2 2 2-2 2-2-2-2 2-2-2 2-2z',
 full:'M2 2h8v3H5v5H2zM14 2h8v8h-3V5h-5zM2 14h3v5h5v3H2zM19 14h3v8h-8v-3h5z',
@@ -1630,6 +1709,13 @@ function beep(freq=520,d=.09,delay=0){
   o.type='square';o.frequency.value=freq;v.gain.setValueAtTime(.035*volume.fx,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+d)
  }catch{}
 }
+// The text in a box, ready to copy by hand. For when the browser won't copy or share. Works above an open popup too.
+function copyBox(text,title='Copy this and send it'){
+ const d=document.createElement('dialog');d.className='copyBox';d.setAttribute('aria-label',title);
+ d.innerHTML=`<h2>${title}</h2><textarea readonly rows="5" aria-label="Text to copy"></textarea><button class="btn gold" type="button">Close</button>`;
+ const t=d.querySelector('textarea');t.value=text;d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());
+ document.body.append(d);d.showModal();t.focus();t.select()
+}
 function toast(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTimer=setTimeout(()=>$('#toast').textContent='',3200)}
 function showDialog(html){popup.innerHTML=html+'<button class="btn gold" onclick="popup.close()">Got it</button>';popup.showModal();popup.scrollTop=0;
  // Start reading at the title, not at the button below a long text.
@@ -1657,9 +1743,10 @@ function friends(){
  LR.screen('friends')
 }
 function home(){
+ catchUp();
  stopGame();document.body.className='';$('#toast').textContent='';
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- stage.innerHTML=`<section class="home"><div><img class="logo" alt="Language Rush" src="${brand}"><div class="subtitle">20 languages · 2–8 players</div></div>
+ stage.innerHTML=`<section class="home"><div><img class="logo" alt="Language Rush" src="${brand}"><div class="subtitle">20 languages · 1–8 players</div></div>
  <div class="stack">${dailyButton()}<button class="btn gold" onclick="friends()">${icon('friends')}Play a friend</button>
  ${typeof UX!=='undefined'?UX.practiceButton():`<button class="btn purple" onclick="practice()">${icon('bot')}Practice</button>`}</div>
  <button class="progressBtn" onclick="progressDialog()"><span>★</span> Word mastery <b>${masteredTotal()}</b></button>
@@ -1694,7 +1781,7 @@ const voiceDuck=on=>{if(typeof Sfx!=='undefined')Sfx.duck(on)};
 function silence(){
  voiceToken++;clearTimeout(voiceTimer);nextVoice=null;
  if(voiceNow){voiceNow=null;voiceDuck(false)}
- if(currentVoice){currentVoice.pause();currentVoice=null}
+ if(currentVoice){currentVoice.onerror=null;currentVoice.pause();currentVoice=null}
 }
 function voiceDone(token){
  if(token!==voiceToken||!voiceNow)return;
@@ -1703,7 +1790,7 @@ function voiceDone(token){
  // A follow-up only plays if there is still time to hear all of it.
  if(n&&performance.now()+((warm(n.l,n.w).duration||1.1)-.3)*1000<n.by)speak(n.l,n.w,n.slow,false)
 }
-function speak(l,w,slow=false,manual=true){
+function speak(l,w,slow=false,manual=true,onFail,onStart){
  if(!manual&&!sound&&l===narrator)return;
  // Unasked, the announcer and a word wait for each other instead of cutting in. A tap always wins.
  if(!manual&&voiceNow&&(voiceNow.l===narrator)!==(l===narrator)){nextVoice={l,w,slow,by:performance.now()+2600};return}
@@ -1711,15 +1798,18 @@ function speak(l,w,slow=false,manual=true){
  const token=voiceToken,loud=clipLevel(l,w);
  if(!loud){if(manual&&l!==narrator)toast('Pronunciation is muted. Change it in Settings');return}
  const clip=warm(l,w);currentVoice=clip;voiceNow={l,w};
+ if(clip.error)clip.load?.();
  clip.currentTime=0;clip.volume=loud;
  clip.preservesPitch=true;clip.playbackRate=slow?.75:1;
+ let failed=false;
+ const fail=why=>{if(failed||token!==voiceToken)return;failed=true;voiceDone(token);onFail?.(why);if(l!==narrator)toast(why==='blocked'?'Tap the speaker to hear the word.':'Couldn’t load the recording. Check the audio folder.')};
  // Every recording ends in about a quarter second of silence, so the next voice may start inside it.
- clip.onplaying=()=>{if(token!==voiceToken)return;voiceDuck(true);clearTimeout(voiceTimer);voiceTimer=setTimeout(()=>voiceDone(token),Math.max(200,((clip.duration||1.2)-clip.currentTime-.22)*1000/clip.playbackRate))};
+ clip.onplaying=()=>{if(token!==voiceToken||failed)return;voiceDuck(true);clearTimeout(voiceTimer);voiceTimer=setTimeout(()=>voiceDone(token),Math.max(200,((clip.duration||1.2)-clip.currentTime-.22)*1000/clip.playbackRate));onStart?.()};
  clip.onended=()=>voiceDone(token);
+ clip.onerror=()=>fail('load');
  const go=()=>{if(token===voiceToken)clip.play()?.catch(e=>{
   if(token!==voiceToken||e.name==='AbortError')return;
-  voiceDone(token);if(l===narrator)return;
-  toast(e.name==='NotAllowedError'?'Tap the speaker to hear the word.':'Couldn’t load the recording. Check the audio folder.')
+  fail(e.name==='NotAllowedError'?'blocked':'load')
  })};
  // Let the chime or fanfare that starts now be heard first. Listening questions never wait.
  const wait=manual||typeof Sfx==='undefined'?0:Sfx.headroom();
@@ -1830,7 +1920,7 @@ function players(){
 }
 async function copyInvite(){
  const link=location.protocol==='file:'?roomCode:location.origin+location.pathname+'#'+roomCode;
- try{await navigator.clipboard.writeText(link);toast(location.protocol==='file:'?'Room code copied!':'Invite link copied!')}catch{prompt('Copy your invite',link)}
+ try{await navigator.clipboard.writeText(link);toast(location.protocol==='file:'?'Room code copied!':'Invite link copied!')}catch{copyBox(link,'Copy your invite')}
 }
 function lobby(){
  const connected=!!peer;
@@ -1924,13 +2014,21 @@ function duelAgain(review=false){
 let wantReview=false;
 const memoryKey='wordrush-mastery-21';
 function readSave(key){try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==='object'?v:{}}catch{return {}}}
-function save(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
-let mastery=Object.fromEntries(Object.entries(readSave(memoryKey)).filter(([,v])=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))),recorded='';
+// The game can be open in several tabs, and some saves are also kept in memory. Those are listed here with a way to read them again.
+// catchUp() reads whatever another tab has changed. It runs before progress is added, so a tab never writes back an older copy.
+const tracked={},stored=key=>{try{return localStorage.getItem(key)}catch{return null}};
+function track(key,read){tracked[key]={read,text:stored(key)}}
+function catchUp(){
+ for(const [key,t] of Object.entries(tracked)){const now=stored(key);if(now!==null&&now!==t.text){t.text=now;t.read()}}
+}
+function save(key,data){try{const text=JSON.stringify(data);localStorage.setItem(key,text);if(tracked[key])tracked[key].text=text}catch{}}
+const loadMastery=()=>Object.fromEntries(Object.entries(readSave(memoryKey)).filter(([,v])=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)));
+let mastery=loadMastery(),recorded='';track(memoryKey,()=>{mastery=loadMastery()});
 function remember(){
  const stamp=match+'-'+round;
  if(recorded===stamp)return;
  recorded=stamp;
- const q=deck[round],k=q.l+'-'+q.w,old=mastery[k]||[0,0,0];
+ catchUp();const q=deck[round],k=q.l+'-'+q.w,old=mastery[k]||[0,0,0];
  const success=!!gain(q,picks[seat]);
  mochiLearns(q,success,picks[seat]);
  mastery[k]=[old[0]+1,old[1]+Number(success),success?old[2]+1:0];save(memoryKey,mastery);LR.emit('mastery',{w:q.w,l:q.l,ok:success,streak:mastery[k][2],before:old[2],mastered:mastery[k][2]===3})
@@ -1964,7 +2062,8 @@ $('#info').onclick=()=>showDialog(`<h2>How to play</h2><p><b>Mystery Word</b> ·
 <p><b>Survival</b> · Five hearts. A miss or timeout costs one. The timer drops a second every five rounds down to three. If both lose their last heart together, the first round with only one correct answer decides the duel.</p>
 <p><b>Party</b> · Ready up, then the host starts. Last Cat Standing gives you three hearts. Lose them all and cheer from the sidelines. If everyone goes out together, the last contenders get one heart back. Rising difficulty starts at beginner and climbs twice.</p><p><b>Series</b> · First to two or three wins. Tied games don’t count. A mistakes rematch uses only the words either player missed and counts toward the series. In Survival, they repeat until someone wins.</p><p class="mini">Only share your room link with your friend. Voices by ElevenLabs.</p>`);
 function battleStrip(){
- return `<div class="battle" aria-hidden="true">${[0,1].map(i=>`<div class="miniCat cat${i}"><img src="${cats[i]}" alt=""><i></i></div>`).join('')}<b>${mode==='ghost'&&!clutch()?'GHOST RACE':sudden?'SUDDEN DEATH':clutch()?'LAST HEART':runback||replaySize?'SECOND CHANCE':cfg.best>1?'BEST OF '+cfg.best:'VS'}</b></div>`
+ const label=mode==='ghost'&&!clutch()?'GHOST RACE':sudden?'SUDDEN DEATH':clutch()?'LAST HEART':runback||replaySize?'SECOND CHANCE':cfg.best>1?'BEST OF '+cfg.best:'VS';
+ return `<div class="battle${label==='VS'?' plain':''}" aria-hidden="true">${[0,1].map(i=>`<div class="miniCat cat${i}"><img src="${cats[i]}" alt=""><i></i></div>`).join('')}<b>${label}</b></div>`
 }
 function clutch(){return cfg?.m==='survival'&&(sudden||hearts.every(v=>v===1))}
 function intensity(){
@@ -2031,7 +2130,7 @@ function pickLanguages(initial=savedLanguages(),onDone){
 }
 function partyCode(code){return code.length===9&&code.startsWith('P')}
 function launchParty(code,options){
- stopGame(!options&&!!seatIn(code));resetBoard();mode='party';phase='party';roomCode=code;cfg=options;misses=[];beep();
+ stopGame(!options&&!!seatIn(code));resetBoard();mode='party';phase='party';document.body.classList.add('playing');roomCode=code;cfg=options;misses=[];beep();
  party=new PartyRoom(code,!!cfg);party.render(true)
 }
 const partyLives=()=>cfg.m==='last'?3:cfg.m==='survival'?5:0;
@@ -2262,12 +2361,12 @@ class PartyRoom{
   if(this.state==='lobby'){target.innerHTML=this.lineup();this.readyLabel();this.tip();return}
   target.innerHTML=`<div class="standings ${waiting?'waiting':''}">${ranked.map((p,i)=>{
    const prev=this.positions.get(p.id)??i;this.positions.set(p.id,i);
-   const status=p.gone?'Left':this.state==='lobby'?(p.id===this.owner?'Host':p.ready?'✓ Ready':'Waiting'):partyLives()?p.out?'Out':'♥'.repeat(p.hp):p.pts;
+   const status=this.state==='lobby'?(p.id===this.owner?'Host':p.ready?'✓ Ready':'Waiting'):partyLives()?p.out?'Out':'♥'.repeat(p.hp):p.pts;
    const anim=waiting?'':reveal&&p.out===round+1?'ko':p.out?'away':reveal?p.gain?'strike':'hurt':'';
    const face=end?(i===0?'crown':i<3?'joy':'idle'):p.out?'sad':reveal?(p.gain?'dash':'ouch'):p.locked||p.ready?'ready':'idle';
    const msg=this.chat.get(p.id);
    let pop=msg&&now()-msg.start<1600?emojis[msg.e]:'';
-   return `<div class="slot ${anim} ${p===this.me?'mine':''}" style="--dx:${(prev%2-i%2)*104}%;--dy:${(Math.floor(prev/2)-Math.floor(i/2))*114}%"><small>${this.state==='lobby'?p.c+1:'#'+(i+1)}</small>${this.cat(p,face)}<b>${escapeText(p.name)}${p===this.me?' · You':''}</b><em>${pop||(end&&p.ready?'✓ ':!waiting&&p.locked&&!reveal?'✓ ':'')}${status}</em>${this.host&&waiting&&!p.gone&&p!==this.me?`<button title="Remove player" aria-label="Remove ${escapeText(p.name)}" onclick="party.drop(party.list.find(x=>x.c===${p.c}),true)">×</button>`:''}</div>`
+   return `<div class="slot ${anim} ${p===this.me?'mine':''}" style="--dx:${(prev%2-i%2)*104}%;--dy:${(Math.floor(prev/2)-Math.floor(i/2))*114}%"><small>${this.state==='lobby'?p.c+1:'#'+(i+1)}</small>${this.cat(p,face)}<b>${escapeText(p.name)}${p===this.me?' · You':''}</b><em>${pop||(end&&p.ready?'✓ ':!waiting&&p.locked&&!reveal?'✓ ':'')}${status}${p.gone?'<i class="left">Left</i>':''}</em>${this.host&&waiting&&!p.gone&&p!==this.me?`<button title="Remove player" aria-label="Remove ${escapeText(p.name)}" onclick="party.drop(party.list.find(x=>x.c===${p.c}),true)">×</button>`:''}</div>`
   }).join('')}</div>`;
   this.readyLabel()
  }
@@ -2346,7 +2445,7 @@ class PartyRoom{
   $('#time').textContent=words[q.w][0]+(q.l===0?' · '+hskLabel(q.w):'');$('#timebar').style.width='0%';
   const watching=p.out&&p.out<round+1;
   if(!watching){
-   const k=q.l+'-'+q.w,a=mastery[k]||[0,0,0];mastery[k]=[a[0]+1,a[1]+Number(!!p.gain),p.gain?a[2]+1:0];save(memoryKey,mastery);LR.emit('mastery',{w:q.w,l:q.l,ok:!!p.gain,streak:mastery[k][2],before:a[2],mastered:mastery[k][2]===3});
+   catchUp();const k=q.l+'-'+q.w,a=mastery[k]||[0,0,0];mastery[k]=[a[0]+1,a[1]+Number(!!p.gain),p.gain?a[2]+1:0];save(memoryKey,mastery);LR.emit('mastery',{w:q.w,l:q.l,ok:!!p.gain,streak:mastery[k][2],before:a[2],mastered:mastery[k][2]===3});
    LR.emit('answer',{party:true,mode:'party',m:cfg.m,q,ok:!!p.gain,points:p.gain,combo:p.streak,round,total:cfg.n,seat:0,clutch:partyLives()&&p.hp===1,out:!!p.out});
    if(!p.gain)$('.arena').classList.add('shake');
    beep(p.gain?570+Math.min(p.streak,7)*62:170,.19);
@@ -2390,12 +2489,14 @@ function dailyPuzzle(day){
 }
 const dailyKey='wr-daily',dailyStatsKey='wr-daily-stats';
 let daily=null,dailyTimer,dailyText=false;
+// Today's guesses as saved, or none if the save is for another day or damaged.
+function savedGuesses(day){
+ const old=readSave(dailyKey),valid=old.day===day&&Array.isArray(old.guesses)&&old.guesses.length<=dailyTries&&old.guesses.every(g=>g===-1||validWord(g,0));
+ return valid?old.guesses:[]
+}
 function loadDaily(){
  const day=dailyDay();
- if(daily?.day!==day){
-  const old=readSave(dailyKey),valid=old.day===day&&Array.isArray(old.guesses)&&old.guesses.length<=dailyTries&&old.guesses.every(g=>g===-1||validWord(g,0));
-  daily={day,guesses:valid?old.guesses:[],...dailyPuzzle(day)}
- }
+ if(daily?.day!==day||savedGuesses(day).length>daily.guesses.length)daily={day,guesses:savedGuesses(day),...dailyPuzzle(day)};
  return daily
 }
 const dailyWon=()=>daily.guesses.at(-1)===daily.w;
@@ -2456,8 +2557,12 @@ function dailyMatches(value){
   .sort(([a],[b])=>Number(b===text)-Number(a===text)||Number(b.startsWith(text))-Number(a.startsWith(text))||a.localeCompare(b)).slice(0,6).map(a=>a[1])
 }
 function guessDaily(w){
- if(!daily||dailyDone()||w!==-1&&(!validWord(w,0)||daily.guesses.includes(w)))return;
- daily.guesses.push(w);save(dailyKey,{day:daily.day,guesses:daily.guesses});
+ // Another tab may have guessed since. Its guesses are shown instead of being replaced.
+ if(!daily)return;
+ const {day}=readSave(dailyKey),newer=day>daily.day&&day<=dailyDay();
+ if(savedGuesses(daily.day).length>daily.guesses.length){daily.guesses=savedGuesses(daily.day);renderDaily();return Kit.behind()}
+ if(dailyDone()||w!==-1&&(!validWord(w,0)||daily.guesses.includes(w)))return;
+ daily.guesses.push(w);if(!newer)save(dailyKey,{day:daily.day,guesses:daily.guesses});
  const done=dailyDone(),won=dailyWon();
  if(done){recordDaily();LR.emit('dailyEnd',{day:daily.day,w:daily.w,solved:won,guesses:daily.guesses.length,lang:daily.clues[daily.guesses.length-1],classic:true})}
  renderDaily();
@@ -2553,7 +2658,7 @@ function openGhost(){
  }
  ghost.mine=ownGhosts().includes(ghost.id);
  const score=ghostScore(ghost),tries=ghostTries(),n=ghost.deck.length,name=escapeText(ghost.name||'A friend');
- stage.innerHTML=`<form class="panel box ghostIntro"><div class="ghostFace"><img alt="" src="${cats[0]}"><b>VS</b><img class="ghostCat" alt="" src="${cats[1]}"></div><h1>${ghost.mine?'Your own ghost':name+' challenges you!'}</h1>
+ stage.innerHTML=`<form class="panel box ghostIntro"><div class="ghostFace"><img alt="" src="${cats[0]}"><b>VS</b><img class="ghostCat" alt="" src="${mochiCats[0].idle}"></div><h1>${ghost.mine?'Your own ghost':name+' challenges you!'}</h1>
  <p>${ghost.cfg.m==='survival'?(score?`Their cat finished ${n===1?'1 round':n+' rounds'} with ${score} of 5 hearts. Keep more to win.`:`Their cat lasted ${n===1?'1 round':n+' rounds'}. Outlast it to win.`):`Same words, same clock. Beat <strong class="win">${score}</strong> points to win.`}</p>
  ${settings({...ghost.cfg,n})}
  ${n<=20?`<div class="ghostRun" role="img" aria-label="${n===1?'1 round':n+' rounds'}">${'<i></i>'.repeat(n)}</div>`:''}${typeof Social!=='undefined'&&!ghost.mine&&Social.rivalLine(ghost.name)?`<p class="win">${Social.rivalLine(ghost.name)}</p>`:''}
@@ -2568,7 +2673,10 @@ function openGhost(){
 // Play fresh words with the same settings, to answer with a ghost of your own.
 function newGhost(){clearLink();launch('record','',{...cfg,group:false})}
 function practiceMistakes(){
- clearLink();runback=retryDeck();mode='bot';names[1]='Mochi';wins=[0,0];document.body.classList.remove('ghostly');begin()
+ clearLink();runback=retryDeck();
+ // After a duel this player may have been the guest, and a series can't go on without the friend.
+ if(!offline()){seat=0;names[0]=nickname||'Orange cat';cfg={...cfg,best:1}}
+ mode='bot';names[1]='Mochi';wins=[0,0];document.body.classList.remove('ghostly');begin()
 }
 function ghostText(){
  const run=myRun(),url=location.href.split('#')[0]+'#g='+packGhost(nickname,cfg,run);
@@ -2584,7 +2692,7 @@ function ghostText(){
 }
 async function shareOut(text,done){
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text);toast(done)}catch{prompt('Copy this and send it',text)}
+ try{await navigator.clipboard.writeText(text);toast(done)}catch{copyBox(text)}
 }
 function shareGhost(){
  return shareOut(ghostText(),location.protocol==='file:'?'Copied! This test link only opens on this computer.':'Ghost link copied! Paste it to a friend.')
@@ -2611,7 +2719,7 @@ function loadMochi(){
  for(const [k,v] of Object.entries(s.skill||{}))if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))skill[k]=[Math.max(-2,Math.min(4,v[0])),Math.max(0,v[1])];
  return {rank:whole(s.rank,ranks.length-1),paws:whole(s.paws,pawsPerRank-1),wins:whole(s.wins,1e6),pace:Number.isFinite(s.pace)?Math.max(800,Math.min(12000,s.pace)):3300,skill}
 }
-let mochi=loadMochi(),rankNews=null,botHit=false;
+let mochi=loadMochi(),rankNews=null,botHit=false;track(mochiKey,()=>{mochi=loadMochi()});
 // Skill is kept per language, because being great at Spanish says little about your Arabic. Memory is separate: you've just studied those words.
 const skillKey=q=>cfg.m==='memory'?'memory':String(q.l);
 function skillOf(key){
@@ -2624,7 +2732,7 @@ const chanceOf=q=>1/(1+Math.exp((cfg.m==='memory'?0:tier(q.w,q.l)*.5)-skillOf(sk
 // Called once per answer. Ghost races and repeated mistakes don't count, since you've already seen those words.
 function mochiLearns(q,hit,pick){
  if(mode==='ghost'||q.review)return;
- const key=skillKey(q),[level,seen]=skillOf(key);
+ catchUp();const key=skillKey(q),[level,seen]=skillOf(key);
  mochi.skill[key]=[Math.max(-2,Math.min(4,level+(hit-chanceOf(q))*Math.max(.18,.7/(1+seen*.12)))),seen+1];
  if(hit)mochi.pace=Math.max(800,Math.min(12000,mochi.pace+(pick[1]-mochi.pace)*.12));
  save(mochiKey,mochi)
@@ -2638,7 +2746,7 @@ const ranked=()=>mode==='bot'&&!recording&&!replaySize;
 // A win earns a paw and three paws earn the next rank. A loss costs one paw, but never a rank. House Cats lose nothing.
 function scoreRank(){
  rankNews=null;if(!ranked())return;
- const before=mochi.rank,win=winner();
+ catchUp();const before=mochi.rank,win=winner();
  if(win===0){
   mochi.wins++;
   if(mochi.rank<ranks.length-1&&++mochi.paws===pawsPerRank){mochi.rank++;mochi.paws=0}
@@ -2666,8 +2774,8 @@ function rankDialog(){
 }
 
 ;
-// First visit: pick one language and go straight into a match, with no settings form.
-// Anyone with a save from before this screen existed is not new, so they keep the menu and form they know.
+// A new player lands on the main menu like everyone else. The first press on Practice asks for one language
+// and goes straight into a match, with no settings form. Anyone with an older save keeps the form they know.
 const startKey='wr-start';
 function hasPlayed(){
  try{return [memoryKey,mochiKey,dailyKey,dailyStatsKey,ghostKey,'wr-name','wr-languages','wr-b16','wr-day','wr-mini','wr-guess'].some(k=>localStorage.getItem(k)!=null)}catch{return false}
@@ -2676,18 +2784,17 @@ const firstDay={fresh:!hasPlayed(),...readSave(startKey)};
 // Saved right away, so someone who arrives through a friend's link still gets the quick start later.
 if(firstDay.fresh)save(startKey,firstDay);
 const isNew=()=>firstDay.fresh===true&&!validLanguages(readSave('wr-languages'));
-// A friend's link opens its own screen, never the language picker.
-const showStart=()=>!/^#[cl]=/i.test(location.hash)&&isNew()&&!firstDay.skipped&&!hasPlayed();
+// The menu explains Guess the Language in one line until a new player has opened it.
+const explainGuess=()=>firstDay.fresh===true&&!Object.keys(readSave('wr-guess')).length;
 function practice(){if(isNew()){startScreen();scrollTo(0,0)}else setup('bot')}
 function startScreen(){
  stopGame();document.body.className='starting';$('#toast').textContent='';
  const list=allLanguages.map(l=>[l,l?languages[l]:'Mandarin']).sort((a,b)=>a[1].localeCompare(b[1]));
  stage.innerHTML=`<section class="home start"><img class="logo" alt="Language Rush" src="${brand}">
- <div class="panel"><h1>Pick a language</h1><p>See a word, tap its meaning. 10 quick words against Mochi, the computer’s cat.</p>
+ <div class="panel"><h1>Pick a language</h1><p>See a word, tap its meaning. 10 quick rounds against Mochi, the computer’s cat.</p>
  <div class="languageGrid">${list.map(([l,name])=>`<button type="button" title="${langTitle(l)}" onclick="quickStart(${l})">${flag(l)}<span>${name}</span></button>`).join('')}</div></div>
- <button class="exit" onclick="skipStart()">Main menu</button></section>`
+ <button class="exit" onclick="home()">Main menu</button></section>`
 }
-function skipStart(){firstDay.skipped=true;save(startKey,firstDay);home()}
 function quickStart(l){
  if(!validWord(0,l))return;
  firstDay.fresh=false;save(startKey,firstDay);save('wr-languages',[l]);
@@ -2703,6 +2810,8 @@ function nearMastery(){
 }
 
 ;
+// Why the other player is gone, once a duel is over. The result then stays on screen without them.
+let rivalGone='';
 let hearts,streaks,wins,study,studyReady,guestReady,misses=[],localPaused=false,pausedAt=0,lastEmote=0;
 function makeQuestion(w,l,rev,review=false){
  const groups=[0,6,18,28,38,44,56,64,78,84,96,...Array.from({length:17},(_,k)=>108+k*12)],end=groups.findIndex(i=>i>w);
@@ -2738,14 +2847,14 @@ function noteMiss(q,points){
 function stopGame(keep=false){
  if(!keep)dropSeat();
  if(party){party.close();party=null}
- dressMochi(false);resetCats();recording=false;runback=null;wantReview=false;replaySize=0;sudden=false;
+ resetCats();recording=false;runback=null;wantReview=false;replaySize=0;sudden=false;
  silence();clearInterval(timer);clearInterval(pulse);clearTimeout(retry);
  if(relay){let old=relay;relay=null;old.send({kind:'leave'},peer).finally(()=>old.close())}
- phase='idle';match=null;peer=null;locked=null;again=false;lastPacket=-1;step=0;pausedAt=0;localPaused=false;editRoom=false;lastEmote=0;
+ phase='idle';dressMochi(true);rivalGone='';match=null;peer=null;locked=null;again=false;lastPacket=-1;step=0;pausedAt=0;localPaused=false;editRoom=false;lastEmote=0;
  document.body.classList.remove('paused','ghostly')
 }
 function resetBoard(){
- resetCats();sudden=false;replaySize=0;wantReview=false;
+ rivalGone=''; resetCats();sudden=false;replaySize=0;wantReview=false;
  scores=[0,0];hearts=[5,5];streaks=[0,0];picks=[null,null];locked=null;historyLog=[];runLog=[];round=0;study=[];deck=[];
  studyReady=false;guestReady=false;again=false;remotePick=false
 }
@@ -2754,8 +2863,28 @@ function fail(reason){
  stage.innerHTML='<section class="panel box"><h2>Room closed</h2><p>'+escapeText(reason)+'</p>'+(code?'<button class="btn gold" id="failRetry">Try again</button>':'')+back+'</section>';
  if(code)$('#failRetry').onclick=()=>setup('guest',-1,code)
 }
+// The other player left. Before the last answer that ends the duel, after it the result stays.
+function rivalLeft(reason){
+ if(phase==='reveal'&&lastRound()){
+  // Only the results screen was still to come, so it is worked out here.
+  if(seat){if(winner()!==-1)wins[winner()]++;phase='end';results()}else{clearInterval(timer);round++;nextQuestion()}
+ }
+ if(phase!=='end')return fail(reason);
+ rivalGone='Opponent left';clearInterval(pulse);const old=relay;relay=null;old?.close();if(seat)dropSeat();
+ if(editRoom){editRoom=false;results(false)}
+ toast(reason);aloneNow()
+}
+const lastRound=()=>cfg.m==='survival'?hearts.includes(0)&&hearts.some(Boolean):round+1>=deckSize();
+// Turns everything that needs a second player off, and mistakes into solo practice.
+function aloneNow(){
+ const b=$('#rematch');if(!rivalGone||!b)return;
+ b.disabled=true;b.textContent=rivalGone;b.classList.remove('soc-want','gold');b.classList.add('quiet');
+ const m=$('#mistakes');if(m){m.disabled=false;m.classList.remove('quiet');m.classList.add('gold');m.textContent='Practise the mistakes solo · '+retryDeck().length;m.onclick=()=>practiceMistakes()}
+ $('#duelSetup')?.remove();$('.result .emotes')?.remove();
+ $('#remind').textContent='You can still review, share or practise.'
+}
 function launch(m,code,options){
- stopGame(m==='guest'&&!!seatIn(code));beep();LR.emit('matchStart',{mode:m,m:options?.m});recording=m==='record';mode=recording?'bot':m;cfg=options;roomCode=code;seat=+(mode==='guest');
+ stopGame(m==='guest'&&!!seatIn(code));beep();LR.emit('matchStart',{mode:m,m:options?.m});recording=m==='record';mode=recording?'bot':m;cfg=options;roomCode=code;seat=+(mode==='guest');document.body.classList.add('playing');dressMochi(mode==='bot');
  names=['Orange cat',mode==='bot'?'Mochi':mode==='ghost'?ghost.name||'Ghost cat':'Blue cat'];if(nickname)names[seat]=nickname;
  wins=[0,0];misses=[];resetBoard();phase='lobby';lastSeen=opened=now();
  [0,1,2,3,4,5,6,7,8,9,10,11,12,13].forEach(w=>warm(narrator,w));
@@ -2768,7 +2897,7 @@ function launch(m,code,options){
  },seat?seatIn(code):null);
  if(seat)keepSeat(code,relay.id);
  lobby();pulse=setInterval(()=>{
-  if(peer&&now()-lastSeen>35000)return fail('Your opponent disconnected. Create a fresh room to play again.');
+  if(peer&&now()-lastSeen>35000)return rivalLeft(phase==='end'?'Your opponent disconnected.':'Your opponent disconnected. Create a fresh room to play again.');
   if(!peer&&now()-opened>13000&&$('#status'))$('#status').textContent=relay.connections.size?(seat?'No answer yet. Check the code, and that your friend still has the game open.':'Waiting for your friend…'):navigator.onLine===false?'You’re offline. Trying again…':'Can’t connect right now. Trying again…';
   send()
  },650)
@@ -2813,7 +2942,7 @@ function receive(m){
   peer=m.from;lastPacket=-1
  }
  if(seat&&!peer&&m.kind==='full')return fail('That room already has two players.');
- if(peer&&m.kind==='leave')return fail('Your opponent left the room.');
+ if(peer&&m.kind==='leave')return rivalLeft('Your opponent left the room.');
  if(peer&&m.kind==='emo'){
   if(now()-lastEmote>600){lastEmote=now();react(1-seat,m.emoji)}return
  }
@@ -2861,7 +2990,7 @@ function receive(m){
  if(phase==='study'){study=m.study;studyScreen();startLoop()}
  if(phase==='count')countdown();
  if(phase==='play'){locked=null;picks=[null,null];showQuestion()}
- if(phase==='reveal'){picks=m.picks;reveal()}
+ if(phase==='reveal'){picks=m.picks;const q=deck[round];historyLog.push([q.w,q.l,...picks.map(p=>gain(q,p))]);reveal()}
  if(phase==='end'){historyLog=m.log;results()}
 }
 function begin(){
@@ -3000,8 +3129,9 @@ function results(withSound=true){
  const first=typeof UX!=='undefined'&&UX.first(),showStars=typeof Passport==='undefined',near=showStars?nearMastery():'';
  // Each word once, misses first. A word can come up again later in the same match.
  const byWord=new Map();
- for(const r of historyLog){const id=r[1]+'-'+r[0];byWord.set(id,[r,(byWord.get(id)?.[1]||0)+!r[seat+2]])}
- const rows=[...byWord.values()].sort((x,y)=>y[1]-x[1]);
+ for(const r of historyLog){const id=r[1]+'-'+r[0];const a=byWord.get(id)||{r,n:0,miss:0,pts:0};a.n++;a.miss+=+!r[seat+2];a.pts+=r[seat+2];byWord.set(id,a)}
+ const rows=[...byWord.values()].sort((x,y)=>y.miss-x.miss);
+ const earned=a=>!a.pts?'Miss'+(a.miss>1?' ×'+a.miss:''):cfg.m==='survival'?'✓':'+'+a.pts;
  // One gold button for the best next step. Everything else stays quiet.
  const lead=first&&mistakes?'mistakes':run&&(recording||race&&won)?'ghost':'again';
  const look=k=>k===lead?'gold':'quiet';
@@ -3009,13 +3139,13 @@ function results(withSound=true){
   again:`<button class="btn ${look('again')}" id="rematch" onclick="rematch()">${race?'Race again':seriesDone()?'New series':cfg.best>1?'Next duel':mode==='bot'?'Play again':'Rematch'}</button>`,
   mistakes:mistakes?`<button id="mistakes" class="btn ${look('mistakes')}" onclick="${race?'practiceMistakes()':'duelAgain(true)'}">${offline()?(first?'Retry my '+(mistakes>1?mistakes+' misses':'miss'):'Replay my mistakes · '+mistakes):'Replay both players’ mistakes · '+mistakes}</button>`:'',
   ghost:run?`<button class="btn ${look('ghost')}" id="sendGhost" onclick="shareGhost()">${icon('ghost')} ${race||recording?'Send my ghost':'Send as ghost duel'}</button>`:'',
-  setup:race?'<button class="btn quiet" onclick="newGhost()">New words</button>':seat?'':'<button class="btn quiet" onclick="setup(mode,-1,roomCode,true)">Settings</button>'
+  setup:race?'<button class="btn quiet" onclick="newGhost()">New words</button>':seat?'':'<button class="btn quiet" id="duelSetup" onclick="setup(mode,-1,roomCode,true)">Settings</button>'
  };
  const acts={main:buttons[lead],rest:first?'':Object.keys(buttons).filter(k=>k!==lead).map(k=>buttons[k]).join('')};
  const detail=sudden?'Sudden death':cfg.m==='survival'?'Hearts left · '+hearts[0]+' – '+hearts[1]:win<0?'Evenly matched':Math.abs(scores[0]-scores[1])+' point gap';
  stage.innerHTML=`<section class="match result">
  <div class="summary"><h1 class="win">${seriesDone()?(won?'Series won!':'Series lost'):won?'Victory!':win<0?'It’s a draw!':'Defeat'}</h1>
- <div>${correct} / ${historyLog.length} correct · ${detail}</div></div>
+ <div>${correct} of ${historyLog.length} rounds correct · ${detail}</div></div>
  ${players()}
  ${ranked()?rankCard(rankNews):''}
  <div class="nextUp">${acts.main}${acts.rest?`<div class="nextMore">${acts.rest}</div>`:''}
@@ -3023,11 +3153,11 @@ function results(withSound=true){
  ${emoteBar()}
  ${LR.slot('results')}
  ${near?`<p class="nearly"><span aria-hidden="true">★</span> ${near}</p>`:''}
- <div class="review" role="region" aria-label="Your words" tabindex="0">${rows.map(([r,missed])=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}${r[1]===0?' · '+hskLabel(r[0]):''}${showStars?' '+masteryPips(r[0],r[1]):''}</small></div>${soundButtons(r[1],r[0])}<b class="${missed?'lose':'win'}">${missed?'Miss'+(missed>1?' ×'+missed:''):cfg.m==='survival'?'✓':'+'+r[seat+2]}</b></section>`).join('')}</div>
+ <div class="review" role="region" aria-label="Your words" tabindex="0">${rows.map(({r,...a})=>`<section>${flag(r[1])}<div><b>${term(r[0],r[1])}</b><small>${words[r[0]][0]}${r[1]===0?' · '+hskLabel(r[0]):''}${showStars?' '+masteryPips(r[0],r[1]):''}${a.n>1?` <i class="tally">${a.n-a.miss} of ${a.n} correct</i>`:''}</small></div>${soundButtons(r[1],r[0])}<b class="${a.pts?'win':'lose'}">${earned(a)}</b></section>`).join('')}</div>
  <button class="exit" onclick="home()">Main menu</button></section>`;
  [0,1].forEach(i=>performCat(i,win<0?'joy':win===i?'crown':'sad'));
  LR.emit(withSound?'matchEnd':'resultsShown',{party:false,mode,m:cfg.m,won,draw:win<0,correct,total:historyLog.length,perfect:historyLog.length>0&&correct===historyLog.length,scores:scores.slice(),hearts:hearts.slice(),seat,rival:names[1-seat],close:cfg.m==='survival'?Math.abs(hearts[0]-hearts[1])<=1:Math.abs(scores[0]-scores[1])<=100,langs:[...new Set(historyLog.map(r=>r[1]))],ranked:ranked(),rankUp:!!(ranked()&&rankNews?.up),log:historyLog});
- LR.screen('results')
+ aloneNow();LR.screen('results')
 }
 function rematch(){duelAgain(false)}
 addEventListener('keydown',e=>{if((party||phase==='play')&&!e.repeat&&/^[1-4]$/.test(e.key))choose(Number(e.key)-1)});
@@ -3655,12 +3785,14 @@ const Cats=(()=>{
   if(!isMochi()||popup.open||document.hidden||!lines[kind]||performance.now()-lastSaid<gap)return false;
   const list=lines[kind].filter(t=>t!==lastLine),text=pick(list);
   hush();bubble.textContent=text;bubble.className='cats-say';bubble.removeAttribute('style');bubble.hidden=false;
-  const strip=document.querySelector('.battle'),meet=document.querySelector('.cats-meet');
+  const strip=[document.querySelector('.battle')].find(s=>s?.querySelector('.miniCat')?.offsetHeight),meet=document.querySelector('.cats-meet');
   if(strip||meet&&meet.offsetHeight){
    // In a match Mochi speaks inside the strip between the cats, so words and answers stay clear.
    bubble.classList.add('cats-in');(strip||meet).append(bubble)
   }else{
    const f=document.querySelector('.fighter.b');if(!f||getComputedStyle(f.parentNode).opacity==='0'){hush();return false}
+   // Beside a match there is only the strip of scenery the cat stands in.
+   const match=document.querySelector('#stage .match');if(match)bubble.style.maxWidth=Math.min(210,innerWidth-match.getBoundingClientRect().right-22)+'px';
    document.body.append(bubble);
    const b=f.getBoundingClientRect(),w=bubble.offsetWidth,h=bubble.offsetHeight;
    const spots=[['cats-up',Math.min(innerWidth-w-8,b.left+b.width/2-w/2),b.top-h-14],['cats-side',b.left-w-12,b.top+b.height*.18]];
@@ -3687,7 +3819,7 @@ const Cats=(()=>{
   }
   if(state==='crown')l.feel('win');else if(state==='sad')l.feel('lose');
   else if(state==='idle'){l.queue=[];l.feel(phase==='idle'?'idle':'play')}
-  else l.play(state==='ouch'&&i!==mySeat()?'oops':react2[state]);
+  else{const a=acts[state==='ouch'&&i!==mySeat()?'oops':react2[state]];l.play(phase==='reveal'&&state!=='ready'?brace(a,state==='ouch'?3:1):a)}
   l.show(l.pose)
  };
  // In a party everyone shares one drawing with a color shift, so only your own cat gets your hat.
@@ -3696,9 +3828,13 @@ const Cats=(()=>{
   PartyRoom.prototype.cat=function(p,pose){const h=_cat.call(this,p,pose),hat=p===this.me&&myHat();return hat?h.replace(/src="[^"]*"/,'src="'+url({pose:pose==='idle'?'idle':pose,hat})+'"'):h}
  }
 
+ // The answer lands first, then the cat that scored, then the one that was hit. One tick is 120 ms.
+ const brace=(a,n)=>[['ready',n],...a];
+
  // ---------- Reading the match ----------
  const memo=readSave('wr-cats'),whole=v=>Number.isInteger(v)&&v>0?Math.min(v,9999):0;
  let runs={win:whole(memo.win),loss:whole(memo.loss)},nextAt=[],lastTouch=performance.now(),greeted=false,toldClose=false;
+ track('wr-cats',()=>{const s=readSave('wr-cats');runs={win:whole(s.win),loss:whole(s.loss)}});
  const later=(ms,f)=>nextAt.push([performance.now()+ms,f]);
  function setMoods(){
   if(!playing()||!cfg)return;
@@ -3720,9 +3856,9 @@ const Cats=(()=>{
  LR.on('answer',e=>{
   if(e.party)return;
   setMoods();const me=pair[e.seat],them=pair[1-e.seat];
-  if(e.ok&&e.combo>=5&&e.combo%5===0){me.play([...acts.party,...acts.party,['cheer',4]]);them.play('surprise');later(250,()=>say('combo',{gap:6000}));return}
-  if(e.ok&&!e.rivalOk&&Math.random()<.3)them.play([['ouch',6],['facepalm',10]]);
-  if(!e.ok&&e.rivalOk)them.play([['dash',7],['smug3',9]]);
+  if(e.ok&&e.combo>=5&&e.combo%5===0){me.play(brace([...acts.party,...acts.party,['cheer',4]],1));them.play(brace(acts.surprise,3));later(250,()=>say('combo',{gap:6000}));return}
+  if(e.ok&&!e.rivalOk&&Math.random()<.3)them.play([['ready',3],['ouch',6],['facepalm',10]]);
+  if(!e.ok&&e.rivalOk)them.play([['ready',1],['dash',7],['smug3',9]]);
   if(!e.ok&&!e.rivalOk)later(900,()=>{me.play('glance');them.play('glance')});
   if(Math.random()<.34)later(350,()=>say(e.ok?(e.rivalOk?'both':Math.random()<.5?'miss':'right'):e.rivalOk?'lead':'tough'))
  });
@@ -4284,7 +4420,7 @@ const Feel=(()=>{
   for(const side of [0,1])for(let i=0;i<n/2;i++){const v=innerHeight*(1+Math.random()*1.1);add(side?innerWidth+6:-6,innerHeight*.62,(side?-1:1)*innerWidth*(.25+Math.random()*1.1),-v,{colors,flat:true,c:i,gravity:1000,drag:1.7,size:2+(i%3),life:1.8+Math.random()*1.1,sway:22,wait:Math.random()*.18})}
   run()
  }
- function count(el,from,to,{ms=520,prefix='',suffix=''}={}){
+ function count(el,from,to,{ms=360,prefix='',suffix=''}={}){
   if(!el)return;
   cancelAnimationFrame(el.feelCount);
   const put=v=>{el.textContent=prefix+Math.round(v)+suffix};
@@ -4308,13 +4444,17 @@ const Feel=(()=>{
   if(!el||calm())return;
   el.animate([{scale:'1'},{scale:(1+amount)+' '+(1-amount*.7),offset:.22},{scale:(1-amount*.5)+' '+(1+amount*.6),offset:.5},{scale:(1+amount*.2)+' '+(1-amount*.15),offset:.76},{scale:'1'}],{duration:340,easing:'ease-out'})
  }
- return {burst,burstEl,confetti,count,shake,stop,pop,GOLD,MINT,PARTY,get active(){return live.length}}
+ // Leaving a screen takes its confetti along.
+ const clear=()=>{while(live.length)pool.push(live.pop())};
+ return {burst,burstEl,confetti,count,shake,stop,pop,clear,GOLD,MINT,PARTY,get active(){return live.length}}
 })();
 
 (()=>{
  const {burst,burstEl,GOLD,MINT}=Feel,calm=()=>LR.calm(),q=(s,r=stage)=>r.querySelector(s);
  const still=()=>calm()||document.hidden;
- const HIT=110; // the held breath before a reveal lands, in ms
+ // One answer, one chain, in ms after the reveal: the button lands, the cats react, the points fly to the score, the combo grows.
+ // All of it fits inside the reveal, so no round gets longer.
+ const HIT=110,CATS=440,PLUS=430,LAND=860,COMBO=1000;
  const make=(cls,html='',root=document.body)=>{const el=document.createElement('div');el.className=cls;el.innerHTML=html;el.setAttribute('aria-hidden','true');root.append(el);return el};
 
  // ---- Pixel art, drawn once ----
@@ -4383,6 +4523,7 @@ const Feel=(()=>{
   if(now!=='result'&&now!=='partyEnd')cancelFinale();
   const before=pad;pad=getComputedStyle(stage).padding;
   if(now===was||!was)return;
+  if(['home','start','friends','count','arena'].includes(now))Feel.clear();
   endWipe();
   if(now==='arena'||still()||old.length!==1)return;
   wipe(was==='arena'?[]:old,(depth[now]??3)<(depth[was]??3),before)
@@ -4424,6 +4565,17 @@ const Feel=(()=>{
   const go=make('feel-go','GO!');go.style.left=at.left+at.width/2+'px';go.style.top=at.top+at.height/2+'px';setTimeout(()=>go.remove(),520);
   burst(at.left+at.width/2,at.top+at.height/2,{colors:MINT,n:30,w:170,h:44,power:480,up:0,gravity:200,drag:3.6,size:4,life:.5})
  }
+ // The points show up inside the word card, clear of every button, and fly from there into your score.
+ function fly(text,card,to,right){
+  if(!card||!to)return;
+  const a=card.getBoundingClientRect(),b=to.getBoundingClientRect(),p=make('feel-plus',text);
+  p.style.left=a.left+a.width*(right?.85:.15)+'px';p.style.top=a.bottom-34+'px';
+  const r=p.getBoundingClientRect(),dx=b.left+b.width/2-r.left-r.width/2,dy=b.top+b.height/2-r.top-r.height/2,ms=LAND-PLUS;
+  p.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.2)',opacity:1,offset:.2},{transform:'none',offset:.36},{transform:'none',offset:.45,easing:'cubic-bezier(.5,0,.8,.6)'},{transform:`translate(${dx}px,${dy}px) scale(.7)`,opacity:.9}],{duration:ms,fill:'forwards'});
+  setTimeout(()=>p.remove(),ms)
+ }
+ // Sparks on the big cat that was hit, when the big cats are on screen.
+ function struck(i){const f=document.querySelector(i?'.fighter.b':'.fighter.a');if(f&&getComputedStyle(f.parentNode).opacity==='1')burstEl(f,{colors:GOLD,n:14,power:170,up:60,w:40,h:40,size:4,life:.4})}
  LR.on('answer',d=>queueMicrotask(()=>{
   const root=q('.arena');if(!root)return;
   const old=run;run=d.out?0:d.ok?d.combo:0;
@@ -4431,18 +4583,24 @@ const Feel=(()=>{
   // Scores roll up to the new total once the answer lands.
   if(d.m!=='survival'&&d.m!=='last'){
    const el=d.party?[q('.slot.mine em')]:[0,1].map(i=>q('.player.p'+i+' strong')),pts=d.party?[d.points]:[0,1].map(i=>i===d.seat?d.points:gain(d.q,picks[i]));
-   el.forEach((e,i)=>{const to=Number(e?.textContent);if(e&&Number.isFinite(to)&&pts[i]&&!still()){e.textContent=to-pts[i];setTimeout(()=>{if(e.isConnected){Feel.count(e,to-pts[i],to);Feel.pop(e,.3)}},HIT)}})
+   el.forEach((e,i)=>{const to=Number(e?.textContent);if(e&&Number.isFinite(to)&&pts[i]&&!still()){e.textContent=to-pts[i];setTimeout(()=>{if(e.isConnected){Feel.count(e,to-pts[i],to);Feel.pop(e,.3)}},LAND)}})
   }
   if(calm()){chip(run);return}
+  if(!d.party&&d.ok!==d.rivalOk)setTimeout(()=>{if(root.isConnected)struck(d.ok?1-d.seat:d.seat)},CATS);
   if(d.ok){
-   const c=chip(run,'feel-hit');edge(tier(run),true);
+   const flies=d.points>1,grow=flies?COMBO:CATS;
+   chip(old);edge(tier(old));
    setTimeout(()=>{
     if(!mine?.isConnected)return;
     const t=tier(run);
-    burstEl(mine,{colors:t>=4?[...MINT,'#acbdff']:t?GOLD:MINT,n:20+t*9,power:330+t*50,up:150,size:3+(t>2),life:.6+t*.05});
-    if(d.points>1){const r=mine.getBoundingClientRect(),p=make('feel-plus','+'+d.points);p.style.left=r.left+r.width/2+'px';p.style.top=Math.max(r.top-12,(q('.arena .word')?.getBoundingClientRect().bottom||0)+24)+'px';setTimeout(()=>p.remove(),760)}
-    if(c&&tier(run)>tier(old))setTimeout(()=>burstEl(c,{colors:heat[t].slice().reverse(),n:16+t*6,power:220+t*40,up:90,life:.6}),90)
+    burstEl(mine,{colors:t>=4?[...MINT,'#acbdff']:t?GOLD:MINT,n:16+t*5,power:300+t*30,up:110,size:3+(t>2),life:.45})
    },HIT);
+   if(flies)setTimeout(()=>{if(root.isConnected)fly('+'+d.points,q('.arena .word'),d.party?q('.slot.mine em'):q('.player.p'+d.seat+' strong'),d.seat===1&&!d.party)},PLUS);
+   setTimeout(()=>{
+    if(!root.isConnected)return;
+    const c=chip(run,'feel-hit'),t=tier(run);edge(t,true);
+    if(c&&t>tier(old))setTimeout(()=>burstEl(c,{colors:heat[t].slice().reverse(),n:16+t*6,power:220+t*40,up:90,life:.6}),90)
+   },grow);
    setTimeout(()=>Feel.stop(old>=4?70:45),HIT+75)
   }else{
    edge(0);
@@ -4503,7 +4661,7 @@ const Feel=(()=>{
   let shown=false,t;
   const m=moment('feel-rank',`<div class="feel-rankBox" role="status"><small>Rank up</small><div class="feel-coat"><img class="was" alt="" src="${was.idle||was}"><img class="now" alt="" src="${now.idle}"></div><h2>You’re a ${name} now!</h2><p>That’s your new rank. Mochi has a new coat and will play harder.</p><b>Tap to go on</b></div>`,7500,()=>{clearTimeout(t);done()},()=>{if(shown)return false;show();return true});
   function show(){
-   if(shown||!m.el.isConnected)return;shown=true;clearTimeout(t);m.el.classList.add('feel-shown');q('.now',m.el).src=now.crown||now.idle;
+   if(shown||!m.el.isConnected)return;shown=true;clearTimeout(t);dressMochi(true);m.el.classList.add('feel-shown');q('.now',m.el).src=now.crown||now.idle;
    [523,659,784,1047].forEach((f,i)=>beep(f,.2,.07*i));
    burstEl(q('.feel-coat',m.el),{colors:GOLD,n:60,power:620,up:120,size:4,life:.9});Feel.shake(m.el.firstChild,6)
   }
@@ -5034,10 +5192,10 @@ oooooooooooooooooooooo`
  ];
  const badge=(a,on)=>`<svg class="pp-badge${on?' on':''}" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#22183e" d="M2 0h9v1h1v1h1v9h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="${on?a.color:'#cbb898'}" d="M2 1h9v1h1v9h-1v1H2v-1H1V2h1z"/><path fill="${on?'#fff8e4':'#a58f72'}" d="${cells(9,9,(x,y)=>a.px.split('|')[y][x]==='#',1,2,2)}"/></svg>`;
 
- let p=load();
+ let p=load();track(KEY,()=>{p=load()});
  // Keeps what you earned, even if a mastered word slips later.
  function check(){
-  const m=masteryBy(),out={hats:[],achievements:[]};
+  catchUp();const m=masteryBy(),out={hats:[],achievements:[]};
   for(const id in hats)if(!p.hats.includes(id)&&hats[id].value(m)>=hats[id].goal){p.hats.push(id);out.hats.push(id)}
   for(const a of achievements)if(!p.ach.includes(a.id)&&a.value(m)>=a.goal){p.ach.push(a.id);out.achievements.push(a.id)}
   if(out.hats.length||out.achievements.length){write();LR.emit('unlock',out)}
@@ -5057,6 +5215,7 @@ oooooooooooooooooooooo`
  }
  // Guess the Language: named straight away, once per language per day. True when that turns the stamp into a Secret one.
  function ear(l){
+  catchUp();
   const d=today(),s=p.stamps[l]??=blank();if(s.ed===d)return false;
   const before=tierOf(l);s.ed=d;s.e++;write();check();
   if(tierOf(l)!=='secret'||before==='secret')return false;
@@ -5247,9 +5406,9 @@ oooooooooooooooooooooo`
  }
  function pickHat(id){
   if(id&&!p.hats.includes(id)){snd('tap');const tip=box.querySelector('.pp-side #ppTip');if(tip){tip.innerHTML=`<b>${escapeText(hatName(id))}</b>: ${hats[id].how}`;tip.classList.remove('hey');void tip.offsetWidth;tip.classList.add('hey')}return}
-  p.hat=id||null;write();LR.emit('hat',{hat:hat()});snd(id?'unlock':'tap');redraw(`[data-hat="${id}"]`)
+  catchUp();p.hat=id||null;write();LR.emit('hat',{hat:hat()});snd(id?'unlock':'tap');redraw(`[data-hat="${id}"]`)
  }
- function wear(id,btn){if(!p.hats.includes(id))return;p.hat=id;write();LR.emit('hat',{hat:id});snd('unlock');if(btn){btn.textContent='Wearing it';btn.disabled=true}}
+ function wear(id,btn){catchUp();if(!p.hats.includes(id))return;p.hat=id;write();LR.emit('hat',{hat:id});snd('unlock');if(btn){btn.textContent='Wearing it';btn.disabled=true}}
  function hat(){return p.hat&&p.hats.includes(p.hat)?p.hat:null}
  function open(where,arg){
   if(!box)build();if(popup.open)popup.close();check();
@@ -5557,9 +5716,10 @@ const Island=(()=>{
  }
  // ---------- what you've earned ----------
  const whole=v=>Number.isInteger(v)&&v>=0?Math.min(v,1e6):0,idList=a=>Array.isArray(a)?[...new Set(a.filter(i=>Object.hasOwn(byId,i)))]:[];
- const raw=readSave(key),isNewSave=!Array.isArray(raw.have);
- const S={wins:isNewSave?mochi.wins:whole(raw.wins),matches:isNewSave?Number(mochi.wins>0||Object.keys(mastery).length>0):whole(raw.matches),base:isNewSave?whole(dailyStats().played):whole(raw.base),days:whole(raw.days),lastDay:whole(raw.lastDay),
-  heard:Array.isArray(raw.heard)?[...new Set(raw.heard.filter(l=>validWord(0,l)))]:[],have:idList(raw.have),seen:idList(raw.seen),told:idList(raw.told)};
+ const isNewSave=!Array.isArray(readSave(key).have);
+ const load=(raw,isNewSave)=>({wins:isNewSave?mochi.wins:whole(raw.wins),matches:isNewSave?Number(mochi.wins>0||Object.keys(mastery).length>0):whole(raw.matches),base:isNewSave?whole(dailyStats().played):whole(raw.base),days:whole(raw.days),lastDay:whole(raw.lastDay),
+  heard:Array.isArray(raw.heard)?[...new Set(raw.heard.filter(l=>validWord(0,l)))]:[],have:idList(raw.have),seen:idList(raw.seen),told:idList(raw.told)});
+ const S=load(readSave(key),isNewSave);track(key,()=>{const raw=readSave(key);if(Array.isArray(raw.have)){Object.assign(S,load(raw,false));thumbs={}}});
  const store=()=>save(key,S);
  function facts(){
   const f={total:0,wins:S.wins,matches:S.matches,days:Math.max(S.base+S.days,whole(dailyStats().played))},heard=new Set(S.heard);
@@ -5635,7 +5795,7 @@ const Island=(()=>{
   ${testBuild?`<label class="isle-test"><input type="checkbox" ${all?'checked':''} onchange="Island.preview(this.checked)">See it fully grown</label>`:''}`
  }
  function open(){
-  check();const have=mine(),fresh=all?[]:have.filter(i=>!S.seen.includes(i)),ready=id=>{if(!all&&!S.seen.includes(id)){S.seen.push(id);store()}};
+  catchUp();check();const have=mine(),fresh=all?[]:have.filter(i=>!S.seen.includes(i)),ready=id=>{catchUp();if(!all&&!S.seen.includes(id)){S.seen.push(id);store()}};
   news=[];if(!all&&S.told.length<S.have.length){S.told=[...S.have];store()}
   const hint=fresh.length?'':have.length?'':'Finish a match and the first flowers will grow.';
   const opts={have,hat:myHat(),fresh,hint,done:ready};
@@ -5778,7 +5938,7 @@ const Social=(()=>{
   return goodRun(o)?o:null
  }
  const myHat=()=>attempt(()=>typeof Passport!=='undefined'?Passport.hat():null,null);
- const mySelf=(r,reply)=>(keep(),{...r,reply,tag:mem.tag,name:nickname,streak:Math.min(r.day,attempt(()=>liveStreak(),0)),hat:myHat(),island:attempt(()=>typeof Island!=='undefined'?Island.pack():'','')});
+ const mySelf=(r,reply)=>(mem=load(),keep(),{...r,reply,tag:mem.tag,name:nickname,streak:Math.min(r.day,attempt(()=>liveStreak(),0)),hat:myHat(),island:attempt(()=>typeof Island!=='undefined'?Island.pack():'','')});
  const base=()=>location.href.split('#')[0];
  function challengeLink(result,reply=false){const r=normal(result);return r?base()+'#c='+packChallenge(mySelf(r,reply)):base()+'#daily'}
 
@@ -5938,7 +6098,7 @@ const Social=(()=>{
   if(nickname||mem.asked||popup.open)return sendDaily(r);
   popup.innerHTML=`<form class="soc-pop"><h2>Who’s challenging?</h2><p>Your friend sees this name next to your cat.</p>${nameField()}<button type="submit" class="btn gold">Send challenge</button><button type="button" class="back" onclick="popup.close()">Not now</button></form>`;
   popup.showModal();$('#socName').focus();
-  popup.querySelector('form').onsubmit=e=>{e.preventDefault();takeName();mem.asked=true;keep();popup.close();sendDaily(r)}
+  popup.querySelector('form').onsubmit=e=>{e.preventDefault();takeName();mem=load();mem.asked=true;keep();popup.close();sendDaily(r)}
  }
  function challenge(){const me=myResult(dailyDay());if(me)return shareResult(me);toast('Play today’s words first, then send it.');openDaily()}
  function pair(code){const c=unpackChallenge(code),me=c&&myResult(c.day,kindOf(c));return me?{c,me}:null}
@@ -6057,7 +6217,7 @@ const Social=(()=>{
 
  // --- Group ladder ---
  const order=l=>[...l].sort((a,b)=>rank(a)-rank(b));
- const myRung=r=>(keep(),{tag:mem.tag,name:cleanName(nickname),hat:myHat(),guesses:r.guesses,solved:r.solved,marks:r.marks,...(r.pts!=null?{pts:r.pts}:{})});
+ const myRung=r=>(mem=load(),keep(),{tag:mem.tag,name:cleanName(nickname),hat:myHat(),guesses:r.guesses,solved:r.solved,marks:r.marks,...(r.pts!=null?{pts:r.pts}:{})});
  function keepLadder(a){
   mem=load();mem.ladders=[...mem.ladders.filter(x=>{const o=unpackLadder(x);return o&&o.id!==a.id}),packLadder(a)].slice(-6);keep()
  }
@@ -6194,7 +6354,7 @@ const UX={
  },
  line(){
   const c=this.config(),a=c.langs,l=a.length===1?languages[a[0]]:langLabel(a);
-  return [l,types[c.m][0],c.m==='survival'?'5 hearts':c.n+' words'].join(' · ')
+  return [l,types[c.m][0],c.m==='survival'?'5 hearts':c.n+' rounds'].join('\u00a0· ')
  },
  practiceButton(){
   if(isNew())return `<button class="btn purple" onclick="practice()">${icon('bot')}Practice</button>`;
@@ -6204,10 +6364,11 @@ const UX={
  how(){
   const cat=(i,p)=>`<img alt="" src="${catPoses[i][p]||cats[i]}">`,more=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
   showDialog(`<h2>How to play</h2><div class="uxCards">
-  <section><div class="uxPic" aria-hidden="true">${flag(9)}<b>Gato</b>${icon('sound')}</div><div><h3>1. Meet a word</h3><p>Read it or listen to it.</p></div></section>
-  <section><div class="uxPic uxPick" aria-hidden="true"><i>Dog</i><i class="on">Cat ✓</i></div><div><h3>2. Pick its meaning</h3><p>Tap an answer or press 1 to 4.</p></div></section>
-  <section><div class="uxPic uxCats" aria-hidden="true">${cat(0,'cheer')}${cat(1,'ouch')}</div><div><h3>3. Outscore the other cat</h3><p>Right is 100 points. Quick adds up to 50.</p></div></section></div>
-  <div class="uxMore">${more('Mystery Word','The daily game, the same for everyone. Hear three words and tap the pictures they mean, then find two of those languages on the map. Finishing keeps your streak, and every seventh day in a row earns a cat nap that covers one missed day.')
+  <section><div class="uxPic" aria-hidden="true">${icon('sound')}${flag(9)}${flag(7)}</div><div><h3>Guess the Language</h3><p>Hear a word. Pick the language.</p></div></section>
+  <section><div class="uxPic uxPics" aria-hidden="true"><img alt="" src="${Pics.url('Key')}"><img alt="" src="${Pics.url('Boat')}"></div><div><h3>Mystery Word</h3><p>Match three words to pictures, then find two languages on the map.</p></div></section>
+  <section><div class="uxPic uxCats" aria-hidden="true">${cat(0,'cheer')}${cat(1,'ouch')}</div><div><h3>Play a friend or Practice</h3><p>Pick what each word means. Be right, and be quick.</p></div></section></div>
+  <div class="uxMore">${more('Daily games and streaks','Guess the Language and Mystery Word are new every day and the same for everyone. Finishing Mystery Word keeps your streak, and every seventh day in a row earns a cat nap that covers one missed day.')
+  +more('Matches and points','Read or hear a word, then tap its meaning or press 1 to 4. A right answer is 100 points, and a quick one adds up to 50.')
   +more('Mochi and ranks','Mochi is the computer cat you play against in Practice. It plays close to your level in each language. Beat it in practice to earn a paw. Three paws take your own rank up, from House Cat to Tiger. Ghost recordings and mistake replays don’t count.')
   +more('Game modes','<b>Classic</b> and <b>Listening</b>: score points over 5 to 20 rounds. Listening hides the written word.<br><b>Memory</b>: study ten words for up to 60 seconds, then get quizzed.<br><b>Survival</b>: five hearts, and a miss or timeout costs one. The timer gets shorter every five rounds. If both cats run out together, the first round with only one right answer wins.')
   +more('Playing with friends','<b>1v1 duel</b>: send the link and play live.<br><b>Ghost duel</b>: play a round, then send it. Your friend races a replay of your cat any time.<br><b>Party</b>: 2 to 8 players. In Last Cat Standing everyone has three hearts. If all remaining cats go out together, they each get one back.')
@@ -6256,6 +6417,8 @@ function stepBack(){
  new MutationObserver(()=>{
   const root=stage.firstElementChild;if(!root)return;
   const changed=root.className!==lastScreen;lastScreen=root.className;
+  // The last answer read out belongs to the match, not to the next screen.
+  if(live.textContent&&!root.matches('.arena'))say('');
   if(changed)scrollTo(0,0);
   if(popup.open||document.activeElement!==document.body||party&&!changed)return;
   const el=root.querySelector('.word')||root.querySelector('h1,h2')||root;
@@ -6381,14 +6544,16 @@ const Guess=(()=>{
  function load(){
   const now=readSave(key),s=now.log?now:readSave('wr-lab-guess'),clean=(o,n)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>/^\d{1,2}-\d{1,2}$/.test(k)&&k.split('-').every(x=>+x<languages.length)&&(n?Array.isArray(v)&&v.length===2&&v.every(Number.isInteger):Number.isInteger(v))));
   const log=Array.isArray(s.log)&&s.log.length<=rounds&&s.log.every(r=>Array.isArray(r)&&r.length===2&&languages[r[0]]&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<16)?s.log:[];
-  return {day:count(s.day),log,days:count(s.days),best:count(s.best),conf:clean(s.conf),pairs:clean(s.pairs,true),now:Array.isArray(s.now)&&s.now.length===3&&s.now.every(Number.isInteger)?s.now:null}
+  // What each answer earned, kept as it was earned. Saves from before this was stored are worked out once, at today's prices.
+  const pts=log.map((e,i)=>{const v=s.pts?.[i];return Number.isInteger(v)&&v>=0&&v<=100?v:null});
+  return {day:count(s.day),log,pts,days:count(s.days),best:count(s.best),conf:clean(s.conf),pairs:clean(s.pairs,true),heard:s.heard===true,now:Array.isArray(s.now)&&s.now.length===3&&s.now.every(Number.isInteger)?s.now:null}
  }
  function enter(){stopGame();if(popup.open)popup.close();document.body.className='playing lgOn';$('#toast').textContent='';scrollTo(0,0)}
  let data=load(),game=null,actor=null;
  // One log entry is [picked language, help used]. Bits: 1 again, 2 second word, 4 removed two, 8 read it.
  const worth=u=>Math.max(5,100-(u&1?cost.again:0)-(u&2?cost.second:0)-(u&4?cost.cut:0)-(u&8?cost.read:0));
  const points=(r,e)=>e&&e[0]===r.l?worth(e[1]):0;
- const total=g=>g.rounds.reduce((n,r,i)=>n+points(r,g.log[i]),0);
+ const total=g=>g.pts.reduce((n,v)=>n+v,0);
  const mark=(r,e)=>e[0]!==r.l?'🟥':e[1]&15?'🟨':'🟩';
  const fx=(name,f=520)=>{if(typeof sfx==='function')sfx(name);else beep(f,.1)};
  const today=()=>dailyDay();
@@ -6416,6 +6581,8 @@ const Guess=(()=>{
   enter();data=load();
   const day=today(),fresh=data.day!==day;
   game={day,practice:false,rounds:puzzle(day),log:fresh?[]:data.log.slice(),help:0};
+  game.pts=game.log.map((e,i)=>data.pts[i]??points(game.rounds[i],e));
+  if(!fresh&&data.pts.includes(null)){data.pts=game.pts.slice();save(key,data)}
   if(game.log.length>=rounds)return end(false);
   stage.innerHTML=`<section class="panel lgIntro"><div class="lgCat"></div><h1>Guess the Language<small>${new Date().toLocaleDateString('en',{weekday:'long'})} · #${day}</small></h1>
   <p>Hear one word. Which language is it? Five rounds, and they get harder: the last one is between real cousins.</p>
@@ -6424,16 +6591,55 @@ const Guess=(()=>{
   ${Object.keys(data.conf).length?'<button class="lgLink" id="lgEar">My ear profile</button>':''}${exit()}</section>`;
   seat();$('#lgGo').onclick=()=>{fx('tap');round()};if($('#lgEar'))$('#lgEar').onclick=()=>{fx('tap');profile()}
  }
- function practice(){enter();game={day:0,practice:true,rounds:makeRounds(Math.random),log:[],help:0};fx('tap');round()}
+ function practice(){enter();game={day:0,practice:true,rounds:makeRounds(Math.random),log:[],pts:[],help:0};fx('tap');round()}
  const dots=()=>`<div class="lgDots" role="img" aria-label="Round ${Math.min(rounds,game.log.length+1)} of ${rounds}">${game.rounds.map((r,i)=>{const e=game.log[i];return `<i class="${!e?i===game.log.length?'now':'':e[0]!==r.l?'bad':e[1]&15?'ok':'top'}"></i>`}).join('')}</div>`;
  let heard=false;
- function play(slow=false,w){
+ function play(slow=false,w,onFail){
   const r=game.rounds[game.at];
-  if(volume.word===0)toast('Pronunciation is muted. Tap “Read it” to play without sound.');
-  else speak(r.l,w??(game.word2?r.w2:r.w),slow);
-  heard=true;$('.lgWave')?.classList.remove('go');void $('.lgWave')?.offsetWidth;$('.lgWave')?.classList.add('go')
+  if(volume.word===0){toast('Pronunciation is muted. Tap “Read it” to play without sound.');return}
+  const me=game,at=game.at,first=!game.word2;
+  const active=()=>me===game&&at===game.at&&!game.done;
+  Wave.shape($('.lgWave'),r.l,w??(game.word2?r.w2:r.w));
+  speak(r.l,w??(game.word2?r.w2:r.w),slow,true,why=>{
+   if(active())onFail?.(why)
+  },()=>{
+   if(!active()||!first||heard)return;
+   heard=true;
+   if(refreshRound())note()
+  });
+  Wave.follow($('.lgWave'))
  }
+ // A delayed audio event may arrive after another tab spent a hint or finished
+ // the round. Never write a stale copy, including when a newer tab refunded a hint.
+ function refreshRound(){
+  if(game.practice)return true;
+  const s=load();
+  if(!s.now)return stored(key)===null;
+  if(s.now[0]!==game.day||s.now[1]!==game.at||s.now[2]!==game.help||
+     (s.day===game.day&&s.log.length!==game.at)||s.day>game.day)return false;
+  data=s;heard=heard||s.heard;return true
+ }
+ // False when another tab has got further today. The newer round is then already on screen.
+ // Otherwise the save is read again first, so this tab never puts older numbers back.
+ function current(){
+  if(game.practice){data=load();return true}
+  const s=load();
+  const same=s.now?.[0]===game.day&&s.now[1]===game.at;
+  if(s.day===game.day&&s.log.length>game.log.length||same&&s.now[2]!==game.help){
+   const back=from;open();from=back;if(game.log.length<rounds)round();Kit.behind();return false
+  }
+  if(same&&s.heard)heard=true;
+  data=s;return true
+ }
+ // Yesterday's five, finished after today's were started in another tab, must not replace them.
+ const late=()=>data.day>game.day&&data.day<=today();
+ // Read again before every round, the first one too: this tab may have been waiting on the intro while another one played.
  function round(){
+  if(!game.practice){
+   const s=load();
+   if(s.day===game.day&&s.log.length>game.log.length){const back=from;open();from=back;if(game.log.length<rounds)round();return Kit.behind()}
+   data=s
+  }
   game.at=game.log.length;game.help=0;game.word2=false;game.done=false;heard=false;
   // Hints already used in this round stay used after leaving and coming back.
   const was=!game.practice&&data.now?.[0]===game.day&&data.now[1]===game.at?data.now[2]:null;
@@ -6445,14 +6651,14 @@ const Guess=(()=>{
   <div class="lgHelp"><button type="button" id="lgAgain">Hear again <b>−${cost.again}</b></button><button type="button" id="lgSecond">Second word <b>−${cost.second}</b></button><button type="button" id="lgCut">Remove two <b>−${cost.cut}</b></button></div>
   <div class="answers lgFlags">${r.options.map((l,i)=>`<button type="button" class="btn" data-l="${l}"><kbd>${i+1}</kbd>${flag(l)}<span>${name(l)}</span></button>`).join('')}</div>
   <div class="lgFoot"><button type="button" class="lgLink" id="lgRead">Read it instead <b>−${cost.read}</b></button>${exit()}</div></section>`;
-  seat();scrollTo(0,0);
+  Wave.shape($('.lgWave'),r.l,r.w);seat();scrollTo(0,0);
   $('#lgHear').onclick=()=>again();$('#lgAgain').onclick=()=>again();$('#lgSecond').onclick=second;$('#lgCut').onclick=cut;$('#lgRead').onclick=read;
   document.querySelectorAll('.lgFlags button').forEach(b=>b.onclick=()=>answer(+b.dataset.l));
-  if(was===null){play();note()}else{heard=true;resume(was)}
+  if(was===null){note();play()}else{heard=data.heard;resume(was)}
   LR.screen('guess')
  }
  // Remembers the hints of the round in progress. Practice rounds aren't kept.
- function note(){if(!game.practice){data.now=[game.day,game.at,game.help];save(key,data)}}
+ function note(){if(!game.practice&&!late()){data.now=[game.day,game.at,game.help];data.heard=heard;save(key,data)}}
  function resume(u){
   game.help=u&15;$('.lgPot b').textContent=worth(game.help);
   if(u&3)freeAgain();
@@ -6466,23 +6672,37 @@ const Guess=(()=>{
   if(typeof Feel!=='undefined'&&Feel.count&&!LR.calm())Feel.count(el,from,to);else el.textContent=to;
   $('.lgPot').classList.remove('hit');void $('.lgPot').offsetWidth;$('.lgPot').classList.add('hit')
  }
+ function refund(bit){
+  if(!refreshRound())return;
+  game.help&=~bit;note();const el=$('.lgPot b');if(el){cancelAnimationFrame(el.feelCount);el.textContent=worth(game.help)}
+  if(bit===1&&!(game.help&3)){const b=$('#lgAgain');if(b){b.classList.remove('used');b.innerHTML='Hear again <b>−'+cost.again+'</b>'}const c=$('.lgCost');if(c)c.textContent='−'+cost.again}
+  if(bit===2){
+   game.word2=false;const b=$('#lgSecond');if(b){b.classList.remove('used');b.innerHTML='Second word <b>−'+cost.second+'</b>'}
+   const s=$('#lgSay');if(s&&!(game.help&8))s.textContent='Which language is this?';
+   if(!(game.help&1)){const a=$('#lgAgain');if(a){a.classList.remove('used');a.innerHTML='Hear again <b>−'+cost.again+'</b>'}const c=$('.lgCost');if(c)c.textContent='−'+cost.again}
+  }
+ }
  function spent(id,text){const b=$(id);b.classList.add('used');b.innerHTML=text}
  function again(){
-  if(game.done)return play();
-  // The first play is free, also when the browser blocked it.
-  if(currentVoice&&currentVoice.currentTime===0&&currentVoice.paused||!heard)return play();
-  if(!(game.help&3)){pay(1);freeAgain()}
-  play()
+  if(game.done)return play();if(!current())return;
+  if(!volume.word)return play();
+  // A blocked request leaves the clip paused at zero, even after a successful listen.
+  if(!heard)return play();
+  const paid=!(game.help&3);if(paid){pay(1);freeAgain()}
+  play(false,undefined,()=>{if(paid)refund(1)})
  }
  function second(){
-  if(game.done)return;
-  const r=game.rounds[game.at];
-  if(!(game.help&2)){pay(2);game.word2=true;cat('ready');freeAgain()}else game.word2=!game.word2;
-  spent('#lgSecond',game.word2?'Back to word 1':'Play word 2');play();
-  $('#lgSay').textContent=game.word2?'A second word, same language':'The first word again';if(game.help&8)write()
+  if(game.done||!current())return;
+  if(!volume.word&&!(game.help&8))return play();
+  const paid=!(game.help&2);
+  if(paid){pay(2);game.word2=true;cat('ready');freeAgain()}else game.word2=!game.word2;
+  spent('#lgSecond',game.word2?'Back to word 1':'Play word 2');
+  $('#lgSay').textContent=game.word2?'A second word, same language':'The first word again';
+  if(game.help&8){write();if(volume.word)play()}
+  else play(false,undefined,()=>{if(paid&&!(game.help&8))refund(2)})
  }
  function cut(){
-  if(game.done||game.help&4)return;
+  if(game.done||game.help&4||!current())return;
   pay(4);fx('eliminate',220);removeTwo()
  }
  function removeTwo(){
@@ -6493,7 +6713,7 @@ const Guess=(()=>{
   const r=game.rounds[game.at],a=words[game.word2?r.w2:r.w][r.l+1].split('/');
   $('#lgSay').innerHTML=`Sounds like <strong>${a[1]||a[0]}</strong>`
  }
- function read(){if(game.done||game.help&8)return;pay(8);write();$('#lgRead').hidden=true;$('#lgHear').focus({preventScroll:true})}
+ function read(){if(game.done||game.help&8||!current())return;pay(8);write();$('#lgRead').hidden=true;$('#lgHear').focus({preventScroll:true})}
  const soundsIn=(l,w)=>`<button type="button" class="hear" aria-label="Hear it in ${name(l)}" onclick="playWord(${l},${w},false)">${icon('sound')}</button>`;
  const pairTip=(a,b)=>pairTips[Math.min(a,b)+'-'+Math.max(a,b)]||'';
  function learn(r,pick){
@@ -6504,28 +6724,31 @@ const Guess=(()=>{
  function answer(pick){
   if(!game||game.done)return;
   const r=game.rounds[game.at];
-  if(!r.options.includes(pick)||game.help&4&&r.out.includes(pick))return;
-  game.done=true;game.log.push([pick,game.help]);const ok=pick===r.l,pts=points(r,game.log.at(-1));
+  if(!r.options.includes(pick)||game.help&4&&r.out.includes(pick)||!current())return;
+  game.done=true;game.log.push([pick,game.help]);const ok=pick===r.l,pts=points(r,game.log.at(-1));game.pts.push(pts);
   // A word that was read says nothing about the ear.
   if(!(game.help&8))learn(r,pick);
   const secret=!game.practice&&ok&&!(game.help&15)&&typeof Passport!=='undefined'&&Passport.ear(r.l);
-  if(!game.practice){data.day=game.day;data.log=game.log.slice();if(game.log.length===rounds){data.days++;data.best=Math.max(data.best,total(game))}}
+  if(!game.practice){if(!late()){data.day=game.day;data.log=game.log.slice();data.pts=game.pts.slice()}if(game.log.length===rounds){data.days++;data.best=Math.max(data.best,total(game))}}
   save(key,data);
   fx(ok?'right':'wrong',ok?760:170);cat(ok?(game.help&15?'joy':'cheer'):'ouch');
   document.querySelectorAll('.lgFlags button').forEach(b=>{
    const l=+b.dataset.l;b.disabled=true;b.classList.toggle('green',l===r.l);b.classList.toggle('red',l===pick&&!ok);b.classList.toggle('gone',l!==r.l&&l!==pick)
   });
-  if(ok&&typeof Feel!=='undefined'&&Feel.burst&&!LR.calm()){const q=$('.lgFlags .green').getBoundingClientRect();try{Feel.burst(q.x+q.width/2,q.y+q.height/2,{n:18})}catch{}}
   {const at=document.querySelectorAll('.lgDots i')[game.at];at.className=!ok?'bad':game.help&15?'ok':'top'}
   $('.lgPot').innerHTML=`<small>${ok?'You get':'This time'}</small><b>${ok?'+'+pts:0}</b>`;
   $('.lgPot').classList.toggle('miss',!ok);
-  $('.lgSay').innerHTML=`<strong>${term(r.w,r.l)}</strong>“${words[r.w][0]}” in ${name(r.l)}`;
+  // The flags make way for the explanation, so the sparks come from the points, which stay.
+  if(ok&&typeof Feel!=='undefined')Feel.burstEl($('.lgPot'),{n:16,power:190,up:90,life:.42});
+  // The word that was just heard comes first. A second word that was paid for gets its own line and speaker.
+  const w=game.word2?r.w2:r.w,both=game.help&2?[w,w===r.w?r.w2:r.w]:[w];
+  $('.lgSay').innerHTML=both.map(x=>`<span class="lgWas"><strong>${term(x,r.l)}</strong><span>“${words[x][0]}” in ${name(r.l)}</span>${both.length>1?soundsIn(r.l,x):''}</span>`).join('');
   const versus=!ok&&pairTip(pick,r.l);
-  const row=(l,cls)=>`<section class="${cls}">${flag(l)}<div><b>${name(l)}</b><p>${tips[l]}</p></div>${soundsIn(l,r.w)}</section>`;
+  const row=(l,cls)=>`<section class="${cls}">${flag(l)}<div><b>${name(l)}</b><p>${tips[l]}</p></div>${soundsIn(l,w)}</section>`;
   const box=document.createElement('div');box.className='lgLearn';
   box.innerHTML=`<h2>${ok?game.help&15?'Got it!':'Straight away!':'It was '+name(r.l)}</h2>
   ${secret?Passport.revealHTML(r.l):''}${row(r.l,'yes')}${ok?'':row(pick,'no')}${versus?`<p class="lgVersus">${versus}</p>`:''}
-  <div class="lgOthers"><span>“${words[r.w][0]}” in the others</span>${r.options.filter(l=>l!==r.l&&l!==pick).map(l=>`<button type="button" class="hear" aria-label="Hear it in ${name(l)}" onclick="playWord(${l},${r.w},false)">${flag(l)}${icon('sound')}</button>`).join('')}</div>
+  <div class="lgOthers"><span>“${words[w][0]}” in the others</span>${r.options.filter(l=>l!==r.l&&l!==pick).map(l=>`<button type="button" class="hear" aria-label="Hear it in ${name(l)}" onclick="playWord(${l},${w},false)">${flag(l)}${icon('sound')}</button>`).join('')}</div>
   <button type="button" class="btn gold" id="lgNext">${game.log.length<rounds?'Next round':'See result'}</button>`;
   $('.lgHelp').replaceWith(box);$('.lgFlags').remove();$('#lgRead').hidden=true;
   $('#lgNext').onclick=()=>{fx('tap');game.log.length<rounds?round():end(true)};
@@ -6538,7 +6761,7 @@ const Guess=(()=>{
  async function share(){
   const text=resultText();
   if(typeof shareOut==='function')return shareOut(text,'Result copied! Paste it to a friend.');
-  try{await navigator.clipboard.writeText(text);toast('Result copied! Paste it to a friend.')}catch{prompt('Copy your result',text)}
+  try{await navigator.clipboard.writeText(text);toast('Result copied! Paste it to a friend.')}catch{copyBox(text)}
  }
  function end(fresh){
   silence();
@@ -6546,7 +6769,7 @@ const Guess=(()=>{
   const title=n>=450?'Golden ears!':right===5?'All five!':right>=3?'Good ears!':right?'Ears warming up':'A tricky set';
   stage.innerHTML=`<section class="panel lgEnd"><div class="lgCat"></div><h1>${title}</h1>
   <p class="lgScore"><b>${n}</b> / ${rounds*100}${game.practice?' · practice':` · day ${game.day}`}</p>
-  <div class="lgRecap">${game.rounds.map((r,i)=>{const e=game.log[i],ok=e[0]===r.l;return `<section class="${ok?e[1]&15?'ok':'top':'bad'}">${flag(r.l)}<div><b>${name(r.l)}</b><small>${escapeText(words[r.w][0])}${ok?'':' · you said '+name(e[0])}</small></div>${soundsIn(r.l,r.w)}<strong>${points(r,e)}</strong></section>`}).join('')}</div>
+  <div class="lgRecap">${game.rounds.map((r,i)=>{const e=game.log[i],ok=e[0]===r.l;return `<section class="${ok?e[1]&15?'ok':'top':'bad'}">${flag(r.l)}<div><b>${name(r.l)}</b><small>${escapeText(words[r.w][0]+(e[1]&2?' and '+words[r.w2][0].toLowerCase():''))}${ok?'':' · you said '+name(e[0])}</small></div>${soundsIn(r.l,r.w)}<strong>${game.pts[i]}</strong></section>`}).join('')}</div>
   <button class="btn gold" id="lgShare">${icon('copy')} Share result</button>
   <div class="row"><button class="btn purple" id="lgMore">Play another</button><button class="btn" id="lgEar">Ear profile</button></div>
   ${game.practice?'':'<p class="mini">New five tomorrow. Play another as often as you like.</p>'}${exit()}</section>`;
@@ -6571,7 +6794,7 @@ const Guess=(()=>{
   const cell=(t,g)=>{const n=data.conf[t+'-'+g]||0;return `<td class="${n?t===g?'yes':'no':''}" aria-label="${name(t)} heard, ${name(g)} answered: ${n}">${n||''}</td>`};
   const total=Object.values(data.conf).reduce((a,b)=>a+b,0),hits=Object.entries(data.conf).reduce((n,[k,v])=>{const [a,b]=k.split('-');return n+(a===b?v:0)},0);
   stage.innerHTML=`<section class="panel lgEnd lgProfile"><h1>Your ear profile</h1>
-  ${total?`<div class="personal"><div>Words heard<b>${total}</b></div><div>Named right<b>${hits}</b></div><div>Best day<b>${data.best}</b></div></div>
+  ${total?`<div class="personal"><div>Judged by ear<b>${total}</b></div><div>Named right<b>${hits}</b></div><div>Best day<b>${data.best}</b></div></div>
   ${apart.length?`<h2>You can tell apart</h2><div class="lgPairs good">${apart.map(row).join('')}</div>`:''}
   ${mixed.length?`<h2>Still blending together</h2><div class="lgPairs">${mixed.map(row).join('')}</div>`:''}
   <h2>Mix-up map</h2><p class="mini">Down: what you heard. Across: what you said.</p>
@@ -6596,18 +6819,19 @@ const Kit=(()=>{
  const calm=()=>LR.calm(),wait=ms=>new Promise(r=>setTimeout(r,ms));
  // One audio element for every word: phones only allow later words to start by themselves on an element that a tap has already used.
  const el=new Audio();let token=0,stop=null;
- function hush(){token++;el.pause();voiceDuck(false);stop?.(false);stop=null}
+ function hush(){token++;el.onerror=null;el.pause();voiceDuck(false);stop?.(false);stop=null}
  // Plays a word. Resolves true when it was heard to the end, false when it was cut off or needs a tap,
  // and 'silent' when it can't be heard at all, so the game can show the word instead.
  function say(l,w){
   hush();silence();const mine=token;
   return new Promise(done=>{
-   let limit;const end=ok=>{if(stop===end)stop=null;if(mine===token)voiceDuck(false);clearTimeout(limit);done(ok)};stop=end;
+   let limit;const end=ok=>{if(stop===end)stop=null;if(mine===token){el.onerror=null;voiceDuck(false)}clearTimeout(limit);done(ok)};stop=end;
    const volumeNow=clipLevel(l,w);
    if(!volumeNow){toast('Word sound is off, so you can read it. Turn it up in Settings.');limit=setTimeout(()=>end('silent'),700);return}
    limit=setTimeout(()=>end('silent'),7000);
    el.src=audioUrl(l,w);el.volume=volumeNow;
    el.onended=()=>end(true);el.onplaying=()=>{if(mine===token)voiceDuck(true)};
+   el.onerror=()=>{if(mine!==token)return;toast('Couldn’t load the sound, so here is the word.');end('silent')};
    el.play()?.catch(e=>{if(mine!==token||e.name==='AbortError')return;if(e.name==='NotAllowedError'){toast('Tap the speaker to hear the word.');return end(false)}toast('Couldn’t load the sound, so here is the word.');end('silent')})
   })
  }
@@ -6638,15 +6862,21 @@ const Kit=(()=>{
  let on=false,help='';const leavers=[];
  const info=$('#info').onclick;$('#info').onclick=e=>on&&help?showDialog(help):info(e);
  function enter(html=''){
-  stopGame();if(popup.open)popup.close();silence();hush();help=html;on=true;document.body.className='playing kit';$('#toast').textContent='';
+  stopGame();if(popup.open)popup.close();silence();hush();help=html;on=true;frame=null;document.body.className='playing kit';$('#toast').textContent='';
   if(/^#(daily|games)$/i.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
  }
  function leave(){if(!on)return;on=false;help='';frame=null;hush();document.body.classList.remove('kit');leavers.forEach(f=>f())}
  new MutationObserver(()=>{if(on&&!stage.querySelector('.kGame,.kEnd,.kMenu'))leave()}).observe(stage,{childList:true});
  // Mini games remember which set comes next and how far you are in it.
- const load=id=>{const s=readSave('wr-mini')[id];return s&&Number.isInteger(s.n)&&s.n>=0&&Array.isArray(s.log)?{n:s.n,log:s.log}:{n:0,log:[]}};
- const keep=(id,n,log)=>save('wr-mini',{...readSave('wr-mini'),[id]:{n,log}});
- return {set frame(f){frame=f},set help(h){help=h},get on(){return on},onLeave(f){leavers.push(f)},enter,leave,load,keep,dot,calm,wait,say,hush,name,read,num,wordIndex,rng,mix,chip,count,top,finish}
+ // now is the round in progress, saved at every pick or paid clue so leaving never gives points back.
+ // rev counts the saves: a tab that is behind another one catches up instead of overwriting it.
+ const revs={},whole=n=>Number.isInteger(n)&&n>=0?n:0;
+ const load=id=>{const s=readSave('wr-mini')[id];revs[id]=whole(s?.rev);return s&&Number.isInteger(s.n)&&s.n>=0&&Array.isArray(s.log)?{n:s.n,log:s.log,now:s.now}:{n:0,log:[]}};
+ const keep=(id,n,log,now)=>{const all=readSave('wr-mini');revs[id]=Math.max(revs[id]||0,whole(all[id]?.rev))+1;save('wr-mini',{...all,[id]:{n,log,rev:revs[id],...(now?{now}:{})}})};
+ const behind=()=>toast('Carried on from your other tab.');
+ // False when another tab has moved on. The game is then already showing the newer round.
+ const current=id=>{if(whole(readSave('wr-mini')[id]?.rev)<=(revs[id]||0))return true;Games[id].start();behind();return false};
+ return {set frame(f){frame=f},set help(h){help=h},get on(){return on},onLeave(f){leavers.push(f)},enter,leave,load,keep,current,behind,dot,calm,wait,say,hush,name,read,num,wordIndex,rng,mix,chip,count,top,finish}
 })();
 const Games={};
 
@@ -6741,23 +6971,30 @@ LR.modules.push("word");
   [['Bed',ko,tr,fr,de],['Ear',ja,tr,es,nl],['Mountain',ja,ru,de,fr],['Cake',id,tr,it,nb],['Honey',ja,tr,es,de]]
  ];
  const idx=n=>words.findIndex(r=>r[0]===n),cost=200,miss=600;
- let set,log,run=0,g=null,part=null,rounds=[];
+ let set,log,run=0,g=null,part=null,rounds=[],now;
+ // Every pick and paid clue is saved before anything moves or sounds: [round, clue, points left, wrong pictures].
+ const current=()=>part?part.current():Kit.current('word'),keep=now=>part?part.saved(now):Kit.keep('word',run,log,now),note=()=>keep([log.length,g.step,g.pot,g.out]);
  const total=()=>log.reduce((n,e)=>n+e[0],0),mark=e=>!e[0]?'bad':e[0]===1000?'top':'ok';
- // part: {rounds:[[picture, four languages]], seed, log, saved(log), done(log), last:'button text'} plays a few words inside the daily.
- function play_part(p){part=p;set=p.seed;rounds=p.rounds;log=p.log;log.length>=rounds.length?p.done(log):round()}
- function start(){part=null;({n:run,log}=Kit.load('word'));set=run%days.length;rounds=days[set];log.length>=rounds.length?end():round()}
+ // part: {rounds:[[picture, four languages]], seed, log, now, current(), saved(now), done(log), last:'button text'} plays a few words inside the daily.
+ function play_part(p){part=p;set=p.seed;rounds=p.rounds;log=p.log;now=p.now;log.length>=rounds.length?p.done(log):round()}
+ function start(){part=null;({n:run,log,now}=Kit.load('word'));set=run%days.length;rounds=days[set];log.length>=rounds.length?end():round()}
+ // The saved round, if it can really have happened.
+ function saved(at,group,answer){
+  const [i,step,pot,out]=Array.isArray(now)?now:[];now=null;
+  return i===at&&Number.isInteger(step)&&step>=0&&step<4&&Array.isArray(out)&&out.length<2&&out.every(n=>n!==answer&&group.includes(n))&&step>=out.length&&pot===1000-miss*out.length-cost*(step-out.length)&&pot>0?{step,pot,out}:null
+ }
  function round(){
   const at=log.length,[answer,...langs]=rounds[at],w=idx(answer),group=Object.values(sets).find(s=>s.split(' ').includes(answer)).split(' ');
-  g={answer,langs,w,step:0,pot:1000,heard:false,done:false,out:[],n:0};
+  g={answer,langs,w,step:0,pot:1000,heard:false,done:false,out:[],n:0,wait:0,held:0,...saved(at,group,answer)};
   stage.innerHTML=`<section class="kGame mw">${Kit.top('Mystery Word',[...log.map(mark),...Array(rounds.length-at).fill('')],at,total())}
   <h2 class="kAsk" id="ask">Which picture is this word?</h2>
-  <div class="mwTalk"><div class="mwCat"></div><button type="button" class="btn gold kPulse" id="play">${icon('sound')}<span>Tap to listen</span></button><div class="mwPot"><small>Worth</small><b>1,000</b></div></div>
-  <div class="mwSteps">${langs.map((l,i)=>`<button type="button" data-i="${i}" ${i?'disabled':''} class="${i?'':'on'}">${flag(l)}<span>${Kit.name(l)}</span><b>${Kit.num(1000-cost*i)}</b></button>`).join('')}</div>
-  <div class="mwPics">${Kit.mix(group,Kit.rng(set*91+at*17+5)).map((n,i)=>`<button type="button" class="c${i}" data-n="${n}"><img alt="" src="${Pics.url(n)}"><span>${n}</span></button>`).join('')}</div>
+  <div class="mwTalk"><div class="mwCat"></div><button type="button" class="btn gold kPulse" id="play">${icon('sound')}<span>Tap to listen</span></button><div class="mwPot"><small>Worth</small><b>${Kit.num(g.pot)}</b></div></div>
+  <div class="mwSteps">${langs.map((l,i)=>`<button type="button" data-i="${i}" ${i>g.step?'disabled':''} class="${i===g.step?'on':''}">${flag(l)}<span>${Kit.name(l)}</span><b>${Kit.num(1000-cost*i)}</b></button>`).join('')}</div>
+  <div class="mwPics">${Kit.mix(group,Kit.rng(set*91+at*17+5)).map((n,i)=>`<button type="button" class="c${i}${g.out.includes(n)?' no" disabled':'"'} data-n="${n}"><img alt="" src="${Pics.url(n)}"><span>${n}</span></button>`).join('')}</div>
   <div class="mwFoot" id="foot"><button type="button" class="btn purple" id="next"></button><p>A wrong picture costs ${miss}</p></div></section>`;
   g.cat=Cats.actor($('.mwCat'),{size:72});
-  $('#play').onclick=()=>play();$('#next').onclick=buy;
-  document.querySelectorAll('.mwSteps button').forEach(b=>b.onclick=()=>play(+b.dataset.i));
+  $('#play').onclick=()=>{if(current())g.wait?advance():play()};$('#next').onclick=buy;
+  document.querySelectorAll('.mwSteps button').forEach(b=>b.onclick=()=>{if(current())play(+b.dataset.i)});
   document.querySelectorAll('.mwPics button').forEach(b=>b.onclick=()=>pick(b));
   nextButton();scrollTo(0,0);langs.forEach(l=>warm(l,w));
   if(at||!part)play()
@@ -6778,36 +7015,43 @@ LR.modules.push("word");
  function ladder(){document.querySelectorAll('.mwSteps b').forEach((b,i)=>{const v=g.pot-cost*(i-g.step);b.textContent=i<g.step?'heard':v>0?Kit.num(v):'–'})}
  function nextButton(){
   ladder();
-  const b=$('#next');if(!b)return;const l=g.langs[g.step+1];
+  const b=$('#next');if(!b)return;if(g.wait){b.disabled=true;b.innerHTML='Next language coming up…';return}const l=g.langs[g.step+1];
   if(l===undefined||g.pot<=cost){b.disabled=true;b.innerHTML=l===undefined?'That was the last language':'No points left for another language';return}
   b.disabled=false;b.innerHTML=`${flag(l)}<span>Hear it in ${Kit.name(l)}</span><b>−${cost}</b>`
  }
  function worth(to){Kit.count($('.mwPot b'),g.pot,to);g.pot=to;const p=$('.mwPot');p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit')}
- function open(){
-  g.step++;const s=document.querySelectorAll('.mwSteps button');s.forEach((b,i)=>{b.classList.toggle('on',i===g.step);if(i<=g.step)b.disabled=false});nextButton();play()
+ // Shows and plays the language that g.step already stands on.
+ function advance(){
+  clearTimeout(g.wait);g.wait=0;g.held=performance.now()+500;const s=document.querySelectorAll('.mwSteps button');s.forEach((b,i)=>{b.classList.toggle('on',i===g.step);if(i<=g.step)b.disabled=false});nextButton();play()
  }
- function buy(){if(g.done||g.langs[g.step+1]===undefined||g.pot<=cost)return;sfx('flip');worth(g.pot-cost);open()}
+ // held: the second half of a double tap, or a tap meant for the button as it was a moment ago, never buys anything.
+ function buy(){if(!current()||g.done||g.wait||performance.now()<g.held||g.langs[g.step+1]===undefined||g.pot<=cost)return;worth(g.pot-cost);g.step++;note();sfx('flip');advance()}
  function pick(b){
-  if(g.done)return;
+  if(!current()||g.done)return;
   if(!g.heard){play();return}
   const n=b.dataset.n;if(g.out.includes(n))return;
   if(n===g.answer)return finish(b);
-  g.out.push(n);b.classList.add('no');b.disabled=true;Feel.shake(b,6);sfx('wrong');g.cat.react('wrong');
-  const left=g.pot-miss;worth(Math.max(0,left));
+  g.out.push(n);const left=g.pot-miss;worth(Math.max(0,left));
+  // The miss and its free language are one step, so nothing tapped in between can pay for it again.
+  const free=left>0&&g.step<3;if(free)g.step++;if(left>0)note();
+  b.classList.add('no');b.disabled=true;Feel.shake(b,6);sfx('wrong');g.cat.react('wrong');
   if(left<=0)return finish(null);
   $('#ask').innerHTML=`Not ${n.toLowerCase()}. <b>Listen again!</b>`;
-  const me=g;if(g.step<3)setTimeout(()=>{if(me===g&&!g.done)open()},850);else nextButton()
+  const me=g;if(free)g.wait=setTimeout(()=>{if(me===g&&!g.done)advance()},850);nextButton()
  }
  function finish(b){
-  g.done=true;g.n++;Kit.hush();
-  const pts=b?g.pot:0;log.push([pts,g.step+1,g.out.length]);part?part.saved(log):Kit.keep('word',run,log);
+  g.done=true;g.n++;clearTimeout(g.wait);g.wait=0;
+  const pts=b?g.pot:0;log.push([pts,g.step+1,g.out.length]);keep();Kit.hush();
   document.querySelectorAll('.mwPics button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.n===g.answer?'yes':'fade')});
   Kit.dot(log.length-1,mark(log.at(-1)));
   if(b){sfx('right');g.cat.react(pts===1000?'dance':'right');if(!Kit.calm())Feel.burstEl(b,{n:26})}else g.cat.react('lose');
   $('#ask').innerHTML=b?`<b>${g.answer}!</b> +${Kit.num(pts)}`:`It was <b>${g.answer.toLowerCase()}</b>`;
-  const f=$('#foot');f.className='kLearn';f.innerHTML=`<div class="kChips">${g.langs.map(l=>Kit.chip(l,g.w)).join('')}</div><button type="button" class="btn gold" id="go">${log.length<rounds.length?'Next word':part?part.last:'See your score'}</button>`;
-  $('.mwSteps').remove();$('.mwTalk').classList.add('done');
-  $('#go').onclick=()=>{sfx('tap');log.length<rounds.length?round():part?part.done(log):end()};
+  const f=$('#foot');f.className='kLearn';f.classList.add('mwGo');f.innerHTML=`<button type="button" class="btn gold" id="go">${log.length<rounds.length?'Next word':part?part.last:'See your score'}</button>`;
+  // The four languages stay where they are and now show the word, so the pictures don't jump.
+  $('.mwSteps').classList.add('told');
+  document.querySelectorAll('.mwSteps button').forEach((x,i)=>{const t=Kit.read(g.langs[i],g.w);x.disabled=false;x.classList.remove('on');x.setAttribute('aria-label','Hear it in '+Kit.name(g.langs[i])+': '+t);const e=x.querySelector('b');e.textContent=t;e.classList.toggle('long',t.length>7);e.classList.toggle('longer',t.length>12)});
+  $('.mwTalk').classList.add('done');$('.mwPot small').textContent='You get';
+  $('#go').onclick=()=>{if(!current())return;sfx('tap');log.length<rounds.length?round():part?part.done(log):end()};
   $('#go').focus({preventScroll:true});setTimeout(()=>$('#go')?.scrollIntoView({block:'nearest',behavior:Kit.calm()?'auto':'smooth'}),250)
  }
  function end(){
@@ -6922,7 +7166,7 @@ LR.modules.push("where");
  function tapAt(px,py){
   if(!g||g.done)return;const [mx,my]=toMap(px,py),near=v.s>=2.2;
   if(!g.heard)play();
-  g.sel=land_near(mx,my,24/v.s);sfx('tap');repaint();bar();
+  g.sel=land_near(mx,my,24/v.s);g.zoomed=!g.sel&&!near;sfx('tap');repaint();bar();
   if(!near)flyTo({s:cw<500?3.1:3.4,x:mx,y:my})
  }
  function hands(){
@@ -6942,19 +7186,27 @@ LR.modules.push("where");
  }
  addEventListener('resize',size);
  // ---- The game ----
- let set,log,run=0,g=null,part=null,voices=[];
+ let set,log,run=0,g=null,part=null,voices=[],now;
+ // Every guess is saved before anything moves or sounds: [round, [[country, x, y], …]].
+ const current=()=>part?part.current():Kit.current('where'),keep=now=>part?part.saved(now):Kit.keep('where',run,log,now);
  const total=()=>log.reduce((n,e)=>n+e[0],0),mark=e=>!e[0]?'bad':e[0]===1000?'top':'ok';
- // part: {voices:[languages], ask:'headline', log, saved(log), done(log), last:'button text'}, the same idea as in word.js.
- function play_part(p){part=p;voices=p.voices;log=p.log;log.length>=voices.length?p.done(log):round()}
- function start(){part=null;({n:run,log}=Kit.load('where'));set=run%days.length;voices=days[set];log.length>=voices.length?end():round()}
+ // part: {voices:[languages], ask:'headline', log, now, current(), saved(now), done(log), last:'button text'}, the same idea as in word.js.
+ function play_part(p){part=p;voices=p.voices;log=p.log;now=p.now;log.length>=voices.length?p.done(log):round()}
+ function start(){part=null;({n:run,log,now}=Kit.load('where'));set=run%days.length;voices=days[set];log.length>=voices.length?end():round()}
+ function judge({c,x,y},l){const n=nearest(x,y,l),o=n.x-x;if(Math.abs(o)>180/S)n.x-=Math.sign(o)*360/S;return {c,x,y,d:areaOf(l).ids.has(c)?0:Math.max(1,n.d),nx:n.x,ny:n.y}}
+ // The saved misses of this round, if they can really have happened.
+ function saved(at,l){
+  const [i,list]=Array.isArray(now)?now:[];now=null;
+  return i===at&&Array.isArray(list)&&list.length<5&&list.every(q=>Array.isArray(q)&&Number.isInteger(q[0])&&names[q[0]]&&!areaOf(l).ids.has(q[0])&&q[1]>=0&&q[1]<=W&&q[2]>=0&&q[2]<=H)&&new Set(list.map(q=>q[0])).size===list.length?list.map(([c,x,y])=>judge({c,x,y},l)):[]
+ }
  function round(){
-  const at=log.length;g={l:voices[at],tries:[],sel:null,done:false,heard:false,n:0,at:0};cw=0;clearInterval(round.t);
+  const at=log.length;g={l:voices[at],tries:saved(at,voices[at]),sel:null,zoomed:false,done:false,heard:false,n:0,at:0};cw=0;clearInterval(round.t);
   stage.innerHTML=`<section class="kGame wh">${Kit.top('Where in the world?',[...log.map(mark),...Array(voices.length-at).fill('')],at,total())}
-  <h2 class="kAsk" id="ask">${part?.ask||'Where is this voice from?'}</h2>
-  <div class="whTalk"><button type="button" class="btn gold kPulse" id="play">${icon('sound')}<span>Tap to listen</span></button><div class="mwPot"><small>Worth</small><b>1,000</b></div></div>
+  <h2 class="kAsk" id="ask" aria-live="polite">${part?.ask||'Where is this voice from?'}</h2>
+  <div class="whTalk"><button type="button" class="btn gold kPulse" id="play">${icon('sound')}<span>Tap to listen</span></button><div class="mwPot"><small>Worth</small><b>${Kit.num(pay[g.tries.length])}</b></div></div>
   <div class="whMap"><canvas id="map" role="img" aria-label="World map. Tap a country to choose it."></canvas><div class="whZoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zall" aria-label="Show the whole world">${icon('full')}</button></div></div>
-  <div id="foot"><button type="button" class="btn gold" id="go" disabled></button><div class="whTries" id="tries"></div></div></section>`;
-  cv=$('#map');hands();size();repaint();$('#play').onclick=()=>play();$('#go').onclick=guess;bar();scrollTo(0,0);lines[g.l].forEach(w=>warm(g.l,w));
+  <div id="foot"><button type="button" class="btn gold" id="go" disabled></button><button type="button" class="kLink" id="pickList">Choose from a list</button><div class="whTries" id="tries"></div></div></section>`;
+  cv=$('#map');hands();size();repaint();$('#pickList').onclick=choose;if(g.tries.length){tell();show(g.tries.at(-1))}$('#play').onclick=()=>{if(current())play()};$('#go').onclick=guess;bar();scrollTo(0,0);lines[g.l].forEach(w=>warm(g.l,w));
   if(at||!part)play()
  }
  async function play(i=g.tries.length){
@@ -6964,33 +7216,62 @@ LR.modules.push("where");
   $('#play')?.classList.remove('talk');
   if(ok==='silent'&&!g.done)$('#ask').innerHTML=`Where do they say <b>“${escapeText(Kit.read(g.l,lines[g.l][i]))}”</b>?`
  }
- function bar(){const b=$('#go');if(!b||g.done)return;b.disabled=!g.sel;b.textContent=g.sel?'Guess '+names[g.sel.c]:g.tries.length?'Follow the arrow, tap again':'Tap the map to guess'}
+ function bar(){const b=$('#go');if(!b||g.done)return;b.disabled=!g.sel;b.textContent=g.sel?'Guess '+names[g.sel.c]:g.zoomed?'Zoomed in — tap a country':g.tries.length?'Follow the arrow, tap again':'Tap the map to guess'}
  const dir=q=>arrows[(Math.round(Math.atan2(q.nx-q.x,-(q.ny-q.y))/(Math.PI/4))+8)%8];
+ // The arrow for the eye, the direction in words for a screen reader.
+ const way=q=>`${far(q.d)} <span aria-hidden="true">${dir(q)}</span><span class="lgSr">to the ${['north','north-east','east','south-east','south','south-west','west','north-west'][arrows.indexOf(dir(q))]}</span>`;
+ function tell(){
+  const q=g.tries.at(-1);$('#ask').innerHTML=`${warm(q.d)} <b>${way(q)}</b>`;
+  $('#tries').innerHTML=g.tries.map(t=>`<span style="--h:${heat(t.d)}"><i></i>${names[t.c]}<b>${way(t)}</b></span>`).reverse().join('')
+ }
+ // Keep the pin and the start of the arrow in sight, and step back when the answer is far away.
+ function show(q){flyTo({s:Math.max(fit(),Math.min(v.s,cw*.42*111/Math.max(q.d,200)*S)),x:q.x+(q.nx-q.x)*.4,y:q.y+(q.ny-q.y)*.4})}
+ // The cell of a country closest to its middle, for choosing it by name.
+ function middle(c){
+  const a=cellsOf(c);let x=0,y=0;for(const k of a){x+=k%W;y+=k/W|0}x/=a.length;y/=a.length;
+  const at=a.reduce((b,k)=>(k%W-x)**2+((k/W|0)-y)**2<(b%W-x)**2+((b/W|0)-y)**2?k:b);return {c,x:at%W+.5,y:(at/W|0)+.5}
+ }
+ // The same guess without a mouse: a searchable list, then the same button to confirm.
+ let sorted;
+ function choose(){
+  if(!g||g.done)return;const me=g,plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let picked=false;
+  sorted??=names.map((n,c)=>({n,c})).filter(o=>o.c&&o.n&&cellsOf(o.c).length).sort((a,b)=>a.n.localeCompare(b.n));
+  popup.innerHTML=`<h2>Choose a country</h2><input type="search" id="whFind" placeholder="Search" aria-label="Search countries" autocomplete="off" spellcheck="false"><div class="whList" role="group" aria-label="Countries">${sorted.map(o=>`<button type="button" class="whItem" data-c="${o.c}" ${g.tries.some(q=>q.c===o.c)?'disabled':''}>${o.n}${g.tries.some(q=>q.c===o.c)?' <small>tried</small>':''}</button>`).join('')}</div><p class="whNone" role="status"></p>`;
+  const find=$('#whFind'),items=[...popup.querySelectorAll('.whItem')],open=()=>items.filter(b=>!b.hidden&&!b.disabled);
+  find.oninput=()=>{const t=plain(find.value.trim());items.forEach(b=>{b.hidden=!plain(b.textContent).includes(t)});popup.querySelector('.whNone').textContent=items.some(b=>!b.hidden)?'':'No country with that name'};
+  popup.querySelector('.whList').onclick=e=>{const b=e.target.closest('.whItem');if(!b)return;picked=true;popup.close();if(me!==g||g.done)return;
+   g.sel=middle(+b.dataset.c);g.zoomed=false;sfx('tap');repaint();bar();flyTo({s:Math.max(v.s,cw<500?3.1:3.4),x:g.sel.x,y:g.sel.y});$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'})};
+  popup.onkeydown=e=>{
+   const list=open(),i=list.indexOf(document.activeElement);
+   if(e.key==='Enter'&&document.activeElement===find){e.preventDefault();if(find.value.trim())list[0]?.click()}
+   else if(e.key==='ArrowDown'){e.preventDefault();list[Math.min(i+1,list.length-1)]?.focus()}
+   else if(e.key==='ArrowUp'){e.preventDefault();i>0?list[i-1].focus():find.focus()}
+  };
+  popup.addEventListener('close',()=>{popup.onkeydown=null;if(!picked)$('#pickList')?.focus({preventScroll:true})},{once:true});
+  popup.showModal();find.focus()
+ }
  function guess(){
-  if(!g.sel||g.done)return;const {c,x,y}=g.sel;
+  if(!current()||!g.sel||g.done)return;const {c}=g.sel;
   if(g.tries.some(q=>q.c===c&&q.d)){toast('You already tried '+names[c]+'.');return}
-  const hit=areaOf(g.l).ids.has(c),n=nearest(x,y,g.l),q={c,x,y,d:hit?0:Math.max(1,n.d),nx:n.x,ny:n.y};
-  g.sel=null;g.tries.push(q);
+  const q=judge({c,x:Math.round(g.sel.x*100)/100,y:Math.round(g.sel.y*100)/100},g.l),hit=!q.d;
+  g.sel=null;g.zoomed=false;g.tries.push(q);
   if(hit||g.tries.length===5)return finish(hit);
+  keep([log.length,g.tries.map(t=>[t.c,t.x,t.y])]);
   Kit.count($('.mwPot b'),pay[g.tries.length-1],pay[g.tries.length]);const p=$('.mwPot');p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit');
   sfx(q.d<1500?'close':'wrong');Feel.shake($('.whMap'),4);
-  $('#ask').innerHTML=`${warm(q.d)} <b>${far(q.d)} ${dir(q)}</b>`;
-  $('#tries').innerHTML=g.tries.map(t=>`<span style="--h:${heat(t.d)}"><i></i>${names[t.c]}<b>${far(t.d)} ${dir(t)}</b></span>`).reverse().join('');
-  repaint();bar();
-  // Keep the pin and the start of the arrow in sight, and step back when the answer is far away.
-  flyTo({s:Math.max(fit(),Math.min(v.s,cw*.42*111/Math.max(q.d,200)*S)),x:q.x+(q.nx-q.x)*.4,y:q.y+(q.ny-q.y)*.4});
+  tell();repaint();bar();show(q);
   const me=g;setTimeout(()=>{if(me===g&&!g.done)play()},900)
  }
  function finish(hit){
-  g.done=true;g.n++;Kit.hush();const pts=hit?pay[g.tries.length-1]:0;log.push([pts,g.tries.map(t=>square(t.d)).join('')]);part?part.saved(log):Kit.keep('where',run,log);
-  Kit.dot(log.length-1,mark(log.at(-1)));
+  g.done=true;g.n++;const pts=hit?pay[g.tries.length-1]:0;log.push([pts,g.tries.map(t=>square(t.d)).join('')]);keep();
+  Kit.hush();Kit.dot(log.length-1,mark(log.at(-1)));
   const all=spoken[g.l].split('|').filter(n=>names.includes(n)),show=all.length<=4?all:all.slice(0,3),rest=all.length-show.length;
   const list=rest?show.join(', ')+` and ${rest} more places`:show.length>1?show.slice(0,-1).join(', ')+' and '+show.at(-1):show[0];
   sfx(hit?'right':'lose');if(hit&&!Kit.calm()){const r=cv.getBoundingClientRect(),q=g.tries.at(-1),[a,b]=toScreen(q.x,q.y);Feel.burst(r.x+a,r.y+b,{n:26})}
   $('#ask').innerHTML=hit?`<b>${Kit.name(g.l)}!</b> +${Kit.num(pts)}`:`It was <b>${Kit.name(g.l)}</b>`;
   $('.whTalk').remove();
   const f=$('#foot');f.className='kLearn';f.innerHTML=`<p>${flag(g.l)} An official or working language in <b class="win">${list}</b>.</p><div class="kChips">${lines[g.l].slice(0,Math.max(2,g.tries.length)).map(w=>`<button type="button" class="kChip" data-say="${g.l},${w}" aria-label="Hear “${words[w][0]}”">${icon('sound')}<span><small>${words[w][0]}</small>${escapeText(Kit.read(g.l,w))}</span></button>`).join('')}</div><button type="button" class="btn gold" id="next">${log.length<voices.length?'Next voice':part?part.last:'See your score'}</button>`;
-  $('#next').onclick=()=>{sfx('tap');if(log.length<voices.length)return round();if(!part)return end();clearInterval(round.t);g=null;part.done(log)};
+  $('#next').onclick=()=>{if(!current())return;sfx('tap');if(log.length<voices.length)return round();if(!part)return end();clearInterval(round.t);g=null;part.done(log)};
   // Show everywhere the language lives.
   let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const k of areaOf(g.l).rim){const x=k%W,y=k/W|0;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}
   size();flyTo({s:Math.min(3.4,cw*.86/(b-a+1),ch*.82/(e-c+1)),x:(a+b)/2,y:(c+e)/2},700);
@@ -7007,7 +7288,7 @@ LR.modules.push("where");
  const help='<h2>Where in the world?</h2><p>Hear a voice and tap a country where people speak like that.</p><p>If you miss, you see how far away you are and which way to go, and you hear another word in the same language. You get five guesses.</p><p>Many languages live in many countries. Every country where it is an official or working language counts, and the distance is to the nearest one.</p>';
  const row=(e,l)=>`<section class="${mark(e)}">${flag(l)}<div><b>${Kit.name(l)}</b><small>${e[1]}</small></div><strong>${Kit.num(e[0])}</strong></section>`;
  Kit.onLeave(()=>{clearInterval(round.t);g=null});
- Games.where={help,mark,row,part:play_part,days,lines,spoken,names,state:()=>g,start,areaOf,nearest,cellsOf,W,choose(n){const c=names.indexOf(n),k=cellsOf(c)[cellsOf(c).length>>1];g.sel={c,x:k%W+.5,y:(k/W|0)+.5};repaint();bar()},screen:(x,y)=>toScreen(x,y),view:()=>v};
+ Games.where={help,mark,row,part:play_part,days,lines,spoken,names,state:()=>g,start,areaOf,nearest,cellsOf,W,choose(n){g.sel=middle(names.indexOf(n));g.zoomed=false;repaint();bar()},screen:(x,y)=>toScreen(x,y),view:()=>v};
 })();
 
 ;
@@ -7028,58 +7309,69 @@ LR.modules.push("liar");
  ];
  const idx=n=>words.findIndex(r=>r[0]===n),miss=600,peek=200;
  const coats=[['orange'],['blue'],[{o:'#6fb5a8',a:'#a8e0cb',t:'#41787f',r:'#ff9a3c',d:'#c86a1e',h:'#ffd08a'}],[{o:'#8d79b0',a:'#b8a5d6',t:'#5d4a86',r:'#ffd23e',d:'#c8942a',h:'#fff0a0'}]].map(c=>c[0]);
- let set,log,run=0,g=null;
+ let set,log,run=0,g=null,now;
+ // Saved before anything moves or sounds: [round, read (0 or 1), points left, honest cats blamed].
+ const current=()=>Kit.current('liar'),note=()=>Kit.keep('liar',run,log,[log.length,+g.read,g.pot,g.out]);
+ function saved(at,seats){
+  const [i,r,pot,out]=Array.isArray(now)?now:[];now=null;
+  return i===at&&(r===0||r===1)&&Array.isArray(out)&&out.length<2&&out.every(k=>seats[k]&&!seats[k].liar)&&pot===1000-peek*r-miss*out.length&&pot>0?{read:!!r,pot,out}:null
+ }
  const total=()=>log.reduce((n,e)=>n+e[0],0),mark=e=>!e[0]?'bad':e[0]===1000?'top':'ok';
- function start(){({n:run,log}=Kit.load('liar'));set=run%days.length;log.length>=5?end():round()}
+ function start(){({n:run,log,now}=Kit.load('liar'));set=run%days.length;log.length>=5?end():round()}
  // Where the liar sits, for a whole day at once: random, but never the same seat three times in a day.
  function places(n){const r=Kit.rng(n*7919+101);for(;;){const p=Array.from({length:5},()=>Math.floor(r()*4));if([0,1,2,3].every(s=>p.filter(x=>x===s).length<3))return p}}
  const low=n=>/^I /.test(n)?n:n.toLowerCase();
  function round(){
   const at=log.length,[truth,liar,lie,...honest]=days[set][at],seats=Kit.mix(honest.map(l=>({l,w:idx(truth)})),Kit.rng(set*53+at*29+11));seats.splice(places(set)[at],0,{l:liar,w:idx(lie),liar:true});
-  g={truth,lie,seats,pot:1000,heard:new Set(),done:false,out:[],n:0,read:false};
+  g={truth,lie,seats,pot:1000,heard:new Set(),shown:new Set(),done:false,out:[],n:0,read:false,...saved(at,seats)};
   stage.innerHTML=`<section class="kGame li">${Kit.top('The Impostor',[...log.map(mark),...Array(5-at).fill('')],at,total())}
   <h2 class="kAsk" id="ask">Three cats say <b>“${low(truth)}”</b>. Who is lying?</h2>
-  <div class="liBar"><button type="button" class="btn gold kPulse" id="all">${icon('sound')}<span>Hear all four</span></button><div class="mwPot"><small>Worth</small><b>1,000</b></div></div>
-  <div class="liCats">${seats.map((s,i)=>`<div class="liCard s${i}" data-i="${i}"><button type="button" class="liHear" aria-label="Hear the ${Kit.name(s.l)} cat"><span class="liSay" aria-live="polite">${icon('sound')}</span><span class="liCat"></span><span class="liName">${flag(s.l)}${Kit.name(s.l)}</span></button><button type="button" class="btn liBlame" disabled>Liar!</button></div>`).join('')}</div>
+  <div class="liBar"><button type="button" class="btn gold kPulse" id="all">${icon('sound')}<span>Hear all four</span></button><div class="mwPot"><small>Worth</small><b>${Kit.num(g.pot)}</b></div></div>
+  <div class="liCats">${seats.map((s,i)=>`<div class="liCard s${i}" data-i="${i}"><button type="button" class="liHear" aria-label="Hear the ${Kit.name(s.l)} cat"><span class="liSay" aria-live="polite">${icon('sound')}</span><span class="liCat"></span><span class="liName">${flag(s.l)}${Kit.name(s.l)}</span></button><button type="button" class="btn liBlame" aria-label="Liar! Accuse the ${Kit.name(s.l)} cat" disabled>Liar!</button></div>`).join('')}</div>
   <div id="foot"><button type="button" class="kLink" id="read">Read what they said <b>−${peek}</b></button></div></section>`;
   g.cards=[...document.querySelectorAll('.liCard')];
   g.cats=g.cards.map((c,i)=>Cats.actor(c.querySelector('.liCat'),{coat:coats[i],size:92,flip:i%2===1}));
-  g.cards.forEach((c,i)=>{c.querySelector('.liHear').onclick=()=>{g.n++;hear(i)};c.querySelector('.liBlame').onclick=()=>blame(i)});
-  $('#all').onclick=all;$('#read').onclick=read;scrollTo(0,0);seats.forEach(s=>warm(s.l,s.w));
+  g.cards.forEach((c,i)=>{c.querySelector('.liHear').onclick=()=>{if(!current())return;g.n++;hear(i)};c.querySelector('.liBlame').onclick=()=>blame(i)});
+  $('#all').onclick=()=>{if(current())all()};$('#read').onclick=read;syncRead();if(g.read)reveal();g.out.forEach(clear);scrollTo(0,0);seats.forEach(s=>warm(s.l,s.w));
   if(run||at)all()
  }
+ const allShown=()=>[0,1,2,3].every(k=>g.out.includes(k)||g.shown.has(k));
+ const syncRead=()=>{const b=$('#read');if(b)b.hidden=g.read||g.pot<=peek||!volume.word||allShown()};
  const wordOf=i=>escapeText(Kit.read(g.seats[i].l,g.seats[i].w));
  async function hear(i){
   const me=g,c=g.cards[i];g.cards.forEach(x=>x.classList.remove('talk'));c.classList.add('talk');
   $('#all')?.classList.remove('kPulse');g.heard.add(i);
   if(!g.done)c.querySelector('.liBlame').disabled=g.out.includes(i);
-  const ok=await Kit.say(g.seats[i].l,g.seats[i].w);if(me===g){c.classList.remove('talk');if(ok==='silent')c.querySelector('.liSay').textContent=Kit.read(g.seats[i].l,g.seats[i].w)}return ok
+  const ok=await Kit.say(g.seats[i].l,g.seats[i].w);if(me===g){c.classList.remove('talk');if(ok==='silent'){c.querySelector('.liSay').textContent=Kit.read(g.seats[i].l,g.seats[i].w);g.shown.add(i);syncRead()}}return ok
  }
  async function all(){
   const me=g,n=++g.n;$('#all').querySelector('span').textContent='Hear them again';
   for(let i=0;i<4;i++){if(me!==g||n!==g.n||me.done)return;if(g.out.includes(i))continue;const ok=await hear(i);if(me!==g||n!==g.n)return;if(!ok)return;await Kit.wait(260)}
  }
  function worth(to){Kit.count($('.mwPot b'),g.pot,to);g.pot=to;const p=$('.mwPot');p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit')}
- function read(){if(g.done||g.read||g.pot<=peek)return;g.read=true;sfx('flip');worth(g.pot-peek);$('#read').hidden=true;g.cards.forEach((c,i)=>c.querySelector('.liSay').innerHTML=wordOf(i))}
+ // Reading is evidence too, so it unlocks every accusation.
+ function reveal(){g.cards.forEach((c,i)=>{c.querySelector('.liSay').innerHTML=wordOf(i);c.querySelector('.liBlame').disabled=g.out.includes(i)})}
+ function clear(i){const c=g.cards[i],b=c.querySelector('.liBlame');g.shown.add(i);c.classList.add('honest');b.disabled=true;b.textContent='Honest';b.removeAttribute('aria-label');c.querySelector('.liSay').innerHTML=wordOf(i)}
+ function read(){if(!current()||g.done||g.read||g.pot<=peek)return;if(allShown()){syncRead();return}if(!volume.word){$('#read').hidden=true;reveal();return}g.read=true;worth(g.pot-peek);note();sfx('flip');$('#read').hidden=true;reveal()}
  function blame(i){
-  if(g.done||g.out.includes(i)||!g.heard.has(i))return;
+  if(!current()||g.done||g.out.includes(i)||!g.read&&!g.heard.has(i))return;
   g.n++;Kit.hush();
   if(g.seats[i].liar)return finish(true,i);
-  g.out.push(i);const c=g.cards[i];c.classList.add('honest');c.querySelector('.liBlame').disabled=true;c.querySelector('.liBlame').textContent='Honest';c.querySelector('.liSay').innerHTML=wordOf(i);
-  Feel.shake(c,6);sfx('wrong');g.cats[i].react('lose');const left=g.pot-miss;worth(Math.max(0,left));
+  g.out.push(i);const left=g.pot-miss;worth(Math.max(0,left));if(left>0)note();
+  clear(i);Feel.shake(g.cards[i],6);sfx('wrong');g.cats[i].react('lose');
   if(left<=0)return finish(false,g.seats.findIndex(s=>s.liar));
-  if(g.pot<=peek)$('#read').hidden=true;
+  syncRead();
   $('#ask').innerHTML=`That cat was honest. <b>Try again!</b>`
  }
  function finish(ok,i){
   g.done=true;const pts=ok?g.pot:0,s=g.seats[i];log.push([pts,g.out.length,g.read?1:0]);Kit.keep('liar',run,log);
   Kit.dot(log.length-1,mark(log.at(-1)));
-  g.cards.forEach((c,k)=>{c.classList.add(k===i?'liar':'honest');c.querySelector('.liSay').innerHTML=wordOf(k);const b=c.querySelector('.liBlame');b.disabled=true;b.textContent=k===i?`“${g.lie}”`:`“${g.truth}”`});
+  g.cards.forEach((c,k)=>{c.classList.add(k===i?'liar':'honest');c.querySelector('.liSay').innerHTML=wordOf(k);const b=c.querySelector('.liBlame');b.disabled=true;b.removeAttribute('aria-label');b.textContent=k===i?`“${g.lie}”`:`“${g.truth}”`});
   g.cats.forEach((a,k)=>a.react(k===i?(ok?'wrong':'dance'):ok?'happy':'lose'));if(ok)setTimeout(()=>g?.done&&g.cats[i]?.react('nervous'),900);
   sfx(ok?'right':'wrong');if(ok&&!Kit.calm())Feel.burstEl(g.cards[i],{n:26});
   $('#ask').innerHTML=ok?`<b>Caught!</b> +${Kit.num(pts)}`:'<b>The liar got away!</b>';
   const f=$('#foot');f.className='kLearn';f.innerHTML=`<p>The ${Kit.name(s.l)} cat said <b class="win">${wordOf(i)}</b>. That means “${low(g.lie)}”, not “${low(g.truth)}”.</p><button type="button" class="btn gold" id="go">${log.length<5?'Next lie':'See your score'}</button>`;
-  $('.liBar').remove();$('#go').onclick=()=>{sfx('tap');log.length<5?round():end()};
+  $('.liBar').remove();$('#go').onclick=()=>{if(!current())return;sfx('tap');log.length<5?round():end()};
   $('#go').focus({preventScroll:true});setTimeout(()=>$('#go')?.scrollIntoView({block:'nearest',behavior:Kit.calm()?'auto':'smooth'}),250)
  }
  function end(){
@@ -7174,12 +7466,19 @@ const Today=(()=>{
  const points=v=>Number.isInteger(v)&&v>=0&&v<=1000&&v%50===0,entries=(a,n,ok)=>Array.isArray(a)?a.filter(e=>Array.isArray(e)&&points(e[0])&&ok(e)).slice(0,n):[];
  // Reads a saved day. Anything odd in it is dropped, so a damaged save never stops the game.
  function saved(day){
-  const s=readSave(key);if(s.day!==day)return {day,words:[],places:[],done:false};
+  const s=readSave(key);if(s.day!==day)return {day,words:[],places:[],done:false,rev:0};
   const words=entries(s.words,3,e=>e[1]>=1&&e[1]<=4&&Number.isInteger(e[1])),places=words.length<3?[]:entries(s.places,2,e=>typeof e[1]==='string'&&/^(?:🟩|🟥|🟧|🟦|⬜){1,5}$/u.test(e[1]));
-  return {day,words,places,done:s.done===true&&places.length===2}
+  return {day,words,places,done:s.done===true&&places.length===2,now:s.now,rev:Number.isInteger(s.rev)&&s.rev>0?s.rev:0}
  }
  let run=null,hooks={};
- const store=()=>save(key,{day:run.day,words:run.words,places:run.places,done:run.done});
+ // Saved at every pick and paid clue. now is the round in progress: word.js and where.js each write and check their own.
+ // Yesterday's game, finished late, never replaces a day that was already started in another tab.
+ function store(now){
+  run.now=now;run.rev++;const s=readSave(key);if(s.day>run.day&&s.day<=dailyDay())return;
+  save(key,{day:run.day,words:run.words,places:run.places,done:run.done,rev:run.rev,...(now?{now}:{})})
+ }
+ // False when another tab has got further in the same day. The newer round is then already on screen.
+ function current(){const s=saved(run.day);if(s.rev<=run.rev)return true;run=s;show();Kit.behind();return false}
  const total=r=>[...r.words,...r.places].reduce((n,e)=>n+e[0],0),marks=r=>[...r.words,...r.places].map(e=>!e[0]?1:e[0]===1000?3:2);
  // What the rest of the game needs to know. lang is the language of the day's stamp: the first word known straight away, or else the first thing found.
  function result(r=run){
@@ -7187,9 +7486,10 @@ const Today=(()=>{
   return {day:r.day,pts,solved:pts>0,marks:marks(r),first:at>=0,lang:k>=0?w[k][r.words[k][1]]:place>=0?voices(r.day)[place]:null,w:Kit.wordIndex(w[Math.max(0,k)][0])}
  }
  const help='<h2>Mystery Word</h2><p><b>First</b>, hear three words and tap the pictures they mean. Another language costs 200 points. A wrong picture costs 600.</p><p><b>Then</b>, find two of those languages on the map. A miss shows how far and which way, and you get five guesses.</p><p>Everyone gets the same words. Playing every day keeps your streak, and every seventh day in a row earns a cat nap that covers one missed day.</p>';
- function open(on={}){hooks=on;Kit.enter(help);run=saved(dailyDay());run.words.length<3?part1():run.places.length<2?part2():end()}
- function part1(){Kit.frame={title:'Mystery Word',before:[],after:2};word.part({rounds:rounds(run.day),seed:run.day,log:run.words,saved:store,done:part2,last:'Now find them on the map'})}
- function part2(){Kit.frame={title:'Where in the world?',before:run.words.map(word.mark),after:0};where.part({voices:voices(run.day),ask:'You met this language today. <b>Where is it from?</b>',log:run.places,saved(){if(run.places.length===2)finish();else store()},done:end,last:'See your score'})}
+ function open(on={}){hooks=on;Kit.enter(help);run=saved(dailyDay());show()}
+ const show=()=>run.words.length<3?part1():run.places.length<2?part2():end();
+ function part1(){Kit.frame={title:'Mystery Word',before:[],after:2};word.part({rounds:rounds(run.day),seed:run.day,log:run.words,now:run.now,current,saved:store,done:part2,last:'Now find them on the map'})}
+ function part2(){Kit.frame={title:'Where in the world?',before:run.words.map(word.mark),after:0};where.part({voices:voices(run.day),ask:'You met this language today. <b>Where is it from?</b>',log:run.places,now:run.now,current,saved(now){if(run.places.length===2)finish();else store(now)},done:end,last:'See your score'})}
  // Counted the moment the last voice is answered, so closing the page there loses nothing.
  function finish(){const fresh=!run.done;run.done=true;store();if(fresh){run.fresh=true;hooks.onResult?.(result())}}
  function end(){
@@ -7200,7 +7500,7 @@ const Today=(()=>{
   hooks.onEnd?.(result(),fresh);
   if(fresh&&n>=2500){sfx('win');if(!Kit.calm())Feel.confetti()}
  }
- const state=day=>{const r=saved(day);return r.done?'done':r.words.length?'going':'new'};
+ const state=day=>{const r=saved(day);return r.done?'done':r.words.length||r.now?'going':'new'};
  // ---- Mini games: play as many as you like ----
  const list={
   liar:{title:'The Impostor',line:'Three cats agree. One is lying.',pic:()=>Cats.url({pose:'smug',coat:'blue'}),go:()=>mini('liar')},
@@ -7215,12 +7515,12 @@ const Today=(()=>{
  function mini(id){Kit.enter(Games[id].help);Games[id].start();LR.screen('mini')}
  function minis(){
   Kit.enter('<h2>Mini games</h2><p>Play these as often as you like. They don’t change your daily score or your streak.</p>');
-  loadDaily();const note={typed:dailyDone()?'Done for today':''},half=Object.fromEntries(['liar','word','where'].map(id=>[id,Kit.load(id).log.length]).filter(x=>x[1]).map(([id,n])=>[id,`Carry on from round ${Math.min(n+1,id==='where'?3:5)}`]));
+  loadDaily();const note={typed:dailyDone()?'Done for today':''},half=Object.fromEntries(['liar','word','where'].map(id=>{const s=Kit.load(id);return [id,s.log.length,s.now]}).filter(x=>x[1]||x[2]).map(([id,n])=>[id,`Carry on from round ${Math.min(n+1,id==='where'?3:5)}`]));
   stage.innerHTML=`<section class="panel kMenu"><h1>Mini games</h1>${cards(['liar','word','where','typed'],{...note,...half})}<button class="back" type="button" onclick="home()">Main menu</button></section>`;
   wire(stage);LR.screen('minis');scrollTo(0,0)
  }
  async function copy(text){
-  try{await navigator.clipboard.writeText(text)}catch{showDialog(`<h2>Your result</h2><p style="white-space:pre-wrap;user-select:text;-webkit-user-select:text">${escapeText(text)}</p>`);return}
+  try{await navigator.clipboard.writeText(text)}catch{return copyBox(text)}
   toast('Copied! Paste it to a friend.')
  }
  function miniEnd(id,r){
@@ -7228,7 +7528,7 @@ const Today=(()=>{
   $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+location.href.split('#')[0]+'#games'}`)
  }
  return {open,minis,miniEnd,cards,wire,state,result:day=>{const r=saved(day);return r.done?result(r):null},rounds,voices,set typed(f){openTyped=f},
-  get day(){return run?.day},untouched:()=>!run?.words.length,current:()=>run}
+  get day(){return run?.day},untouched:()=>!run?.words.length&&!run?.now,current:()=>run}
 })();
 
 ;
@@ -7247,7 +7547,7 @@ const Glue=(()=>{
   }
   LR.emit('dailyEnd',{day:r.day,w:r.w,solved:r.solved,guesses:5,first:r.first,lang:r.lang,marks:r.marks,pts:r.pts,classic:false})
  }
- const guessButton=id=>`<button type="button" class="btn guessBtn" id="${id}">${icon('ear')} Guess the Language <small>${Guess.note()}</small></button>`;
+ const guessButton=id=>`<button type="button" class="btn guessBtn" id="${id}">${icon('ear')} Guess the Language <small>${Guess.note()}</small>${explainGuess()?' <em>Hear a word. Pick the language.</em>':''}</button>`;
  function extra(r,fresh){
   const box=$('#dyExtra'),n=liveStreak(),stampOn=r.solved&&r.lang!=null;
   box.innerHTML=`<div class="glue-line"><span>🔥 ${n} ${n===1?'day':'days'}</span><span id="glueNext"></span></div>
@@ -7301,7 +7601,7 @@ const Glue=(()=>{
   const p=$('.home>.progressBtn'),i=$('.home>.isle-home');if(!p||!i)return;
   const row=document.createElement('div');row.className='glue-row';i.before(row);
   if(typeof Passport!=='undefined'){const n=Passport.stats().discovered.length;p.innerHTML=`<i class="glue-book" aria-hidden="true"></i><span>Passport<small>${masteredTotal()} mastered</small></span>`;p.setAttribute('aria-label','Open your passport')}
-  p.classList.add('glue-pass');row.append(i,p);
+  p.classList.add('glue-pass');row.append(p,i);
   // A smaller second daily, right under the first.
   const d=$('.home .dailyBtn');
   if(d&&typeof Guess!=='undefined'){d.insertAdjacentHTML('beforebegin',guessButton('homeGuess'));$('#homeGuess').onclick=()=>Guess.open()}
@@ -7343,7 +7643,6 @@ addEventListener('hashchange',()=>{const h=location.hash.toLowerCase();if(h==='#
  b.onclick=()=>{
   if(inGame())return leave();
   if(typeof Lab!=='undefined'&&Lab.inside)return Lab.open();
-  if(stage.querySelector('.home.start'))return skipStart();
   home()
  };
  info.before(b);
@@ -7363,10 +7662,73 @@ addEventListener('hashchange',()=>{const h=location.hash.toLowerCase();if(h==='#
 })();
 
 ;
+LR.modules.push("wave-data");
+// Made by wave-data.py. One line per language, 12 digits per word, in the order of the list "good" in guess.js.
+const waveLevels=[
+"001699744574001128962254001796241122001998789762001895796446000479877575003665322299003338778699001287653987004669964334002575551297004896531134001589864223001238976334002397543775003237656698004775344589001235885598011987677528012675334698013983454479001497522776001689987774002368652599003498423552004963239841002298275542003446977762004963234552002369836421001497677762001199765641",
+"057987898885016759855599025898778765001247797797002489875389000112696259001289722346002699897564003676129932002393215774011699897445004976533545009886776533004989975533001288942211001235977666001127998524001698796555002572211696002487896665003698877653000699877885003699877848001168964443004986445321001869642431005999651352015798219521004794879831001779754521003998234431004749222542",
+"005777616895002779598228003789898777017689994698002988631187000754699999000247789864000179998310001135307988004667981576001299843234004517987256003798989414000227779899012751999832011312899712001564222119001357322697000457789965005419888501000335889972001177977411001289618731006298615631002589886432002516982363006895268631004899258952012499769632007298825852",
+"026997266216013996577786012786279878002982115432006889957632004589857432003498853853005797551355005898724743001598765555001119317897002898887665003796665332015976457433039728668766015985355322005984236543005589768543001119766643005999875545002479966785002721398887008899742697014987568975004998877753000799767755017979887675006889764125006989988754007999878643007899777785005865977643003899965321024998414322006779763222006987797431000589966322001189764322001189788422003634944751",
+"007982798888006754478977018968626887014999886578007873898766018978722776000169977776001268889876001369999865000267899997000578999887015799765897016897448765049951788986017921169987017881005998001678986544005962469876003478767986013687647987048998787765001589766555002695244358000189885699004677759877002696332456015989889987017997558766007985456776001993387652002755697421006998777642000188898752007984887642005972999842",
+"015792277765015982135963139977694584014492748888006977333768025463259743035995245444002632119765014882597543013552987652011544289888011587898874127952358876001379636423012885423975043963289886009743677665013983589876005788987754003961679877016954576664036973567576000896688754018927768865003479633366018954399766026943566655002963345444005894456665006943335544014975365544013897323766002933465642012944877632005915655421011692996311005435986432013969745542012935787632003579737752019783589864029674498322",
+"057988879456049999527287066877669888015559924753003588886899006941145998024977157840013776559720057664774953023699754654059877565632078554598563004578798642017546950552006557996365015659863442025924665752008869314489025844672189004974115769024869647865011186989886037758817962007448997675006986495321058962498422004953572011025944797011039776982111027674479642059575867421039545488521005735879731039996259512004587695321028857996211",
+"006793387431006596666431003697577421000689855531001399511782000889810221004669978642008923885432003448896311000985221642005988752221002699854631000896675652004592266322008968744411004955653221006889655542003669765431003799522211003498688532001279830221002329964232009911750111004489544332003466930111003799764332000655669731006998864331005898643232005699873221006556968762001299864332000998466421002294254641",
+"008658974542065289863311004899531111000139235521001289632221002159752020025799613321000149631111001128975321002339520100001129865311023964443100012994562332001397232110012972134202001333987732001298511321002428973421003790111111001129765322001499435421002332998532002339923421009975442111012236961231000539522421003298401110001269965422001299425321004789973331005992231111004697143221018698244111007694753311",
+"017896753322000478941322000368973321003896289422001987253321000797432211000974434332003778963421002977642321000974343322003788975542002489843421007898983532023498463211000015974331003798664421000198854221000786797322003789833231005969621322000795443311000999732322002469753221003965166321019767547431000797411211003698688322001125963322000348975421007512895322002487952221001796531221000118869952000999744322004925864321002469843222005855975322000579886431000559864311006878973132000499544331007964657342000787998421",
+"001996435432000126895421012333498422001599976543000124598532001499885432000599764322001686697331003699853433013668995753001328975322000398776432019943867643004799767642019425435542012379977642002398665443002224698432000897766642001135589332011246998542011169632642006936432122000119647532",
+"005975266542002797554442005996984432002962114632004896110542003699743432003795111542008427966653002338966553003599621332004499755542001896322532007975355432001279875532011269854432004989765443001114985432008319886542006963322321004799754432006951012421008996101443002599744532002497444442001289654432016996211442001169644532001199754532001599821552005988721342003697753542001159743442007921266542003596212342007961165442006985432432016977643342",
+"007796886321004797886221003987687732003799632321000097664311003794128852007853897321001986533232003898974321001199874331004887996321000988402321001111797521002348973541000679876321000598643211003899861242049635886421004688996332000999643221005978777631004799787531005899732331000899743221006988864431007974137421004997876331005597787432003946864331001337973221008324983331004597852331008975222221000998753321001458798531008967762321004596298421002898753231007954974441",
+"017989864321005469755332003776997774001289964422012698742221002986544222038986553542001397641211006674964221001159611111018976653121012999842231007955463211000997531111001696411111003794763311002889623222005963163322002369983432000692353531003497732221002889622432005897532211004952874031001235889643006966864111006869444222002669896432001497754321012979734232019897873332018888994211",
+"012889762111001198954532012491158542003699867642014962363111014973273111015963278331001297521431006951058321001599954431005898543332003399767631007621111942013895121111001691461101002585214921006962118532003679742121069122995532029205795431011968885421001898635532001796667542049986756211008952351101012696775322",
+"001126985431011694457411012586169211001129118852001278653962005954114411002369766532002279119862005981139631001112897631011793287652003399333861000489975431001469211011001389221011011159631111002459731452009512781111018898616821011963159511003774992201005998777642002398531484",
+"002985311011004598268542014839854654004962662142004796431332002985024212002355498763002297755211002459742101056794656311006495132211003987675431002389743111006889843432005698333121005676995332003599621432006698121331002982244322002399622232002999755332007889334332002239965332002229843211007998334011002289611332005989886953003579411442002896331332045923865132002989623422002299885432013586279442046924637532",
+"003898785221011197469862036646996542000574973231002499543211004475699632002797314421002389533121001158249521004674976421002489863432004977862132001698753110002479897432000275974421002399532432002495228842002379963111007997752321002697794221004678779632001225986531003577984422057965478741004898753231002389632432013689544321003864797652004985862332004699665421001249832431005976644321003787967311005327964332015677988631",
+"017481889511049825766521019687566553005855779642003799865651005889823852001774892111000995113321001195155210014931542111002798873552002696447631003779752211005798485111004951342332005987666411007998511221001452983111000249647211008988136642008998766452001479555331007998853111005879774111001689742111001595214641001269366511046985112121013927811212001684359742012498496111028915446773004998896111006995458641004999836542",
+"001394488432026396636531001896552642000893107942002541997532004986334211003976486532001269652653001669976432003954267631006944159631001388597542001195867313002898664211004859576421004967862432007619742752001396776222005954366211005953157321006941374321004974344102000697653211004962574221005412975322004741897731004999875321001238952121001359853211002879772131005895878742003976667641001195777542005977676422009959874111004986688521004797244342004489956321006862697321"
+];
+
+;
+LR.modules.push("polish");
+// Wave: the sound bars in Guess the Language. Their heights are the real recording's loudness, and they light up as it plays.
+// Wave.shape(el,l,w) draws a word · Wave.follow(el) runs along with the voice that has just been started.
+const Wave=(()=>{
+ let run=0;
+ const bars=el=>[...el?.querySelectorAll('i')||[]];
+ function shape(el,l,w){
+  const at=Guess.good[l].indexOf(w),s=at<0?'':waveLevels[l].slice(at*12,at*12+12);
+  bars(el).forEach((b,i)=>{b.style.height=(s?10+s[i]*4.6:24)+'px';b.className=''})
+ }
+ function follow(el){
+  const me=++run,clip=currentVoice,all=bars(el),t0=performance.now();if(!clip||!all.length)return;
+  const rest=()=>{el.classList.remove('live');all.forEach(b=>{b.className=''})};
+  let began=false;
+  (function step(){
+   if(me!==run)return;
+   // Stops when the word is over, is cut off, or never starts.
+   if(!el.isConnected||currentVoice!==clip||began&&(clip.paused||clip.ended)||!began&&performance.now()-t0>7000)return rest();
+   if(!clip.paused&&clip.currentTime>0){
+    began=true;el.classList.add('live');
+    // The last fifth of a second of every recording is silence.
+    const at=clip.currentTime/Math.max(.2,(clip.duration||1.2)-.22)*all.length;
+    if(at>=all.length+1)return rest();
+    all.forEach((b,i)=>{b.className=i<Math.floor(at)?'on':i===Math.floor(at)?'on at':''})
+   }
+   requestAnimationFrame(step)
+  })()
+ }
+ return {shape,follow}
+})();
+// In Listening questions the bars only move while the word is really playing.
+(()=>{
+ const live=on=>document.querySelector('.arena .wave')?.classList.toggle('live',on);
+ setInterval(()=>live(!!voiceNow&&voiceNow.l!==narrator&&!!currentVoice&&!currentVoice.paused&&currentVoice.currentTime>0),80)
+})();
+
+;
 LR.modules.push("nav");
 // Getting around safely: the browser's Back button, double taps, links opened mid-game and messages above popups.
 (()=>{
- const isRoot=()=>!!stage.querySelector('.home:not(.friends),.labStreet');
+ const isRoot=()=>!!stage.querySelector('.home:not(.friends,.start),.labStreet');
  const openBox=()=>[...document.querySelectorAll('dialog[open]')].at(-1);
  const go=(f,...a)=>{try{history[f](...a)}catch{}},here=()=>location.pathname+location.search;
 
@@ -7430,7 +7792,10 @@ LR.modules.push("nav");
  begin=function(...a){
   if(volume.word||!cfg||!isListening()||seat)return _begin(...a);
   popup.innerHTML='<h2>Your sound is off</h2><p>Listening plays each word out loud, and pronunciation is muted.</p><button type="button" class="btn gold" id="navSound">Turn it on and play</button><button type="button" class="back" onclick="popup.close()">Not now</button>';
-  $('#navSound').onclick=()=>{unmute();popup.close();_begin(...a)};if(!popup.open)popup.showModal()
+  let go=false;
+  $('#navSound').onclick=()=>{go=true;unmute();popup.close();_begin(...a)};
+  popup.addEventListener('close',()=>{if(!go&&stage.querySelector('.home')){stopGame();document.body.className=''}},{once:true});
+  if(!popup.open)popup.showModal()
  };
 
  // The Playground's stalls lead back to the Playground.
@@ -7450,7 +7815,7 @@ function joinFromLink(){
  if(/^[A-Z0-9]{5,12}$/.test(code)&&!['DAILY','GUESS','GAMES'].includes(code)){home();toast('That room link looks cut off. Ask your friend to copy it again.')}
 }
 const invite=linkCode(),held=savedSeat();
-// Refreshed in the middle of a friend's game: go straight back to the same seat.
-if(held&&roomLink(held.code)&&(!invite||invite===held.code)){home();keepSeat(held.code,held.id);partyCode(held.code)?launchParty(held.code,null):launch('guest',held.code,null)}else if(roomLink(invite))setup('guest',-1,invite);else if(ghostCode())openGhost();else if(invite==='DAILY'){home();openDaily()}else if(invite==='GUESS'&&typeof Guess!=='undefined'){home();Guess.open()}else if(invite==='GAMES'){home();Today.minis()}else if(showStart())startScreen();else{home();joinFromLink()}
+// Refreshed in the middle of a friend's game: go straight back to the same seat. A link to something else comes first.
+if(held&&!ghostCode()&&roomLink(held.code)&&(!invite||invite===held.code)){home();keepSeat(held.code,held.id);partyCode(held.code)?launchParty(held.code,null):launch('guest',held.code,null)}else if(roomLink(invite))setup('guest',-1,invite);else if(ghostCode())openGhost();else if(invite==='DAILY'){home();openDaily()}else if(invite==='GUESS'&&typeof Guess!=='undefined'){home();Guess.open()}else if(invite==='GAMES'){home();Today.minis()}else{home();joinFromLink()}
 
 </script></body></html>
