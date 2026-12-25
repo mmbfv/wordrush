@@ -4,11 +4,15 @@ Open the [game](https://mmbfv.github.io/wordrush/), choose Play a friend, create
 
 ## Mystery Word
 
-One puzzle a day, the same for everyone, picked from the date on your device. Sixteen cards in four themes, and one of them is the secret word. Hear it in a language and tap the card you think it is. You have four guesses, and each one brings a new language. A wrong theme goes dark. The right theme with the wrong word darkens the other themes. Finishing keeps your streak, solved or not. Every seventh day in a row earns a cat nap that covers one missed day, up to two saved. There are 63 puzzles before they repeat. Afterwards you can challenge a friend, start a group ladder by link or try the older typed word. Add #daily to the game link to open the puzzle directly. Streaks are saved in the current browser.
+One game a day, the same for everyone, picked from the date on your device. First, hear three words and tap the pictures they mean. A right answer is worth 1,000 points. Hearing the same word in another language costs 200, and each one is closer to English. A wrong picture costs 600 and plays the next language. Then find two of those languages on the world map. Every country where the language is an official or working language counts. A miss shows how far away you are and which way to go, and five guesses are worth 1,000, 700, 450, 250 and 100. The most you can score is 5,000. Finishing keeps your streak. Every seventh day in a row earns a cat nap that covers one missed day, up to two saved. There are 63 days before they repeat. Afterwards you can challenge a friend or start a group ladder by link. Add #daily to the game link to open it directly. Streaks are saved in the current browser.
+
+## Mini games
+
+Play these as often as you like. They don't change your daily score or streak. In The Impostor three cats say the same word in their own language and one says something else. More Mystery Words has five words a set, and Where in the world? has three voices. The typed word is still here too, once a day. Add #games to the game link to open the list. Country outlines come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
 
 ## Guess the Language
 
-Five short words a day. Name the language you hear. Knowing it straight away scores 100, and hints cost points. A Secret passport stamp takes one Mystery Word solved on that language, plus three quick ones: solving the Mystery Word on its first clue or naming the language straight away here.
+Five short words a day. Name the language you hear. Knowing it straight away scores 100, and hints cost points. A Secret passport stamp takes one Mystery Word solved on that language, plus three quick ones: getting a Mystery Word from its first language or naming the language straight away here.
 
 ## Passport and island
 
