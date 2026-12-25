@@ -4,7 +4,15 @@ Open the [game](https://mmbfv.github.io/wordrush/), choose Play a friend, create
 
 ## Mystery Word
 
-One secret word a day, the same for everyone, picked from the date on your device. Hear it and guess the English meaning in six tries. Each miss or skip unlocks a language closer to English. Yellow means the right category, red means the wrong one. Finishing the puzzle keeps your streak, solved or not. Every seventh day in a row earns a cat nap that covers one missed day, up to two saved. Share result copies a grid without the answer. Add #daily to the game link to open the puzzle directly. Streaks are saved in the current browser.
+One puzzle a day, the same for everyone, picked from the date on your device. Sixteen cards in four themes, and one of them is the secret word. Hear it in a language and tap the card you think it is. You have four guesses, and each one brings a new language. A wrong theme goes dark. The right theme with the wrong word darkens the other themes. Finishing keeps your streak, solved or not. Every seventh day in a row earns a cat nap that covers one missed day, up to two saved. There are 63 puzzles before they repeat. Afterwards you can challenge a friend, start a group ladder by link or try the older typed word. Add #daily to the game link to open the puzzle directly. Streaks are saved in the current browser.
+
+## Guess the Language
+
+Five short words a day. Name the language you hear. Knowing it straight away scores 100, and hints cost points. A Secret passport stamp takes one Mystery Word solved on that language, plus three quick ones: solving the Mystery Word on its first clue or naming the language straight away here.
+
+## Passport and island
+
+Your passport keeps stamps, hats, achievements and the words you've mastered. Your island grows as you play. Both are saved in the current browser.
 
 ## Ghost duels
 
