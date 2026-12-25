@@ -466,6 +466,10 @@ dialog:has(.picker){width:min(95vw,680px);max-width:95vw;max-height:92svh;paddin
 @media(prefers-reduced-motion:reduce){.cats-near.cats-spark:after{opacity:0}}
 body{touch-action:manipulation}#fighters,.battle,.b16-perch,.lgCat,.cats-meet{user-select:none;-webkit-user-select:none}
 
+#fighters,.battle,.lgCat,.mwCat,.kCat,.cats-meet,.isle-canvas{-webkit-touch-callout:none}
+.cats-heart{position:fixed;z-index:9;pointer-events:none;color:#ff709b;font-size:1.3rem;text-shadow:0 2px var(--ink);animation:cats-heart 1s steps(12) both}
+@keyframes cats-heart{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-46px)}}
+
 /* The canvas now draws its own fireflies and motes. */
 #dust .spark{display:none}
 /* Panels: the world steps back a little while you read or play. */
@@ -731,6 +735,11 @@ button:active:enabled{transform:translateY(3px) scale(1.02,.94);transition-durat
 @media(max-height:840px){.pp-goal:nth-of-type(n+4){display:none}}
 @media(max-height:700px) and (max-width:819px){.pp-foil svg{width:96px!important;height:96px!important}}
 .pp-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:7px}.pp-chips .pp-new{padding:6px 9px;gap:9px}.pp-chips .pp-badge{width:32px;height:32px}.pp-chips b{font-size:.88rem;line-height:1.2}.pp-chips small{font-size:.74rem}
+
+.pp-pick{flex-wrap:wrap}.pp-pick>select{flex:1 1 40%;min-width:0}.pp-pick label{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center;font-size:.9rem;font-weight:bold;color:#6d5570;margin:0}
+.pp-more{width:100%;min-height:44px;color:#4a3782;font-weight:bold;text-decoration:underline}
+@media(max-height:520px){.pp-wordpage .pp-list{flex:none;overflow:visible}.pp-wordpage .pp-tip{display:none}.pp-pick{flex-wrap:nowrap}.pp-pick>select{flex:1 1 30%}.pp-pick label{flex:1 1 38%;font-size:.8rem;gap:5px}}
+@media(max-width:350px){.pp-pick select{font-size:.84rem;padding-inline:8px 24px}}
 
 .isle-page #fighters{opacity:0!important}
 .isle{display:grid;grid-template-columns:min(calc((100svh - 215px)*1.23),calc(100vw - 400px),880px) 330px;gap:18px 22px;align-items:start;justify-content:center;width:100%;animation:appear .3s ease-out}
@@ -3196,6 +3205,26 @@ const Sfx=(()=>{
   }catch{}
  }
 
+ // A purr that runs for as long as a cat is held. It breathes in and out, and fades when let go.
+ let purring=null;
+ function purr(on){
+  try{
+   if(!on){
+    const x=purring;purring=null;if(!x)return;
+    const t=ctx.currentTime;x.k.g.gain.cancelScheduledValues(t);x.k.g.gain.setTargetAtTime(0,t,.13);for(const s of x.nodes)s.stop(t+.8);setTimeout(()=>{try{x.k.g.disconnect()}catch{}},1000);return
+   }
+   if(purring||!sound||!volume.fx||document.hidden||!wake()||ctx.state!=='running')return;
+   const c=ctx,t=c.currentTime,k=take(main,t,.0001,1),s=c.createBufferSource(),lp=c.createBiquadFilter(),am=c.createGain(),beat=c.createOscillator(),depth=c.createGain(),o=c.createOscillator(),og=c.createGain(),breath=c.createOscillator(),swell=c.createGain(),drift=c.createGain(),env=c.createGain();
+   main.out.gain.setTargetAtTime(volume.fx*FX,t,.01);
+   s.buffer=main.noise;s.loop=true;lp.type='lowpass';lp.Q.value=2;lp.frequency.value=760;
+   beat.type='triangle';beat.frequency.value=25;am.gain.value=.5;depth.gain.value=.5;beat.connect(depth).connect(am.gain);
+   o.setPeriodicWave(main.p12);o.frequency.value=78;og.gain.value=.2;o.connect(og).connect(lp);
+   breath.frequency.value=.75;env.gain.value=.62;swell.gain.value=.25;drift.gain.value=2.5;breath.connect(swell).connect(env.gain);breath.connect(drift).connect(beat.frequency);
+   s.connect(lp).connect(am).connect(env).connect(k.g);k.g.gain.setTargetAtTime(1,t,.12);
+   const nodes=[s,beat,o,breath];for(const x of nodes)x.start(t);purring={k,nodes}
+  }catch{}
+ }
+
  // Everything steps back while someone is talking.
  function duck(on){
   ducked=on;if(!main||!ctx)return;
@@ -3277,7 +3306,7 @@ const Sfx=(()=>{
  let told=false;
  LR.on('screen:question',()=>{if(!told&&isListening()&&!volume.word){told=true;toast('Pronunciation is muted. Turn it up in audio settings.')}});
  LR.on('matchEnd',e=>{lastEnd=e});
- return {play,beep:oldBeep,duck,headroom,setMusic,get music(){return mix.music},rig,make,Music,names:Object.keys(sounds)}
+ return {play,purr,get purring(){return !!purring},beep:oldBeep,duck,headroom,setMusic,get music(){return mix.music},rig,make,Music,names:Object.keys(sounds)}
 })();
 function sfx(name,opts){Sfx.play(name,opts)}
 beep=function(freq,d,delay){Sfx.beep(freq,d,delay)};
@@ -3749,8 +3778,26 @@ const Cats=(()=>{
   if(l.mood==='idle'||l.mood==='play')l.play(pick(['happy','surprise','smile'].map(a=>a==='happy'?[['happy',12]]:a)));
   const img=document.querySelector(q),m=img.matches('img')?img:img.querySelector('img');
   if(m&&!calm())m.animate([{scale:'1.12 .84'},{scale:'.94 1.1',offset:.5},{scale:'1'}],{duration:170,easing:'steps(5)'});
-  if(i&&phase==='idle'&&!party&&q==='.fighter.b')say('poke',{gap:5000})
+  if(i&&phase==='idle'&&!party&&q==='.fighter.b')say('poke',{gap:5000});
+  stroke=pet(e.clientX,e.clientY,()=>(l.mood==='idle'||l.mood==='play')&&l.play([['happy',5]]))
  });
+ // Keep a finger on a cat, or stroke it, and it purrs until you let go. A quick tap stays a meow.
+ let held=0,petting=0;
+ const petStop=()=>{clearTimeout(held);clearInterval(petting);held=petting=0;if(typeof Sfx!=='undefined')Sfx.purr(false)};
+ function pet(x,y,each){
+  petStop();let hx=x,hy=y;
+  held=setTimeout(()=>{
+   Sfx.purr(true);
+   const love=()=>{each?.();if(calm())return;const h=document.createElement('b');h.className='cats-heart';h.textContent='♥';h.setAttribute('aria-hidden','true');h.style.left=hx+Math.random()*36-18+'px';h.style.top=hy-18+'px';(popup.open?popup:document.body).append(h);setTimeout(()=>h.remove(),1000)};
+   love();petting=setInterval(love,420)
+  },320);
+  return {to(a,b){hx=a;hy=b}}
+ }
+ let stroke=null;
+ addEventListener('pointermove',e=>stroke?.to(e.clientX,e.clientY),{passive:true});
+ for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,e=>{if(n==='blur'&&e.target!==window)return;stroke=null;petStop()},true);
+ document.addEventListener('visibilitychange',()=>document.hidden&&petStop());
+ for(const n of ['contextmenu','dragstart','selectstart'])addEventListener(n,e=>{if(held||petting)e.preventDefault()});
  let beat=0,lastHat=null;
  setInterval(()=>{
   if(document.hidden)return;
@@ -3773,7 +3820,7 @@ const Cats=(()=>{
  },120);
  repaint();
 
- return {url,actor,hats,say,repaint,pair,poses:Object.keys(poses)}
+ return {hold:(x,y,each)=>stroke=pet(x,y,each),url,actor,hats,say,repaint,pair,poses:Object.keys(poses)}
 })();
 
 ;
@@ -5112,12 +5159,20 @@ oooooooooooooooooooooo`
   const m=masteryBy();
   return paper(i?'':`Achievements <span>${p.ach.length}/${achievements.length}</span>`,`<div class="pp-achs">${achievements.slice(i*9,i*9+9).map(a=>{const on=p.ach.includes(a.id),v=Math.min(a.value(m),a.goal);return `<div class="${on?'on':''}">${badge(a,on)}<span><b>${a.name}</b><small>${a.how}</small></span>${on?'<em>Done</em>':`<em>${v}/${a.goal}</em>`}</div>`}).join('')}</div>`)
  }
- let wl=0,wf='seen';
+ // wl -1 is every language together. Rows come in batches, because that can be 6,000 words.
+ let wl=0,wf='seen',ws='weak',rest=[];
+ const langName=l=>l?languages[l]:'Mandarin';
+ const sorts={weak:['Needs practice',(x,y)=>x.a[2]-y.a[2]||x.a[1]/x.a[0]-y.a[1]/y.a[0]],best:['Best known',(x,y)=>y.a[2]-x.a[2]||y.a[1]/y.a[0]-x.a[1]/x.a[0]||y.a[0]-x.a[0]],az:['A to Z',(x,y)=>words[x.w][0].localeCompare(words[y.w][0])||x.l-y.l],most:['Most practiced',(x,y)=>y.a[0]-x.a[0]],lang:['Language',(x,y)=>langName(x.l).localeCompare(langName(y.l))||x.a[2]-y.a[2]]};
+ const wordRow=({w,l,a})=>`<section><div><b>${term(w,l)}</b><small>${words[w][0]}${wl<0?` (${langName(l)})`:''}${l===0?' · '+hskLabel(w):''} · ${a[1]}/${a[0]} right</small></div>${soundButtons(l,w)}${pips(a[2],a[2])}</section>`;
+ const batch=()=>rest.splice(0,40).map(wordRow).join('')+(rest.length?'<button type="button" class="pp-more" data-more>Show more</button>':'');
+ function moreWords(){const b=box.querySelector('[data-more]');if(b)b.outerHTML=batch()}
  function wordsPage(){
-  const seen=words.map((_,w)=>[w,mastery[wl+'-'+w]]).filter(r=>Array.isArray(r[1])),done=seen.filter(r=>r[1][2]>=3).length;
-  const rows=seen.filter(([,a])=>wf==='seen'||(wf==='learning'?a[2]<3:a[2]>=3)).sort((a,b)=>a[1][2]-b[1][2]);
-  return paper('Word mastery',`<p class="pp-tip">Get a word right three times in a row to master it.</p><div class="pp-pick"><select data-wl aria-label="Language">${choices(languages.map((n,i)=>[i,i?n:'Mandarin']),wl)}</select><select data-wf aria-label="Show">${choices([['seen','All seen'],['learning','Learning'],['done','Mastered']],wf)}</select></div><p class="pp-count"><b>${done}</b> / 300 mastered · ${seen.length} seen</p>
-  <div class="pp-list">${rows.map(([w,a])=>`<section><div><b>${term(w,wl)}</b><small>${words[w][0]}${wl===0?' · '+hskLabel(w):''} · ${a[1]}/${a[0]} right</small></div>${soundButtons(wl,w)}${pips(a[2],a[2])}</section>`).join('')||'<p>No words here yet. Play a match in this language to fill the page.</p>'}</div>`,'pp-wordpage')
+  const seen=[];
+  for(const l of wl<0?languages.map((_,l)=>l):[wl])for(let w=0;w<words.length;w++){const a=mastery[l+'-'+w];if(Array.isArray(a))seen.push({w,l,a})}
+  const done=seen.filter(r=>r.a[2]>=3).length,sort=ws==='lang'&&wl>=0?'weak':ws;
+  rest=seen.filter(({a})=>wf==='seen'||(wf==='learning'?a[2]<3:a[2]>=3)).sort(sorts[sort][1]);
+  return paper('Word mastery',`<p class="pp-tip">Get a word right three times in a row to master it.</p><div class="pp-pick"><select data-wl aria-label="Language">${choices([[-1,'All languages'],...languages.map((n,i)=>[i,langName(i)])],wl)}</select><select data-wf aria-label="Show">${choices([['seen','All seen'],['learning','Learning'],['done','Mastered']],wf)}</select><label>Sort by<select data-ws>${choices(Object.entries(sorts).filter(([k])=>wl<0||k!=='lang').map(([k,v])=>[k,v[0]]),sort)}</select></label></div><p class="pp-count"><b>${done}</b> / ${wl<0?(words.length*languages.length).toLocaleString('en'):words.length} mastered · ${seen.length.toLocaleString('en')} seen</p>
+  <div class="pp-list">${batch()||`<p>No words here yet. ${wl<0?'Play a match':'Play a match in this language'} to fill the page.</p>`}</div>`,'pp-wordpage')
  }
  const pages=[cover,idPage,statsPage,()=>stampPage(0),()=>stampPage(1),()=>stampPage(2),()=>stampPage(3),outfitPage,wordsPage,()=>achPage(0),()=>achPage(1)];
  const names={me:1,stats:2,stamps:3,outfits:7,words:8,awards:9};
@@ -5137,7 +5192,10 @@ oooooooooooooooooooooo`
    if('close' in d)box.close();else if(d.turn)go(step(at,+d.turn));else if(d.go)go(snap(+d.go));
    else if(d.stamp)note(+d.stamp);else if('hat' in d)pickHat(d.hat);else if('unnote' in d)closeNote()
   });
-  box.addEventListener('change',e=>{if('wl' in e.target.dataset){wl=+e.target.value;redraw('[data-wl]')}else if('wf' in e.target.dataset){wf=e.target.value;redraw('[data-wf]')}});
+  // The next batch loads itself just before the end of the list comes into view.
+  box.addEventListener('scroll',()=>{const b=box.querySelector('[data-more]');if(b&&b.getBoundingClientRect().top<innerHeight+300)moreWords()},{capture:true,passive:true});
+  box.addEventListener('click',e=>{if(e.target.closest('[data-more]'))moreWords()});
+  box.addEventListener('change',e=>{if('wl' in e.target.dataset){wl=+e.target.value;redraw('[data-wl]')}else if('ws' in e.target.dataset){ws=e.target.value;redraw('[data-ws]')}else if('wf' in e.target.dataset){wf=e.target.value;redraw('[data-wf]')}});
   box.addEventListener('keydown',e=>{if(/SELECT|INPUT/.test(e.target.tagName)||box.querySelector('.pp-note'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(step(at,e.key==='ArrowRight'?1:-1))}});
   box.addEventListener('cancel',e=>{const n=box.querySelector('.pp-note');if(n){e.preventDefault();closeNote()}});
   box.addEventListener('close',()=>{closeNote();clearTimeout(openTimer);clearTimeout(flipTimer);turning=false;silence();});
@@ -5196,7 +5254,7 @@ oooooooooooooooooooooo`
  function open(where,arg){
   if(!box)build();if(popup.open)popup.close();check();
   const seen=l=>Object.keys(mastery).filter(k=>k.startsWith(l+'-')).length;
-  if(!seen(wl))wl=languages.map((_,l)=>l).sort((a,b)=>seen(b)-seen(a))[0];
+  if(wl>=0&&!seen(wl))wl=languages.map((_,l)=>l).sort((a,b)=>seen(b)-seen(a))[0];
   if(where==='stamps'&&Number.isInteger(arg))at=3+Math.floor(arg/6);else at=where?names[where]||1:0;
   at=snap(at);turning=false;clearTimeout(openTimer);draw();if(!box.open)box.showModal();snd('page');
   box.querySelector('[data-close]').focus({preventScroll:true});
@@ -5206,7 +5264,7 @@ oooooooooooooooooooooo`
  // The existing 'Word mastery' button on home opens the passport.
  progressDialog=function(l,filter){
   if(l===undefined)return open();
-  if(Number.isInteger(l)&&l>=0&&l<20)wl=l;if(['seen','learning','done'].includes(filter))wf=filter;open('words')
+  if(Number.isInteger(l)&&l>=-1&&l<20)wl=l;if(['seen','learning','done'].includes(filter))wf=filter;open('words')
  };
  // First visit: give existing players credit quietly, including a daily they already solved today.
  try{
@@ -5482,8 +5540,8 @@ const Island=(()=>{
    raf=requestAnimationFrame(loop);const n=now();if(n-last<(calm?240:62))return;last=n;T=(n-t0)/1000;
    try{think();frame()}catch(e){stop();console.error('[island]',e)}
   }
-  function tap(x,y){
-   if(Math.abs(x-cat.x)<13&&y>cat.y-22&&y<cat.y+5)return pet();
+  function tap(x,y,at){
+   if(Math.abs(x-cat.x)<13&&y>cat.y-22&&y<cat.y+5){pet();if(at&&typeof Cats!=='undefined')Cats.hold(...at,()=>{cat.mode='happy';cat.until=T+1;cat.path=[]});return}
    const bob=calm?0:Math.round(Math.sin(T*.8)*2);
    const hit=things.filter(o=>own.has(o.id)&&grow(o)===1).sort((a,b)=>(b.sky?999:b.flat?0:b.y)-(a.sky?999:a.flat?0:a.y)).find(o=>{
     const {c,ax,ay,x:X,y:Y,dir}=place(o),i=Math.round(dir<0?ax-(x-X):x-X+ax),j=Math.round(y-(o.fly||o.sky?0:bob)-Y+ay);
@@ -5492,7 +5550,7 @@ const Island=(()=>{
    if(hit){sound('tap',660);say(hit.name,hit.how);const p=place(hit);if(!calm)for(let i=0;i<7;i++)star(p.x,p.y-p.ay/2,i/7*6.3,16,'#ffe97a');return}
    if(((x-128)/80)**2+((y-121)/21)**2<1){sound('tap',540);if(calm){cat.x=x;cat.y=Math.max(125,Math.min(137,y))}else go(x,y)}
   }
-  canvas.addEventListener('pointerdown',e=>{const b=canvas.getBoundingClientRect();tap((e.clientX-b.left)/b.width*V[0]+V[2],(e.clientY-b.top)/b.height*V[1]+V[3])});
+  canvas.addEventListener('pointerdown',e=>{const b=canvas.getBoundingClientRect();tap((e.clientX-b.left)/b.width*V[0]+V[2],(e.clientY-b.top)/b.height*V[1]+V[3],[e.clientX,e.clientY])});
   canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});
   raf=requestAnimationFrame(loop);
   return {stop,pet,cat,show(id){const o=byId[id];if(o){say(o.name,o.how);const p=place(o);for(let i=0;i<9;i++)star(p.x,p.y-p.ay/2,i/9*6.3,22,'#ffe97a')}}}
