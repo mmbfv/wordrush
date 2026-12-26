@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Bring your progress over · Language Rush</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#49327b,#16112f);color:#fff9ed;font:17px/1.5 system-ui,sans-serif}
+main{width:min(92%,460px);margin:2rem auto;background:#30245c;padding:clamp(18px,5vw,32px);border:2px solid #675394;border-radius:20px;box-shadow:0 10px 0 #120d26}
+h1{font-size:clamp(25px,6vw,32px);line-height:1.15;margin:.7rem 0}strong,a,#message{color:#68f4cf}strong{font-size:.84rem;letter-spacing:.18em}
+button,label{display:block;width:100%;margin:12px 0;padding:12px;border:0;border-radius:10px;box-shadow:0 4px #130e2f;background:#594485;color:white;font:inherit;font-weight:750;text-align:center;cursor:pointer}
+button.primary{color:#22183e;background:#ffda4b}button:hover,label:hover{filter:brightness(1.1)}[hidden]{display:none}button:disabled{opacity:.55}
+small{display:block;color:#dbd1f6}a{font-weight:bold}#message{font-weight:bold}hr{border:0;border-top:1px solid #675394;margin:22px 0}
+</style></head>
+<body><main>
+<strong>LANGUAGE RUSH</strong>
+<h1 id="title">Bring your progress over</h1>
+<p id="intro">Use the same browser you played in on GitHub. Close your other game tabs first. Your original save stays where it is.</p>
+<button id="receive" class="primary" hidden>Open my GitHub save</button>
+<button id="send" class="primary" hidden>Send a copy to LanguageRush.com</button>
+<p id="message" role="status" aria-live="polite"></p>
+<button id="confirm" class="primary" hidden>Restore progress</button>
+<hr>
+<small>Backups may include nicknames and challenge history. Keep yours private. Only restore a file you made yourself.</small>
+<button id="backup">Download backup</button>
+<button id="choose" hidden>Choose a backup file</button>
+<input hidden type="file" id="file" accept=".json,application/json">
+<p><a id="back" href="../">Back to game</a></p>
+</main><script src="./save.js"></script><script src="./transfer.js"></script></body></html>

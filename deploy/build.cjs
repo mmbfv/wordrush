@@ -1,0 +1,58 @@
+// Cloudflare Pages: node deploy/build.cjs -> dist. Always consume the GitHub release.
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const root = path.resolve(__dirname, '..');
+const out = path.join(root, 'dist');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const write = (file, data) => fs.writeFileSync(path.join(out, file), data);
+const digest = data => createHash('sha256').update(data).digest('hex');
+const folders = 'ar-SA da-DK de-DE es-ES fil-PH fr-FR id-ID it-IT ja-JP ko-KR nb-NO nl-NL pl-PL pt-BR ru-RU sv-SE th-TH tr-TR vi-VN zh-CN'.split(' ');
+function gamePage(html, version) {
+  if (html.includes("const p='lrs:'") || !html.includes('const linkCode=') ||
+      !html.includes('function joinFromLink(')) throw Error('Expected live game, not a sandbox or unrelated page');
+  // Keep the original media paths so old callers continue to work. A different
+  // recording set gets a fresh browser/CDN cache key, even for the same name.
+  const clips = html.match(/\+('\.mp3')/g);
+  if (clips?.length !== 3) throw Error('Review audio URL constructors before publishing');
+  html = html.replaceAll("+'.mp3'", "+'.mp3?v=" + version + "'");
+  html = html.replace("Couldn't load the recording. Check the audio folder.", "Recording unavailable. Tap the speaker to retry.");
+  const script = html.split('<script>')[1]?.split('</script>')[0];
+  if (!script) throw Error('Missing game script');
+  new Function(script);
+  const transfer = read('deploy/menu.js');
+  new Function(transfer);
+  return html.replace('</head>', '<link rel="canonical" href="https://languagerush.com/"></head>')
+    .replace('</body>', () => '<script>\n'+transfer+'\n</script></body>');
+}
+function build() {
+  const source = read('index.html');
+  const hash = createHash('sha256');
+  let count = 0;
+  for (const dir of [...folders, 'announcer','cats']) {
+    const expected = dir==='cats' ? ['meow1','meow2','purr'] :
+      Array.from({length:dir==='announcer'?14:300}, (_,i)=>i);
+    for (const name of expected) {
+      const file = 'audio/'+dir+'/'+name+'.mp3';
+      const data = fs.readFileSync(path.join(root,file));
+      if (data.length < 128 || !(data.toString('ascii',0,3)==='ID3' ||
+          (data[0]===255 && (data[1]&224)===224))) throw Error('Invalid MP3: '+file);
+      hash.update(file).update(data);
+      count++;
+    }
+  }
+  const version = hash.digest('hex').slice(0,16);
+  const page = gamePage(source, version);
+  fs.mkdirSync(out,{recursive:true});
+  for (const dir of ['audio','transfer']) {
+    fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});
+  }
+  write('index.html', page);
+  write('_headers',read('deploy/headers.txt'));
+  write('_redirects',read('deploy/redirects.txt'));
+  write('404.html','<!doctype html><meta charset="utf-8"><title>Language Rush</title><p>Page unavailable. <a href="/">Play Language Rush</a></p>');
+  write('version.json',JSON.stringify({commit:process.env.CF_PAGES_COMMIT_SHA || 'local',game:digest(source),audio:version,count}));
+  console.log('Verified '+count+' MP3s. Audio '+version+'. Input '+digest(source));
+}
+if (require.main===module) build();
+module.exports={gamePage};

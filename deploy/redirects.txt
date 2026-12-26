@@ -1,0 +1,4 @@
+/wordrush/ / 302
+/wordrush / 302
+/wordrush/index.html / 302
+/wordrush/audio/* /audio/:splat 302
