@@ -22,8 +22,23 @@ function gamePage(html, version) {
   new Function(script);
   const transfer = read('deploy/menu.js');
   new Function(transfer);
-  return html.replace('</head>', '<link rel="canonical" href="https://languagerush.com/"></head>')
-    .replace('</body>', () => '<script>\n'+transfer+'\n</script></body>');
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: 'Language Rush',
+    url: 'https://languagerush.com/',
+    image: 'https://languagerush.com/preview/home.jpg',
+    description: 'Free browser language game across 20 languages with 6,000 native-style audio clips. Play daily challenges, Guess the Language, The Impostor, Mystery Word, and shareable Ghost Duels.',
+    genre: ['Quiz', 'Educational', 'Language Game'],
+    playMode: ['SinglePlayer', 'MultiPlayer'],
+    applicationCategory: 'Game',
+    operatingSystem: 'Web Browser',
+    offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}
+  }).replace(/</g, '\\u003c');
+  const noscript = '<noscript><div style="max-width:560px;margin:24px auto;padding:18px;font:16px/1.5 system-ui,sans-serif;color:#fff9ed;background:#30245c;border:3px solid #1a1338;border-radius:12px"><h1>Language Rush</h1><p>Test your ears across 20 languages with free daily challenges, Guess the Language, The Impostor, Mystery Word, and shareable Ghost Duels. Enable JavaScript to play.</p></div></noscript>';
+  const canonical = html.includes('rel="canonical"') ? '' : '<link rel="canonical" href="https://languagerush.com/">';
+  return html.replace('</head>', () => canonical + '<script type="application/ld+json">' + jsonLd + '</script></head>')
+    .replace('</body>', () => noscript + '<script>\n'+transfer+'\n</script></body>');
 }
 function build() {
   const source = read('index.html');
@@ -44,12 +59,15 @@ function build() {
   const version = hash.digest('hex').slice(0,16);
   const page = gamePage(source, version);
   fs.mkdirSync(out,{recursive:true});
-  for (const dir of ['audio','transfer','preview','impostor','guess']) {
+  for (const dir of ['audio','transfer','preview','impostor','guess','stats']) {
     fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});
   }
   write('index.html', page);
   // The first preview picture. Chats that showed it before still point here.
   fs.copyFileSync(path.join(root,'preview.jpg'),path.join(out,'preview.jpg'));
+  fs.copyFileSync(path.join(root,'robots.txt'),path.join(out,'robots.txt'));
+  fs.copyFileSync(path.join(root,'sitemap.xml'),path.join(out,'sitemap.xml'));
+  write('_routes.json',read('deploy/routes.json'));
   write('_headers',read('deploy/headers.txt'));
   write('_redirects',read('deploy/redirects.txt'));
   write('404.html','<!doctype html><meta charset="utf-8"><title>Language Rush</title><p>Page unavailable. <a href="/">Play Language Rush</a></p>');

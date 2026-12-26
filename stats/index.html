@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Language Rush visitor stats</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--card:#fff;--ink:#191919;--soft:#666;--line:#e4e4e0;--bar:#257de0;--press:#2370cd}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#333;--bar:#338ced;--press:#2370cd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 16px}h2{font-size:1rem;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+p{margin:0 0 12px}.soft{color:var(--soft);font-size:.875rem}
+label{font-size:.875rem;color:var(--soft)}
+select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+button{background:var(--press);border-color:var(--press);color:#fff;font-weight:600;cursor:pointer}
+:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+form,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 16px}
+.filters label,form label{display:grid;gap:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;border:0;background:none}
+.tiles div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tiles b{display:block;font-size:1.75rem;line-height:1.2;font-weight:600}.tiles span{color:var(--soft);font-size:.875rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 0 8px 16px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{border:0;color:var(--soft);font-weight:500;font-size:.875rem}
+td small{color:var(--soft);margin-left:6px}
+.plot{position:relative;display:flex;height:160px;border-bottom:1px solid var(--line);margin-left:44px}
+.plot i{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.plot i span{position:absolute;right:100%;margin-right:8px;top:-.7em;font:.75rem system-ui;color:var(--soft)}
+.day{flex:1;min-width:0;border:0;border-radius:0;min-height:0;padding:0 1px;background:none;display:flex;align-items:end;justify-content:center;position:relative;cursor:default}
+.day u{display:block;width:100%;max-width:24px;background:var(--bar);border-radius:4px 4px 0 0}
+.day:hover u,.day:focus u{opacity:.75}
+.ends{display:flex;justify-content:space-between;margin:6px 0 12px 44px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.875rem;box-shadow:0 2px 8px #0003}
+#tip b{display:block}[hidden]{display:none!important}
+summary{cursor:pointer;color:var(--soft);font-size:.875rem;padding:8px 0}
+@media (max-width:480px){th,td{white-space:normal;vertical-align:top}td small{display:block;margin:0}.filters{flex-wrap:nowrap}.filters label{min-width:0;flex:1}.filters select{width:100%;min-width:0}.tiles{gap:8px}.tiles div{padding:10px}.tiles b{font-size:1.35rem}th,td{padding-left:12px}}
+</style></head>
+<body><main>
+<h1>Visitor stats</h1>
+<form id="login"><label>Key<input id="key" type="password" autocomplete="current-password" required></label><button>Show the totals</button></form>
+<p id="say" role="status"></p>
+<div id="stats" hidden>
+ <div class="filters">
+  <label>Period<select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="400">Last 400 days</option></select></label>
+  <label>Link<select id="link"></select></label>
+ </div>
+ <section class="tiles" id="tiles"></section>
+ <section><h2>Visits per day</h2><div class="plot" id="plot"></div><div class="ends soft" id="ends"></div>
+  <details><summary>Show the days as a table</summary><div class="scroll"><table id="byDay"></table></div></details></section>
+ <section><h2>Which link brought them</h2><div class="scroll"><table id="byLink"></table></div></section>
+ <section><h2>Games played</h2><div class="scroll"><table id="byGame"></table></div></section>
+ <p class="soft">Counts only consenting visitors. Test link counts are excluded from default totals and can be inspected separately under Link. A visit is one opening of the page, so the same person can count more than once. A game is started at the first action and finished at the last one. In a duel or party every consenting player counts. Days follow Danish time.</p>
+</div>
+<div id="tip" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),num=n=>n.toLocaleString('en-US');
+const gameNames={impostor:'The Impostor',words:'More Mystery Words',where:'Where in the world?',mystery:'Mystery Word (daily)',typed:'Typed word (daily)',guess:'Guess the Language (daily)','guess-more':'Guess the Language (more)',practice:'Practice',duel:'Duel with a friend',ghost:'Ghost duel',party:'Party'};
+const linkNames={none:'No tag (typed, search or unknown)',friend:'A friend’s invite or challenge',other:'Other tags',test:'Test (excluded from totals)'};
+const linkName=s=>Object.hasOwn(linkNames,s)?linkNames[s]:s;
+const niceDay=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const share=(part,all)=>all?Math.round(part/all*100)+'%':'–';
+let data=null;
+// Tags come from links, so everything is written as text and never as HTML.
+const el=(tag,text='',...kids)=>{const e=document.createElement(tag);if(text!=='')e.textContent=text;e.append(...kids);return e};
+function table(id,head,rows){
+ const cell=v=>Array.isArray(v)?el('td',v[0],el('small',v[1])):el('td',v);
+ const th=h=>{const e=el('th',h);e.scope='col';return e};
+ $(id).replaceChildren(el('thead','',el('tr','',...head.map(th))),el('tbody','',...rows.map(r=>el('tr','',...r.map(cell)))));
+}
+const blank=()=>({visits:0,started:0,finished:0,games:0,done:0});
+function count(t,r){
+ if(r.event==='visit')t.visits+=r.n;
+ else if(r.event.startsWith('start')){t.games+=r.n;if(r.event==='start1')t.started+=r.n}
+ else{t.done+=r.n;if(r.event==='finish1')t.finished+=r.n}
+}
+function group(rows,key){const m=new Map();for(const r of rows){const k=r[key];if(!m.has(k))m.set(k,blank());count(m.get(k),r)}return m}
+function render(){
+ const links=[...group(data.rows,'source')].sort((a,b)=>((a[0]==='test')-(b[0]==='test'))||b[1].visits-a[1].visits||a[0].localeCompare(b[0])),chosen=$('link').value;
+ $('link').replaceChildren(...[['','All links (excl. test)'],...links.map(([s])=>[s,linkName(s)])].map(([v,t])=>{const o=el('option',t);o.value=v;return o}));
+ if(links.some(([s])=>s===chosen))$('link').value=chosen;
+ const only=$('link').value,rows=only?data.rows.filter(r=>r.source===only):data.rows.filter(r=>r.source!=='test'),all=blank();rows.forEach(r=>count(all,r));
+ $('tiles').replaceChildren(...[['Visits',all.visits,'\u00a0'],['Started a game',all.started,share(all.started,all.visits)+' of visits'],['Finished a game',all.finished,share(all.finished,all.visits)+' of visits']].map(([t,n,s])=>el('div','',el('span',t),el('b',num(n)),el('span',s))));
+ const day=group(rows,'day'),end=Date.parse(data.today),first=data.rows[0]?.day;
+ let span=data.days;if(span>90&&first)span=Math.min(span,Math.max(90,Math.round((end-Date.parse(first))/864e5)+1));
+ const list=Array.from({length:span},(_,i)=>{const d=new Date(end-(span-1-i)*864e5).toISOString().slice(0,10);return [d,day.get(d)||blank()]});
+ const most=Math.max(1,...list.map(([,t])=>t.visits)),unit=10**Math.floor(Math.log10(most)),top=[1,2,3,4,6,8,10].map(k=>k*unit).find(t=>t>=most&&t%2===0),step=top/2;
+ $('plot').replaceChildren(...[step,top].map(v=>{const g=el('i','',el('span',num(v)));g.style.bottom=v/top*100+'%';return g}),...list.map(([d,t])=>{
+  const b=el('button'),u=el('u');b.type='button';b.className='day';u.style.height=t.visits/top*100+'%';b.append(u);b.setAttribute('aria-label',`${niceDay(d)}: ${t.visits} visits`);
+  const show=()=>{const tip=$('tip'),r=b.getBoundingClientRect();tip.replaceChildren(el('b',num(t.visits)+(t.visits===1?' visit':' visits')),el('span',`${niceDay(d)} · ${num(t.started)} started a game`));tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight+20)+'px'};
+  b.onpointerenter=b.onfocus=show;b.onpointerleave=b.onblur=()=>{$('tip').hidden=true};return b}));
+ $('ends').replaceChildren(el('span',niceDay(list[0][0])),el('span',niceDay(data.today)));
+ const line=t=>[num(t.visits),[num(t.started),share(t.started,t.visits)],[num(t.finished),share(t.finished,t.visits)]];
+ table('byDay',['Day','Visits','Started a game','Finished a game'],list.filter(([d])=>day.has(d)).reverse().map(([d,t])=>[niceDay(d),...line(t)]));
+ table('byLink',['Link','Visits','Started a game','Finished a game'],links.filter(([s])=>only?s===only:s!=='test').map(([s,t])=>[linkName(s),...line(t)]));
+ table('byGame',['Game','Started','Finished'],[...group(rows.filter(r=>r.game),'game')].sort((a,b)=>b[1].games-a[1].games).map(([g,t])=>[gameNames[g]||g,num(t.games),[num(t.done),share(t.done,t.games)]]));
+ $('stats').hidden=false;$('say').textContent=rows.length?'':(!only&&data.rows.some(r=>r.source==='test')?'No non-test counts in this period yet. Select “Test (excluded from totals)” under Link to inspect test counts.':'Nothing counted in this period yet.')
+}
+async function load(){
+ const key=$('key').value||sessionStorage.getItem('stats-key');if(!key)return;
+ $('stats').style.opacity=.5;
+ try{
+  const r=await fetch('/api/totals?days='+$('days').value,{headers:{Authorization:'Bearer '+key}}),d=await r.json();
+  if(!r.ok){if(r.status===401){sessionStorage.removeItem('stats-key');$('login').hidden=false}throw Error(d.error)}
+  sessionStorage.setItem('stats-key',key);$('login').hidden=true;data=d;render()
+ }catch(e){$('say').textContent=e instanceof SyntaxError||e instanceof TypeError?'Could not reach the counter. Try again.':e.message}
+ $('stats').style.opacity=1
+}
+$('login').onsubmit=e=>{e.preventDefault();load()};
+$('days').onchange=()=>window.demoRows?showDemo():load();$('link').onchange=render;
+// The test page hands its own counts over instead of asking the server.
+function showDemo(){
+ const days=+$('days').value,first=new Date(Date.parse(demoRows.today)-(days-1)*864e5).toISOString().slice(0,10);
+ $('login').hidden=true;data={today:demoRows.today,days,rows:demoRows.rows.filter(r=>r.day>=first)};render()
+}
+if(window.demoRows)showDemo();else load();
+</script></body></html>

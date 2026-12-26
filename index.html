@@ -12,6 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Language Rush logo above four pixel cats at sunset.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://languagerush.com/">
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
 body{margin:0;min-height:100svh}
@@ -1346,6 +1347,79 @@ body:has(.study){--m:740px}
 @media(max-width:340px) and (max-height:600px),(max-width:600px) and (max-height:340px){body:not(.playing) #fighters{opacity:0}}
 @media(max-height:500px){body.playing:has(.slot,.party) #fighters{opacity:0!important}}
 
+/* Compact, non-blocking pixel-art consent prompt and Privacy Notice matching Language Rush. */
+.tallyBar{
+ position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:45;
+ width:min(calc(100% - 20px),560px);
+ padding:12px 14px;
+ background:var(--panel,#30245c);
+ border:4px solid #1a1338;
+ border-radius:16px;
+ box-shadow:inset 0 3px #6d54a4,0 5px #191232,0 12px 28px #12092e99;
+ color:var(--white,#fff9ed);
+ text-align:left;
+ display:grid;gap:10px;
+}
+.tallyMsg{margin:0;font-size:.86rem;line-height:1.38;color:#ede7ff}
+.tallyLink{
+ padding:2px 0;min-height:auto;background:none;border:0;box-shadow:none;
+ color:var(--mint,#68f4cf);font-size:.86rem;font-weight:800;
+ text-decoration:underline;text-underline-offset:3px;display:inline;cursor:pointer;
+}
+.tallyLink:hover:enabled{filter:brightness(1.12);transform:none}
+.tallyBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tallyBtn{
+ min-height:44px;width:100%;padding:8px 12px;
+ border:3px solid #1a1338;border-radius:11px;
+ background:#fff6e5;color:#22183e;
+ font-size:.95rem;font-weight:900;line-height:1.1;
+ box-shadow:inset 0 3px #fff,inset 0 -4px #c4b8df,0 3px #1a1338;
+}
+.tallyBtn:hover:enabled{filter:brightness(1.06);transform:translateY(-1px)}
+.tallyBtn:active:enabled{transform:translateY(2px)}
+body.has-tally-bar main{padding-bottom:calc(var(--tally-h,132px) + 18px)}
+body.has-tally-bar #toast{bottom:calc(var(--tally-h,132px) + 8px)}
+@media(min-width:651px){
+ .tallyBar{grid-template-columns:1fr auto;align-items:center;gap:14px;width:min(calc(100% - 28px),740px);padding:10px 16px}
+ .tallyBtns{min-width:214px}
+ body.has-tally-bar main{padding-top:60px;padding-bottom:calc(var(--tally-h,88px) + 14px)}
+ body.has-tally-bar .home{gap:clamp(10px,2.2vh,24px)}
+ body.has-tally-bar .logo{width:min(68vw,580px,56vh)}
+ body.has-tally-bar .stack{gap:10px}
+ body.has-tally-bar .stack .btn{min-height:clamp(46px,6vh,58px)}
+}
+@media(max-width:650px){
+ .tallyBar{bottom:max(10px,env(safe-area-inset-bottom));padding:11px 12px;gap:9px;width:calc(100% - 16px)}
+ body.has-tally-bar .home{margin-bottom:0;gap:2.6svh}
+ body.has-tally-bar .strip{position:static;transform:none}
+ .tallyMsg{font-size:.82rem}
+ .tallyBtn{font-size:.92rem;min-height:44px}
+}
+@media(max-width:360px){
+ .tallyBar{padding:9px 10px;border-width:3px}
+ .tallyMsg{font-size:.78rem;line-height:1.32}
+ .tallyLink{font-size:.78rem}
+ .tallyBtn{font-size:.86rem;padding:7px 8px}
+}
+.tallySet{
+ margin:12px 0;padding:12px;
+ background:#241b4a;border:3px solid #1a1338;border-radius:12px;
+ box-shadow:inset 0 2px #584688;text-align:left;display:grid;gap:8px;
+}
+.tallyState{margin:0;color:#e6dfff;font-size:.88rem}
+.tallySetBtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tallySetBtns .tallyBtn{width:auto;min-width:150px;min-height:40px;font-size:.88rem;padding:6px 12px}
+#popup:has(.tallySet)>.btn.gold:last-of-type{position:static;margin-top:8px;box-shadow:inset 0 4px var(--shine),inset 0 -6px var(--rim),0 4px var(--ink)}
+.tallyPriv{text-align:left;display:grid;gap:8px}
+.tallyPriv h2{font-size:1.4rem;text-align:center}
+.tallyPriv p{margin:0;font-size:.86rem;line-height:1.45;color:#e9e3ff}
+.tallyPriv code{background:#1d153e;border-radius:5px;padding:1px 4px;font-size:.81rem;color:#ffda4b;white-space:nowrap}
+.tallyPriv a{color:var(--mint,#68f4cf);font-weight:700}
+.tallyPrivActs{margin-top:6px;display:grid}
+@media(max-width:340px){
+ .tallyPriv code{white-space:normal;overflow-wrap:anywhere}
+}
+
 #toast[popover]{inset:auto auto auto 50%;margin:0;overflow:visible}
 /* A lost connection: a notice, not a wall. Leaving always works. */
 .paused:after{inset:auto;top:calc(74px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:block;padding:10px 16px;background:#22183e;color:#fff;border:3px solid var(--gold);border-radius:12px;font-size:1rem;text-align:center;pointer-events:none;content:'Connection lost. Waiting for them…'}
@@ -1733,6 +1807,8 @@ $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.ex
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#fighters').innerHTML=cats.map((c,i)=>'<div class="fighter '+(i?'b':'a')+'"><img alt="" src="'+c+'"></div>').join('');
 
+// The address to put in copied links. Without ?v=, or a friend would be counted as coming from the video.
+const pageLink=()=>location.href.split(/[?#]/)[0];
 let nickname='';try{nickname=localStorage.getItem('wr-name')||''}catch{}
 const back='<button class="back" type="button" onclick="home()">Main menu</button>';
 const backFriends='<button class="back" type="button" onclick="friends()">Back</button>';
@@ -2575,7 +2651,7 @@ function guessDaily(w){
  const {day}=readSave(dailyKey),newer=day>daily.day&&day<=dailyDay();
  if(savedGuesses(daily.day).length>daily.guesses.length){daily.guesses=savedGuesses(daily.day);renderDaily();return Kit.behind()}
  if(dailyDone()||w!==-1&&(!validWord(w,0)||daily.guesses.includes(w)))return;
- daily.guesses.push(w);if(!newer)save(dailyKey,{day:daily.day,guesses:daily.guesses});
+ daily.guesses.push(w);LR.emit('playAction',{game:'typed'});if(!newer)save(dailyKey,{day:daily.day,guesses:daily.guesses});
  const done=dailyDone(),won=dailyWon();
  if(done){LR.emit('dailyEnd',{day:daily.day,w:daily.w,solved:won,guesses:daily.guesses.length,lang:daily.clues[daily.guesses.length-1],classic:true})}
  renderDaily();
@@ -2691,7 +2767,7 @@ function practiceMistakes(){
  mode='bot';names[1]='Mochi';wins=[0,0];document.body.classList.remove('ghostly');begin()
 }
 function ghostText(){
- const run=myRun(),url=location.href.split('#')[0]+'#g='+packGhost(nickname,cfg,run);
+ const run=myRun(),url=pageLink()+'#g='+packGhost(nickname,cfg,run);
  save('wr-own-ghosts',{list:[...ownGhosts().filter(x=>x!==url.slice(-16)),url.slice(-16)].slice(-30)});
  const mine=ghostScore({cfg,deck:run.map(r=>r.q),picks:run.map(r=>r.pick)}),what=`${types[cfg.m][0]}, ${langLabel(getLanguages(cfg))}`;
  if(mode==='ghost'){
@@ -6040,7 +6116,7 @@ const Social=(()=>{
  }
  const myHat=()=>attempt(()=>typeof Passport!=='undefined'?Passport.hat():null,null);
  const mySelf=(r,reply)=>(mem=load(),keep(),{...r,reply,tag:mem.tag,name:nickname,streak:Math.min(r.day,attempt(()=>liveStreak(),0)),hat:myHat(),island:attempt(()=>typeof Island!=='undefined'?Island.pack():'','')});
- const base=()=>location.href.split('#')[0];
+ const base=pageLink;
  function challengeLink(result,reply=false){const r=normal(result);return r?base()+'#c='+packChallenge(mySelf(r,reply)):base()+'#daily'}
 
  // --- Rivals ---
@@ -6822,7 +6898,7 @@ const Guess=(()=>{
   if(!(game.help&8))learn(r,pick);
   const secret=!game.practice&&ok&&!(game.help&15)&&typeof Passport!=='undefined'&&Passport.ear(r.l);
   if(!game.practice){if(!late()){data.day=game.day;data.log=game.log.slice();data.pts=game.pts.slice()}if(game.log.length===rounds){data.days++;data.best=Math.max(data.best,total(game))}}
-  save(key,data);
+  save(key,data);LR.emit('guessAnswer',{practice:game.practice,n:game.log.length,of:rounds});
   fx(ok?'right':'wrong',ok?760:170);cat(ok?(game.help&15?'joy':'cheer'):'ouch');
   document.querySelectorAll('.lgFlags button').forEach(b=>{
    const l=+b.dataset.l;b.disabled=true;b.classList.toggle('green',l===r.l);b.classList.toggle('red',l===pick&&!ok);b.classList.toggle('gone',l!==r.l&&l!==pick)
@@ -7118,11 +7194,12 @@ LR.modules.push("word");
   clearTimeout(g.wait);g.wait=0;g.held=performance.now()+500;const s=document.querySelectorAll('.mwSteps button');s.forEach((b,i)=>{b.classList.toggle('on',i===g.step);if(i<=g.step)b.disabled=false});nextButton();play()
  }
  // held: the second half of a double tap, or a tap meant for the button as it was a moment ago, never buys anything.
- function buy(){if(!current()||g.done||g.wait||performance.now()<g.held||g.langs[g.step+1]===undefined||g.pot<=cost)return;worth(g.pot-cost);g.step++;note();sfx('flip');advance()}
+ function buy(){if(!current()||g.done||g.wait||performance.now()<g.held||g.langs[g.step+1]===undefined||g.pot<=cost)return;worth(g.pot-cost);g.step++;note();LR.emit('playAction',{game:part?'mystery':'words'});sfx('flip');advance()}
  function pick(b){
   if(!current()||g.done)return;
   if(!g.heard){play();return}
   const n=b.dataset.n;if(g.out.includes(n))return;
+  LR.emit('playAction',{game:part?'mystery':'words'});
   if(n===g.answer)return finish(b);
   g.out.push(n);const left=g.pot-miss;worth(Math.max(0,left));
   // The miss and its free language are one step, so nothing tapped in between can pay for it again.
@@ -7134,7 +7211,7 @@ LR.modules.push("word");
  }
  function finish(b){
   g.done=true;g.n++;clearTimeout(g.wait);g.wait=0;
-  const pts=b?g.pot:0;log.push([pts,g.step+1,g.out.length]);keep();Kit.hush();
+  const pts=b?g.pot:0;log.push([pts,g.step+1,g.out.length]);keep();if(!part&&log.length===rounds.length)LR.emit('playFinish',{game:'words'});Kit.hush();
   document.querySelectorAll('.mwPics button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.n===g.answer?'yes':'fade')});
   Kit.dot(log.length-1,mark(log.at(-1)));
   if(b){sfx('right');g.cat.react(pts===1000?'dance':'right');if(!Kit.calm())Feel.burstEl(b,{n:26})}else g.cat.react('lose');
@@ -7346,6 +7423,7 @@ LR.modules.push("where");
  function guess(){
   if(!current()||!g.sel||g.done)return;const {c}=g.sel;
   if(g.tries.some(q=>q.c===c&&q.d)){toast('You already tried '+names[c]+'.');return}
+  LR.emit('playAction',{game:part?'mystery':'where'});
   const q=judge({c,x:Math.round(g.sel.x*100)/100,y:Math.round(g.sel.y*100)/100},g.l),hit=!q.d;
   g.sel=null;g.zoomed=false;g.tries.push(q);
   if(hit||g.tries.length===5)return finish(hit);
@@ -7356,7 +7434,7 @@ LR.modules.push("where");
   const me=g;setTimeout(()=>{if(me===g&&!g.done)play()},900)
  }
  function finish(hit){
-  g.done=true;g.n++;const pts=hit?pay[g.tries.length-1]:0;log.push([pts,g.tries.map(t=>square(t.d)).join('')]);keep();
+  g.done=true;g.n++;const pts=hit?pay[g.tries.length-1]:0;log.push([pts,g.tries.map(t=>square(t.d)).join('')]);keep();if(!part&&log.length===voices.length)LR.emit('playFinish',{game:'where'});
   Kit.hush();Kit.dot(log.length-1,mark(log.at(-1)));
   const all=spoken[g.l].split('|').filter(n=>names.includes(n)),show=all.length<=4?all:all.slice(0,3),rest=all.length-show.length;
   const list=rest?show.join(', ')+` and ${rest} more places`:show.length>1?show.slice(0,-1).join(', ')+' and '+show.at(-1):show[0];
@@ -7445,10 +7523,10 @@ LR.modules.push("liar");
  // Reading is evidence too, so it unlocks every accusation.
  function reveal(){g.cards.forEach((c,i)=>{c.querySelector('.liSay').innerHTML=wordOf(i);c.querySelector('.liBlame').disabled=g.out.includes(i)})}
  function clear(i){const c=g.cards[i],b=c.querySelector('.liBlame');g.shown.add(i);c.classList.add('honest');b.disabled=true;b.textContent='Honest';b.removeAttribute('aria-label');c.querySelector('.liSay').innerHTML=wordOf(i)}
- function read(){if(!current()||g.done||g.read||g.pot<=peek)return;if(allShown()){syncRead();return}if(!volume.word){$('#read').hidden=true;reveal();return}g.read=true;worth(g.pot-peek);note();sfx('flip');$('#read').hidden=true;reveal()}
+ function read(){if(!current()||g.done||g.read||g.pot<=peek)return;if(allShown()){syncRead();return}if(!volume.word){$('#read').hidden=true;reveal();return}g.read=true;worth(g.pot-peek);note();LR.emit('playAction',{game:'impostor'});sfx('flip');$('#read').hidden=true;reveal()}
  function blame(i){
   if(!current()||g.done||g.out.includes(i)||!g.read&&!g.heard.has(i))return;
-  g.n++;Kit.hush();
+  g.n++;Kit.hush();LR.emit('playAction',{game:'impostor'});
   if(g.seats[i].liar)return finish(true,i);
   g.out.push(i);const left=g.pot-miss;worth(Math.max(0,left));if(left>0)note();
   clear(i);Feel.shake(g.cards[i],6);sfx('wrong');g.cats[i].react('lose');
@@ -7457,7 +7535,7 @@ LR.modules.push("liar");
   $('#ask').innerHTML=`That cat was honest. <b>Try again!</b>`
  }
  function finish(ok,i){
-  g.done=true;const pts=ok?g.pot:0,s=g.seats[i];log.push([pts,g.out.length,g.read?1:0]);Kit.keep('liar',run,log);
+  g.done=true;const pts=ok?g.pot:0,s=g.seats[i];log.push([pts,g.out.length,g.read?1:0]);Kit.keep('liar',run,log);if(log.length===5)LR.emit('playFinish',{game:'impostor'});
   Kit.dot(log.length-1,mark(log.at(-1)));
   g.cards.forEach((c,k)=>{c.classList.add(k===i?'liar':'honest');c.querySelector('.liSay').innerHTML=wordOf(k);const b=c.querySelector('.liBlame');b.disabled=true;b.removeAttribute('aria-label');b.textContent=k===i?`“${g.lie}”`:`“${g.truth}”`});
   g.cats.forEach((a,k)=>a.react(k===i?(ok?'wrong':'dance'):ok?'happy':'lose'));if(ok)setTimeout(()=>g?.done&&g.cats[i]?.react('nervous'),900);
@@ -7584,7 +7662,7 @@ const Today=(()=>{
  function part1(){Kit.frame={title:'Mystery Word',before:[],after:2};word.part({rounds:rounds(run.day),seed:run.day,log:run.words,now:run.now,current,saved:store,done:part2,last:'Now find them on the map'})}
  function part2(){Kit.frame={title:'Where in the world?',before:run.words.map(word.mark),after:0};where.part({voices:voices(run.day),ask:'You met this language today. <b>Where is it from?</b>',log:run.places,now:run.now,current,saved(now){if(run.places.length===2)finish();else store(now)},done:end,last:'See your score'})}
  // Counted the moment the last voice is answered, so closing the page there loses nothing.
- function finish(){const fresh=!run.done;run.done=true;store();if(fresh){run.fresh=true;hooks.onResult?.(result())}}
+ function finish(){const fresh=!run.done;run.done=true;store();if(fresh){run.fresh=true;LR.emit('playFinish',{game:'mystery'});hooks.onResult?.(result())}}
  function end(){
   if(!run.done)finish();
   Kit.frame=null;const n=total(run),w=rounds(run.day),fresh=run.fresh;run.fresh=false;
@@ -7618,7 +7696,7 @@ const Today=(()=>{
  }
  function miniEnd(id,r){
   Kit.finish({...r,body:`<button class="btn gold" type="button" id="kAgain">Play another set</button><button class="btn purple" type="button" id="kShare">${icon('copy')} Copy result</button>`,back:{label:'Back to Mini games',go:minis}});
-  $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+(id==='liar'?new URL('impostor/',location.href.split(/[?#]/)[0]):location.href.split('#')[0]+'#games')}`)
+  $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+(id==='liar'?new URL('impostor/',pageLink()):pageLink()+'#games')}`)
  }
  return {open,mini,minis,miniEnd,cards,wire,state,result:day=>{const r=saved(day);return r.done?result(r):null},rounds,voices,set typed(f){openTyped=f},
   get day(){return run?.day},untouched:()=>!run?.words.length&&!run?.now,current:()=>run}
@@ -7810,6 +7888,172 @@ const Wave=(()=>{
 (()=>{
  const live=on=>document.querySelector('.arena .wave')?.classList.toggle('live',on);
  setInterval(()=>live(!!voiceNow&&voiceNow.l!==narrator&&!!currentVoice&&!currentVoice.paused&&currentVoice.currentTime>0),80)
+})();
+
+;
+LR.modules.push("tally");
+// Opt-in visitor counter. Adds one to a daily total on our own Cloudflare: visits, games started and games finished, split by approved campaign tags.
+// Sends nothing before explicit Accept consent, never wraps save(), never reads gameplay localStorage, and never runs retroactive tracking.
+// Stores only the user's consent choice under 'lr-analytics-consent' ('yes' | 'no') so the preference is remembered across visits.
+// The server half is functions/api/tally.js in the wordrush repo. Approved sources and game names must match its lists.
+const Tally=(()=>{
+ const live=/^(www\.)?languagerush\.com$/.test(location.hostname);
+ const consentKey='lr-analytics-consent';
+ const approvedSources=new Set([
+  'none','friend','other',
+  'tiktok','youtube','shorts','reels','instagram','x','threads','bluesky','facebook',
+  'tea','dog','danish','japanese','impostor','guess',
+  'tiktok-tea','tiktok-dog','tiktok-japanese','tiktok-danish',
+  'reels-tea','reels-dog','reels-japanese','reels-danish',
+  'shorts-tea','shorts-dog','shorts-japanese','shorts-danish',
+  'playlin','dailyguessinggames','dailygamesatlas','puzzled','directory',
+  'reddit','gamedevjs','hackernews','discord','newsletter','press',
+  'esn','university','event',
+  'creator','oranje','p1wiwi','aljohn','talkiekorean','dajamory','kenryan','acrosslanguages',
+  'test'
+ ]);
+ // credentials:'omit' sends no cookies. referrerPolicy:'strict-origin' lets the server confirm the request comes from our own origin.
+ const post=(event,source,game)=>{try{fetch('/api/tally',{method:'POST',body:JSON.stringify({event,source,game}),keepalive:true,credentials:'omit',referrerPolicy:'strict-origin'}).catch(()=>{})}catch{}};
+ let send=live?post:null,visited=false,started=false,finished=false,bar=null;
+ const active=new Set();
+ const readChoice=()=>{try{const v=localStorage.getItem(consentKey);return v==='yes'||v==='no'?v:''}catch{return ''}};
+ const writeChoice=v=>{try{localStorage.setItem(consentKey,v)}catch{}};
+ let choice=readChoice();
+ const allowed=()=>Boolean(send)&&choice==='yes';
+ const creatorSources=new Set(['creator','oranje','p1wiwi','aljohn','talkiekorean','dajamory','kenryan','acrosslanguages']);
+ // ?v=tiktok, or utm_source. Ghost Duel links preserve approved creator campaign tags and fall back to 'friend'. Other friend links (#C=, #L=, room link) count as 'friend'. Unlisted tags collapse to 'other'.
+ const tagOf=(search,hash)=>{
+  const code=hash.slice(1).toUpperCase(),tag=new URLSearchParams(search);
+  const raw=tag.get('v')||tag.get('utm_source');
+  const clean=raw?raw.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24).replace(/^-+|-+$/g,''):'';
+  if(/^G=./.test(code))return creatorSources.has(clean)?clean:'friend';
+  if(/^[CL]=./.test(code)||roomLink(code))return 'friend';
+  if(!raw)return 'none';
+  return approvedSources.has(clean)?clean:'other'
+ };
+ const search=location.search,hash=location.hash;let source;
+ const add=(event,game='')=>{if(allowed())send(event,source??=tagOf(search,hash),game)};
+ // Called only after explicit consent. Counts this page opening once.
+ function visit(){
+  if(!allowed()||visited)return;
+  visited=true;add('visit')
+ }
+ // First start and first finish of a consenting visit are counted apart for funnel conversion totals.
+ function start(game){if(!allowed())return;const first=visited&&!started;if(first)started=true;add(first?'start1':'start',game)}
+ function end(game){if(!allowed())return;const first=started&&!finished;if(first)finished=true;add(first?'finish1':'finish',game)}
+ // Pure in-memory funnel tracking. Zero storage reads, zero buffering before consent.
+ function action(game){
+  if(!allowed()||!game)return;
+  if(!active.has(game)){active.add(game);start(game)}
+ }
+ function finish(game){
+  if(!allowed()||!game)return;
+  if(active.has(game)){active.delete(game);end(game)}
+ }
+ function hideBanner(){
+  if(bar){bar.remove();bar=null}
+  document.body.classList.remove('has-tally-bar');
+  document.documentElement.style.removeProperty('--tally-h')
+ }
+ function syncHeight(){
+  if(!bar)return;
+  document.documentElement.style.setProperty('--tally-h',Math.ceil(bar.getBoundingClientRect().height+16)+'px')
+ }
+ function setChoice(next){
+  choice=next;writeChoice(next);
+  if(next==='yes'){
+   hideBanner();
+   if(!visited)visit()
+  }else{
+   hideBanner();
+   active.clear();visited=false;started=false;finished=false
+  }
+ }
+ function showPrivacy(fromSettings=false){
+  popup.innerHTML=`<div class="tallyPriv"><h2>Privacy notice</h2>
+   <p><b>What we collect (only with your consent):</b> Anonymous daily totals — visits, games started and finished, game mode, and an approved campaign or link label (such as tiktok, playlin, friend, or none). No analytics cookies, no persistent player IDs, no fingerprinting, and no stored IP addresses or browser details.</p>
+   <p><b>Saved gameplay data:</b> Your progress, streaks, and settings stay locally on your device (<code>localStorage</code>) strictly so the game works. Analytics never reads or accesses your saved gameplay data.</p>
+   <p><b>Why:</b> To see which channels bring players to Language Rush and which games players enjoy and finish.</p>
+   <p><b>Retention:</b> Anonymous aggregate daily totals contain no personal data and are kept in our EU database for as long as Language Rush operates (or until manually purged) to track game and channel trends. Your Accept/Decline choice stays only in your own browser (<code>lr-analytics-consent</code>) until you change it in Settings or clear your browser’s site data.</p>
+   <p><b>Service providers:</b> Hosted on <b>Cloudflare</b> (Cloudflare Pages, Pages Functions, and an EU-located Cloudflare D1 database). Cloudflare transiently processes standard HTTP request data (such as IP address and User-Agent) in-flight to deliver the site and filter automated bots, without storing it in our analytics database.</p>
+   <p><b>Your choice &amp; contact:</b> You can change or withdraw consent anytime in <b>Settings</b>. Questions? Email <a href="mailto:languagerushgame@gmail.com">languagerushgame@gmail.com</a>.</p>
+   <div class="tallyPrivActs"><button type="button" class="btn gold" id="tallyPrivDone">${fromSettings?'Back to settings':'Got it'}</button></div></div>`;
+  if(!popup.open)popup.showModal();
+  popup.scrollTop=0;
+  $('#tallyPrivDone').onclick=()=>{
+   if(fromSettings){popup.close();$('#sound').click()}
+   else popup.close()
+  };
+  const h=popup.querySelector('h2');if(h?.focus){h.tabIndex=-1;h.focus({preventScroll:true})}
+ }
+ function showBanner(){
+  if(!send||choice!==''||bar)return;
+  bar=document.createElement('aside');
+  bar.className='tallyBar';
+  bar.setAttribute('role','region');
+  bar.setAttribute('aria-label','Anonymous analytics preference');
+  bar.innerHTML=`<p class="tallyMsg">Help improve Language Rush with anonymous visit and game counts? No cookies, IDs, or saved progress read. <button type="button" class="tallyLink" id="tallyInfo">Privacy notice</button></p>
+   <div class="tallyBtns"><button type="button" class="tallyBtn" id="tallyAccept">Accept</button><button type="button" class="tallyBtn" id="tallyDecline">Decline</button></div>`;
+  document.body.append(bar);
+  document.body.classList.add('has-tally-bar');
+  bar.querySelector('#tallyAccept').onclick=()=>setChoice('yes');
+  bar.querySelector('#tallyDecline').onclick=()=>setChoice('no');
+  bar.querySelector('#tallyInfo').onclick=()=>showPrivacy(false);
+  syncHeight();
+ }
+ addEventListener('resize',syncHeight);
+ // Synchronize consent changes and withdrawal immediately across all open tabs.
+ addEventListener('storage',e=>{
+  if(e.key!==null&&e.key!==consentKey)return;
+  const next=e.key===null?'':(e.newValue==='yes'||e.newValue==='no'?e.newValue:'');
+  choice=next;
+  if(next==='yes'){
+   hideBanner();
+   if(send&&!visited)visit()
+  }else{
+   active.clear();visited=false;started=false;finished=false;
+   if(next==='no')hideBanner();
+   else if(send&&!bar)showBanner()
+  }
+  if(popup.open&&popup.querySelector('.tallySet'))renderSettings()
+ });
+
+ // In-memory gameplay event hooks (no save() wrapper, no storage reads).
+ const kind=m=>m==='party'?'party':m==='ghost'?'ghost':m==='bot'?'practice':'duel';
+ LR.on('playAction',e=>action(e?.game));
+ LR.on('playFinish',e=>finish(e?.game));
+ LR.on('dailyEnd',d=>{if(d?.classic)finish('typed')});
+ LR.on('guessAnswer',({practice,n,of})=>{const g=practice?'guess-more':'guess';action(g);if(n===of)finish(g)});
+ LR.on('answer',e=>action(kind(e?.mode)));
+ LR.on('matchEnd',e=>finish(kind(e?.mode)));
+ LR.on('screen:home',()=>{for(const g of ['guess-more','practice','duel','ghost','party'])active.delete(g)});
+
+ // Settings panel: show current status, allow one-tap withdrawal/opt-in, and link to Privacy notice.
+ function renderSettings(){
+  if(!send||!popup.open)return;
+  const old=popup.querySelector('.tallySet');if(old)old.remove();
+  const box=document.createElement('div');box.className='tallySet';
+  const label=choice==='yes'?'On (anonymous totals only)':choice==='no'?'Off':'Not chosen yet';
+  const toggleText=choice==='yes'?'Turn off analytics':'Turn on analytics';
+  box.innerHTML=`<p class="mini tallyState">Anonymous analytics: <b>${label}</b></p>
+   <div class="tallySetBtns"><button type="button" class="tallyBtn" id="tallyToggle">${toggleText}</button><button type="button" class="tallyLink" id="tallySetInfo">Privacy notice</button></div>`;
+  const anchor=popup.querySelector('p.mini')||popup.lastElementChild;
+  anchor.after(box);
+  box.querySelector('#tallyToggle').onclick=()=>{setChoice(choice==='yes'?'no':'yes');renderSettings()};
+  box.querySelector('#tallySetInfo').onclick=()=>showPrivacy(true)
+ }
+ $('#sound').addEventListener('click',renderSettings);
+
+ // Wait one tick so the game opens its initial hash link before visiting or mounting the prompt.
+ if(send)setTimeout(()=>{if(choice==='yes')visit();else if(choice==='')showBanner()},0);
+
+ // Demo/test helper only.
+ return {
+  test(f){send=f;if(choice==='yes'&&!visited)visit();else if(choice==='')showBanner()},
+  arrive(tag){source=approvedSources.has(tag)?tag:'other';if(allowed()){active.clear();visited=false;started=false;finished=false;visit()}},
+  privacy:()=>showPrivacy(false),
+  state:()=>({choice,visited,started,finished,active:[...active]})
+ }
 })();
 
 ;
