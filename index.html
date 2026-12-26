@@ -4,13 +4,13 @@
 <meta name="description" content="Play online with 2–8 friends across 20 languages. Or sharpen your skills against Mochi, the computer cat.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Language Rush">
-<meta property="og:title" content="Which cat is lying? Play Language Rush">
-<meta property="og:description" content="Hear real words in 20 languages, guess where they come from and catch the lying cat. Free in your browser, alone or with friends.">
-<meta property="og:image" content="https://languagerush.com/preview.jpg">
+<meta property="og:title" content="Language Rush – Free Language Games With Friends">
+<meta property="og:description" content="Test your ears across 20 languages. Play daily challenges, compete against friends and discover how many languages you recognize.">
+<meta property="og:image" content="https://languagerush.com/preview/home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Four pixel cats each say a word in Turkish, Mandarin, Korean and Russian under the Language Rush logo.">
+<meta property="og:image:alt" content="The Language Rush logo above four pixel cats at sunset.">
 <meta name="twitter:card" content="summary_large_image">
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
@@ -958,9 +958,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .uxMore summary:after{content:'+';margin-left:auto;color:var(--gold);font:900 1.3rem monospace}
 .uxMore [open] summary:after{content:'−'}
 .uxMore p{margin:0 0 12px;font-size:.95rem}
-/* Dialogs fit between the browser bars and keep their close button in reach. */
+/* Dialogs fit between the browser bars and keep their close button in reach. Click sparks are added after the button, so it is matched as the last button, not the last child. */
 dialog{max-height:calc(100svh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:calc(100% - 20px);overflow:auto;overscroll-behavior:contain}
-dialog>.btn.gold:last-child{position:sticky;bottom:0;z-index:2;width:100%;box-shadow:inset 0 4px var(--shine),inset 0 -6px var(--rim),0 4px var(--ink),0 0 0 9px var(--panel),0 26px 0 9px var(--panel)}
+dialog>.btn.gold:last-of-type{position:sticky;bottom:0;z-index:2;width:100%;box-shadow:inset 0 4px var(--shine),inset 0 -6px var(--rim),0 4px var(--ink),0 0 0 9px var(--panel),0 26px 0 9px var(--panel)}
 /* Notches and home bars */
 header{padding:max(clamp(14px,2.4vw,36px),env(safe-area-inset-top,0px)) max(clamp(14px,2.4vw,36px),env(safe-area-inset-right,0px)) 14px max(clamp(14px,2.4vw,36px),env(safe-area-inset-left,0px))}
 body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
@@ -6848,7 +6848,7 @@ const Guess=(()=>{
   setTimeout(()=>{if(game.done&&$('.lgLearn')&&$('.lgPlay'))$('.lgLearn .btn').scrollIntoView({block:'nearest',behavior:LR.calm()?'auto':'smooth'})},350)
  }
  function resultText(){
-  return `Guess the Language ${game.practice?'(practice)':'#'+game.day}  ${total(game)}/${rounds*100}\n👂 ${game.rounds.map((r,i)=>mark(r,game.log[i])).join('')}`+(location.protocol==='file:'?'':'\n'+location.origin+location.pathname+'#guess')
+  return `Guess the Language ${game.practice?'(practice)':'#'+game.day}  ${total(game)}/${rounds*100}\n👂 ${game.rounds.map((r,i)=>mark(r,game.log[i])).join('')}`+(location.protocol==='file:'?'':'\n'+new URL('guess/',location.origin+location.pathname))
  }
  async function share(){
   const text=resultText();
@@ -7618,7 +7618,7 @@ const Today=(()=>{
  }
  function miniEnd(id,r){
   Kit.finish({...r,body:`<button class="btn gold" type="button" id="kAgain">Play another set</button><button class="btn purple" type="button" id="kShare">${icon('copy')} Copy result</button>`,back:{label:'Back to Mini games',go:minis}});
-  $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+location.href.split('#')[0]+(id==='liar'?'#impostor':'#games')}`)
+  $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+(id==='liar'?new URL('impostor/',location.href.split(/[?#]/)[0]):location.href.split('#')[0]+'#games')}`)
  }
  return {open,mini,minis,miniEnd,cards,wire,state,result:day=>{const r=saved(day);return r.done?result(r):null},rounds,voices,set typed(f){openTyped=f},
   get day(){return run?.day},untouched:()=>!run?.words.length&&!run?.now,current:()=>run}

@@ -44,11 +44,11 @@ function build() {
   const version = hash.digest('hex').slice(0,16);
   const page = gamePage(source, version);
   fs.mkdirSync(out,{recursive:true});
-  for (const dir of ['audio','transfer']) {
+  for (const dir of ['audio','transfer','preview','impostor','guess']) {
     fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});
   }
   write('index.html', page);
-  // The picture shown next to shared links. Its address is in the page's og:image tag.
+  // The first preview picture. Chats that showed it before still point here.
   fs.copyFileSync(path.join(root,'preview.jpg'),path.join(out,'preview.jpg'));
   write('_headers',read('deploy/headers.txt'));
   write('_redirects',read('deploy/redirects.txt'));
