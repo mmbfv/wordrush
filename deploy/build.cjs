@@ -48,6 +48,8 @@ function build() {
     fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});
   }
   write('index.html', page);
+  // The picture shown next to shared links. Its address is in the page's og:image tag.
+  fs.copyFileSync(path.join(root,'preview.jpg'),path.join(out,'preview.jpg'));
   write('_headers',read('deploy/headers.txt'));
   write('_redirects',read('deploy/redirects.txt'));
   write('404.html','<!doctype html><meta charset="utf-8"><title>Language Rush</title><p>Page unavailable. <a href="/">Play Language Rush</a></p>');

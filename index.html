@@ -2,6 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Language Rush • Language Duels & Parties</title>
 <meta name="description" content="Play online with 2–8 friends across 20 languages. Or sharpen your skills against Mochi, the computer cat.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Language Rush">
+<meta property="og:title" content="Which cat is lying? Play Language Rush">
+<meta property="og:description" content="Hear real words in 20 languages, guess where they come from and catch the lying cat. Free in your browser, alone or with friends.">
+<meta property="og:image" content="https://languagerush.com/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four pixel cats each say a word in Turkish, Mandarin, Korean and Russian under the Language Rush logo.">
+<meta name="twitter:card" content="summary_large_image">
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#22183e;--gold:#ffda4b;--panel:#30245c;--white:#fff9ed;--mint:#68f4cf;font-family:"Trebuchet MS",Arial,sans-serif;background:#312265;color:var(--white);text-align:center}
 body{margin:0;min-height:100svh}
@@ -929,12 +939,6 @@ dialog:has(.soc-card),dialog:has(.soc-pop){max-height:94svh;padding:14px}
 [tabindex="-1"]:focus{outline:none}
 .review:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:12px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-/* Quick Play and its Change half share one row, so home keeps three rows. */
-.uxQuick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
-.home .stack .uxQuick .btn:first-child{grid-template-columns:30px minmax(0,1fr);padding-inline:8px;gap:8px}
-.home .stack .uxQuick .btn:last-child{display:flex;font-size:.86rem;padding-inline:9px}
-.uxQuick span{min-width:0;line-height:1.15}
-.uxQuick small{display:block;text-wrap:balance;font-size:.8rem;font-weight:700;color:#efe6ff;margin-top:2px;line-height:1.2}
 #feedback.uxHint{background:var(--gold);color:var(--ink);box-shadow:0 3px var(--ink)}
 /* How to play */
 .uxCards{display:grid;gap:9px;margin:14px 0}
@@ -993,10 +997,9 @@ input[type=range]{min-height:44px}
  .setup #tip{min-height:1.33em}
 }
 @media(max-height:500px) and (min-width:560px) and (max-width:779px){#full{display:none}.match,.setup{width:calc(100vw - 156px)}}
-/* On short screens the start button stays in reach while options scroll. */
-@media(max-height:700px){.setup>button[type=submit]{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2}}
+/* The start button stays in reach while options scroll. */
+.setup>button[type=submit]{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
 @media(max-width:650px){.home:not(.start) .stack{width:min(84vw,330px)}}
-@media(max-width:380px){.uxQuick small{font-size:.72rem;letter-spacing:-.01em}.home .stack .uxQuick .btn:first-child{grid-template-columns:24px minmax(0,1fr);gap:4px;padding-inline:5px}.home .stack .uxQuick .btn:last-child{padding-inline:6px;font-size:.82rem}.home .stack .uxQuick svg{margin-left:2px}}
 @media(max-width:650px) and (max-height:690px){.playing main{padding-bottom:10px}}
 @media(max-height:500px) and (min-width:560px){
  .playing header{background:none}
@@ -1020,6 +1023,11 @@ body>svg{position:fixed!important;top:0;left:0}
 .copyBox textarea{width:100%;font:inherit;font-size:1rem;color:#fff;background:#1f1746;border:2px solid #645095;border-radius:10px;padding:10px;resize:vertical;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 .uxPics img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
 @media(max-width:380px){.uxCards section{grid-template-columns:88px minmax(0,1fr);gap:10px}.uxPics img{width:36px;height:36px}}
+/* Volume, settings and full screen share the corner. In a match on a sideways phone they stack, so the game keeps its width. */
+@media(max-width:380px){header div{gap:7px}#info{padding-inline:8px}}
+@media(max-width:360px){.has-menu #info span{display:none}}
+@media(max-height:500px) and (min-width:560px){.playing header{align-items:flex-start}.playing header div{flex-direction:column;gap:8px}}
+@media(max-width:345px){header button{padding:0 6px}header div{gap:5px}#menuBtn{padding:0 9px}#info span{white-space:nowrap}}
 
 .lgOn #fighters{opacity:0}
 .lgIntro,.lgEnd{display:grid;gap:12px;width:min(100%,500px)}
@@ -1389,7 +1397,7 @@ body:has(.study){--m:740px}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div id="dust"></div>
 <div id="fighters" aria-hidden="true"></div>
-<header><button id="info" aria-label="How to play">? <span>How to play</span></button><div><button id="sound" aria-label="Settings"></button><button id="full" aria-label="Toggle fullscreen"></button></div></header>
+<header><button id="info" aria-label="How to play">? <span>How to play</span></button><div><button id="volume" aria-label="Volume"></button><button id="sound" aria-label="Settings"></button><button id="full" aria-label="Toggle fullscreen"></button></div></header>
 <main id="stage"></main><dialog id="popup"></dialog><div role="status" id="toast"></div>
 <script>// Shared glue. Modules listen with LR.on(event,fn), and add HTML to screens with LR.addSlot(name,fn,order).
 const LR={
@@ -1749,7 +1757,7 @@ function home(){
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  stage.innerHTML=`<section class="home"><div><img class="logo" alt="Language Rush" src="${brand}"><div class="subtitle">20 languages · 1–8 players</div></div>
  <div class="stack">${dailyButton()}<button class="btn gold" onclick="friends()">${icon('friends')}Play a friend</button>
- ${typeof UX!=='undefined'?UX.practiceButton():`<button class="btn purple" onclick="practice()">${icon('bot')}Practice</button>`}</div>
+ <button class="btn purple" onclick="practice()">${icon('bot')}Practice</button></div>
  <button class="progressBtn" onclick="progressDialog()"><span>★</span> Word mastery <b>${masteredTotal()}</b></button>
  <button class="pickLang" id="homeLang" onclick="pickLanguages()">${langSummary(savedLanguages())}</button>${LR.slot('home')}</section>`;
  LR.screen('home')
@@ -1797,7 +1805,7 @@ function speak(l,w,slow=false,manual=true,onFail,onStart){
  if(!manual&&voiceNow&&(voiceNow.l===narrator)!==(l===narrator)){nextVoice={l,w,slow,by:performance.now()+2600};return}
  silence();
  const token=voiceToken,loud=clipLevel(l,w);
- if(!loud){if(manual&&l!==narrator)toast('Pronunciation is muted. Change it in Settings');return}
+ if(!loud){if(manual&&l!==narrator)toast(mutedNote());return}
  const clip=warm(l,w);currentVoice=clip;voiceNow={l,w};
  if(clip.error)clip.load?.();
  clip.currentTime=0;clip.volume=loud;
@@ -2044,18 +2052,25 @@ function progressDialog(l=0,filter='seen'){
  <p class="win">${done} / 300 mastered · ${seen.length} seen</p><div class="review">${rows.map(([w,a])=>`<section>${flag(l)}<div>${term(w,l)}<small>${words[w][0]}${l===0?' · '+hskLabel(w):''} · ${a[1]}/${a[0]} correct</small></div>${soundButtons(l,w)}<b class="win">${a[2]>=3?'★':a[2]+'/3'}</b></section>`).join('')||'<p>No words in this view yet.</p>'}</div>`;
  if(popup.open)popup.close();showDialog(content)
 }
-const volume={fx:.85,voice:.68,word:1,...readSave('wr-mix')};
+const knobs={main:1,fx:.85,voice:.68,word:1,...readSave('wr-mix')};
+// Reading a channel gives what is heard: its own slider times the main one. Writing moves only its own slider.
+const volume={get main(){return knobs.main}};
+for(const ch of ['fx','voice','word'])Object.defineProperty(volume,ch,{get:()=>knobs[ch]*knobs.main,set(v){knobs[ch]=v}});
+const mutedNote=()=>knobs.main?'Pronunciation is muted. Turn it up in Settings.':'Sound is off. Turn it up with the speaker button.';
+function volumeIcon(){$('#volume').innerHTML=icon(knobs.main?'sound':'mute')}
 function unmute(){
- volume.word=1;save('wr-mix',volume);$('#sound').innerHTML=icon('gear');$('#unmute')?.remove();
- const q=deck[round];if(q&&$('.arena'))speak(q.l,q.w)
+ knobs.word=knobs.word||1;knobs.main=knobs.main||1;save('wr-mix',knobs);volumeIcon();$('#unmute')?.remove();
+ const q=$('.arena')&&deck?.[round];if(q)speak(q.l,q.w)
 }
 function adjust(ch,v){
- volume[ch]=Number(v)/100;save('wr-mix',volume);$('#vol-'+ch).textContent=v+'%';
+ knobs[ch]=Number(v)/100;save('wr-mix',knobs);$('#vol-'+ch).textContent=v+'%';
  if(currentVoice)currentVoice.volume=currentVoice.src.includes('/announcer/')?volume.voice:volume.word;
- $('#sound').innerHTML=icon('gear')
+ volumeIcon()
 }
-$('#sound').innerHTML=icon('gear');
-$('#sound').onclick=()=>showDialog('<h2>Settings</h2><h3>Sound</h3>'+[['word','Pronunciation'],['voice','Announcer'],['fx','Game sounds']].map(([key,title])=>`<label class="volume">${title}<b id="vol-${key}">${Math.round(volume[key]*100)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(volume[key]*100)}" oninput="adjust('${key}',this.value)" onchange="${key==='fx'?'beep()':key==='voice'?'announce(0)':'playWord(cfg?.l>=0?cfg.l:savedLanguages()[0],0,false)'}"></label>`).join('')+'<p class="mini">Set a slider to zero to mute it. Live matches keep running.</p>');
+$('#sound').innerHTML=icon('gear');volumeIcon();
+const slider=(key,title,change)=>`<label class="volume">${title}<b id="vol-${key}">${Math.round(knobs[key]*100)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(knobs[key]*100)}" oninput="adjust('${key}',this.value)" onchange="${change}"></label>`;
+$('#volume').onclick=()=>showDialog('<h2>Volume</h2>'+slider('main','All sound',"sfx('right',3)"));
+$('#sound').onclick=()=>showDialog('<h2>Settings</h2><h3>Sound</h3>'+slider('word','Pronunciation','playWord(cfg?.l>=0?cfg.l:savedLanguages()[0],0,false)')+slider('voice','Announcer','announce(0)')+slider('fx','Game sounds','beep()')+'<p class="mini">Set a slider to zero to mute it. Live matches keep running.</p>');
 $('#info').onclick=()=>showDialog(`<h2>How to play</h2><p><b>Mystery Word</b> · One secret word a day, the same for everyone. Hear it, then guess the English meaning. Each miss plays the same word in another language and rules words out. Yellow means the right group. Finishing keeps your streak. Every seventh day in a row earns a cat nap, which covers one missed day.</p><p><b>Ghost duel</b> · Play a round, then send the link. Your friend gets the same words and races a replay of your cat whenever they like. Any 1v1 or practice match can be sent from its result screen.</p><p>Duel a friend, host a party for 2–8, or practice against Mochi. Pick an answer with a tap or keys 1–4. Choose a language and difficulty. Mandarin uses simplified characters and optional pinyin.</p>
 <p><b>Mochi and ranks</b> · Mochi is the blue computer cat you play against in Practice. It learns how well you know each language and plays close to your level. Beat it in Practice to earn paws. Three paws take your own rank up, from House Cat to Tiger. Ghost recordings and mistake replays don’t count.</p>
 <p><b>Classic & Listening</b> · Correct answers earn 100 points plus up to 50 for speed. Listening hides the written prompt. Tap Replay to hear it again.</p>
@@ -3497,7 +3512,7 @@ const Sfx=(()=>{
   chords:[[48,55,64,71],[45,52,60,67],[53,57,64,72],[55,59,62,69],[52,59,67,74],[45,55,60,64],[50,57,65,72],[55,60,62,67]],
   start(){if(this.timer||!mix.music||!main)return;this.next=ctx.currentTime+.1;this.timer=setInterval(()=>this.plan(),300);this.level()},
   stop(){clearInterval(this.timer);this.timer=0;this.level()},
-  level(){if(main)main.music.gain.setTargetAtTime(this.timer?mix.music*.5:0,ctx.currentTime,.3)},
+  level(){if(main)main.music.gain.setTargetAtTime(this.timer?mix.music*.5*volume.main:0,ctx.currentTime,.3)},
   quiet(){try{return document.hidden||typeof clutch==='function'&&['play','reveal'].includes(phase)&&(clutch()||isListening())||typeof Guess!=='undefined'&&!!Guess.active?.()||typeof Kit!=='undefined'&&!!Kit.active?.()||typeof dailyActive==='function'&&!!dailyActive()}catch{return false}},
   sync(){try{if(main&&ctx?.state==='running')main.musicDuck.gain.setTargetAtTime(this.quiet()?0:ducked?.22:1,ctx.currentTime,.25)}catch{}},
   plan(){try{
@@ -3522,7 +3537,7 @@ const Sfx=(()=>{
  LR.on('matchStart',()=>{streak=0;lastEnd=null;told=false});
  // Listening is the one mode that can't be played without sound, so say why it is quiet.
  let told=false;
- LR.on('screen:question',()=>{if(!told&&isListening()&&!volume.word){told=true;toast('Pronunciation is muted. Turn it up in audio settings.')}});
+ LR.on('screen:question',()=>{if(!told&&isListening()&&!volume.word){told=true;toast(mutedNote())}});
  LR.on('screen',()=>Music.sync());
  LR.on('matchEnd',e=>{lastEnd=e});
  return {play,purr,get purring(){return !!purring},beep:oldBeep,duck,headroom,setMusic,get music(){return mix.music},rig,make,Music,names:Object.keys(sounds),catClips:catNames,pokeLimit:2}
@@ -3531,7 +3546,7 @@ function sfx(name,opts){Sfx.play(name,opts)}
 beep=function(freq,d,delay){Sfx.beep(freq,d,delay)};
 {
  // Volume sliders act on the voice that is speaking now, at that recording's own level.
- const _adjust=adjust;adjust=function(ch,v){_adjust(ch,v);if(currentVoice&&voiceNow)currentVoice.volume=clipLevel(voiceNow.l,voiceNow.w)};
+ const _adjust=adjust;adjust=function(ch,v){_adjust(ch,v);if(ch==='main')Sfx.Music.level();if(currentVoice&&voiceNow)currentVoice.volume=clipLevel(voiceNow.l,voiceNow.w)};
  const _open=$('#sound').onclick;
  $('#sound').onclick=()=>{
   _open();
@@ -6424,7 +6439,7 @@ const Social=(()=>{
 
 ;
 LR.modules.push("ux");
-// First visits, one-tap practice, focus, keyboard and the short How to play. Look and touch sizes are in ux.css.
+// First visits, remembered practice settings, focus, keyboard and the short How to play. Look and touch sizes are in ux.css.
 // Storage: 'wr-ux' {last:{m,level,n,t,d,h,best,hear,rise}, rookie:bool}. Languages stay in 'wr-languages'.
 const UX={
  key:'wr-ux',
@@ -6439,19 +6454,6 @@ const UX={
  rookie:readSave('wr-ux').rookie===true,
  // True for the very first match only, up to and including its results.
  first(){return this.rookie&&mode==='bot'&&!recording&&!replaySize},
- config(){
-  const langs=savedLanguages(),c={...standard,...this.last(),langs,l:langs.length===1?langs[0]:-1,rise:!!this.last().rise,group:false};
-  c.n=c.m==='memory'?10:c.m==='survival'?96:c.n===96?10:c.n;return c
- },
- line(){
-  const c=this.config(),a=c.langs,l=a.length===1?languages[a[0]]:langLabel(a);
-  return [l,types[c.m][0],c.m==='survival'?'5 hearts':c.n+' rounds'].join('\u00a0· ')
- },
- practiceButton(){
-  if(isNew())return `<button class="btn purple" onclick="practice()">${icon('bot')}Practice</button>`;
-  return `<div class="uxQuick"><button class="btn purple" id="uxPlay" onclick="UX.play()">${icon('bot')}<span>Quick Play<small id="uxLine">${this.line()}</small></span></button><button class="btn purple" onclick="setup('bot')" aria-label="Change practice settings">Change</button></div>`
- },
- play(){document.body.className='playing';launch('bot',randomId(8),this.config())},
  how(){
   const cat=(i,p)=>`<img alt="" src="${catPoses[i][p]||cats[i]}">`,more=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
   showDialog(`<h2>How to play</h2><div class="uxCards">
@@ -6489,10 +6491,6 @@ function stepBack(){
  // Words Mochi or a ghost missed shouldn't come back to you as retries.
  const _miss=noteMiss;
  noteMiss=function(q,points){return _miss(q,offline()?[points[seat],points[seat]]:points)};
- const _pick=pickLanguages;
- pickLanguages=function(initial=savedLanguages(),done){
-  return _pick(initial,done||(a=>{const b=$('#homeLang'),n=$('#uxLine');if(b)b.innerHTML=langSummary(a);if(n)n.textContent=UX.line()}))
- };
 
  // A region that stays put, because screen readers skip live regions that are replaced with the page.
  const live=document.createElement('div');live.id='uxLive';live.setAttribute('role','status');document.body.append(live);
@@ -6962,7 +6960,7 @@ const Kit=(()=>{
  const info=$('#info').onclick;$('#info').onclick=e=>on&&help?showDialog(help):info(e);
  function enter(html=''){
   stopGame();if(popup.open)popup.close();silence();hush();help=html;on=true;playing=false;frame=null;document.body.className='playing kit';$('#toast').textContent='';
-  if(/^#(daily|games)$/i.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
+  if(/^#(daily|games|impostor)$/i.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
  }
  function leave(){if(!on)return;on=false;playing=false;help='';frame=null;hush();document.body.classList.remove('kit');leavers.forEach(f=>f())}
  LR.on('screen',({name})=>{if(name==='minis'||name==='home')playing=false});
@@ -7625,9 +7623,9 @@ const Today=(()=>{
  }
  function miniEnd(id,r){
   Kit.finish({...r,body:`<button class="btn gold" type="button" id="kAgain">Play another set</button><button class="btn purple" type="button" id="kShare">${icon('copy')} Copy result</button>`,back:{label:'Back to Mini games',go:minis}});
-  $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+location.href.split('#')[0]+'#games'}`)
+  $('#kAgain').onclick=()=>{sfx('tap');mini(id)};$('#kShare').onclick=()=>copy(`Language Rush · ${r.text}${location.protocol==='file:'?'':'\n'+location.href.split('#')[0]+(id==='liar'?'#impostor':'#games')}`)
  }
- return {open,minis,miniEnd,cards,wire,state,result:day=>{const r=saved(day);return r.done?result(r):null},rounds,voices,set typed(f){openTyped=f},
+ return {open,mini,minis,miniEnd,cards,wire,state,result:day=>{const r=saved(day);return r.done?result(r):null},rounds,voices,set typed(f){openTyped=f},
   get day(){return run?.day},untouched:()=>!run?.words.length&&!run?.now,current:()=>run}
 })();
 
@@ -7730,7 +7728,7 @@ const Glue=(()=>{
  };
  return {typed}
 })();
-addEventListener('hashchange',()=>{const h=location.hash.toLowerCase();if(h==='#daily')openDaily();else if(h==='#games')Today.minis();else if(h==='#guess')Guess.open()});
+addEventListener('hashchange',()=>{const h=location.hash.toLowerCase();if(h==='#daily')openDaily();else if(h==='#games')Today.minis();else if(h==='#impostor')Today.mini('liar');else if(h==='#guess')Guess.open()});
 // One way back to the menu, top left on every screen but the menu itself. A live match asks first.
 (()=>{
  const b=document.createElement('button'),info=$('#info');
@@ -7886,7 +7884,7 @@ LR.modules.push("nav");
  const _begin=begin;
  begin=function(...a){
   if(volume.word||!cfg||!isListening()||seat)return _begin(...a);
-  popup.innerHTML='<h2>Your sound is off</h2><p>Listening plays each word out loud, and pronunciation is muted.</p><button type="button" class="btn gold" id="navSound">Turn it on and play</button><button type="button" class="back" onclick="popup.close()">Not now</button>';
+  popup.innerHTML='<h2>Your sound is off</h2><p>Listening plays each word out loud, and the words are muted.</p><button type="button" class="btn gold" id="navSound">Turn it on and play</button><button type="button" class="back" onclick="popup.close()">Not now</button>';
   let go=false;
   $('#navSound').onclick=()=>{go=true;unmute();popup.close();_begin(...a)};
   popup.addEventListener('close',()=>{if(!go&&stage.querySelector('.home')){stopGame();document.body.className=''}},{once:true});
@@ -7907,10 +7905,10 @@ const roomLink=code=>(code.length===8||partyCode(code))&&[...code].every(c=>alph
 // Opens the join screen when the address holds a room code. Also used when a link is opened in a running game.
 function joinFromLink(){
  const code=linkCode();if(roomLink(code)){stopGame();setup('guest',-1,code);return true}
- if(/^[A-Z0-9]{5,12}$/.test(code)&&!['DAILY','GUESS','GAMES'].includes(code)){home();toast('That room link looks cut off. Ask your friend to copy it again.')}
+ if(/^[A-Z0-9]{5,12}$/.test(code)&&!['DAILY','GUESS','GAMES','IMPOSTOR'].includes(code)){home();toast('That room link looks cut off. Ask your friend to copy it again.')}
 }
 const invite=linkCode(),held=savedSeat();
 // Refreshed in the middle of a friend's game: go straight back to the same seat. A link to something else comes first.
-if(held&&!ghostCode()&&roomLink(held.code)&&(!invite||invite===held.code)){home();keepSeat(held.code,held.id);partyCode(held.code)?launchParty(held.code,null):launch('guest',held.code,null)}else if(roomLink(invite))setup('guest',-1,invite);else if(ghostCode())openGhost();else if(invite==='DAILY'){home();openDaily()}else if(invite==='GUESS'&&typeof Guess!=='undefined'){home();Guess.open()}else if(invite==='GAMES'){home();Today.minis()}else{home();joinFromLink()}
+if(held&&!ghostCode()&&roomLink(held.code)&&(!invite||invite===held.code)){home();keepSeat(held.code,held.id);partyCode(held.code)?launchParty(held.code,null):launch('guest',held.code,null)}else if(roomLink(invite))setup('guest',-1,invite);else if(ghostCode())openGhost();else if(invite==='DAILY'){home();openDaily()}else if(invite==='GUESS'&&typeof Guess!=='undefined'){home();Guess.open()}else if(invite==='GAMES'){home();Today.minis()}else if(invite==='IMPOSTOR'){home();Today.mini('liar')}else{home();joinFromLink()}
 
 </script></body></html>
