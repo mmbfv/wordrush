@@ -62,6 +62,16 @@ function build() {
   for (const dir of ['audio','transfer','preview','impostor','guess']) {
     fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});
   }
+  // One file of texts for each display language. The page asks for them by name, and the name changes with the texts.
+  const texts = Object.values(JSON.parse(source.match(/const files=(\{"[^}]*\})/)?.[1] || '{}'));
+  fs.rmSync(path.join(out,'lang'),{recursive:true,force:true});
+  if (texts.length) fs.mkdirSync(path.join(out,'lang'));
+  for (const file of texts) {
+    const code = read(file);
+    if (!/^lang\/[a-z]{2,3}-[0-9a-f]{10}\.js$/.test(file) || !file.includes('-'+digest(code).slice(0,10))) throw Error('Wrong language file: '+file);
+    new Function(code);
+    write(file, code);
+  }
   write('index.html', page);
   // The first preview picture. Chats that showed it before still point here.
   fs.copyFileSync(path.join(root,'preview.jpg'),path.join(out,'preview.jpg'));
@@ -74,7 +84,7 @@ function build() {
   write('index.html', page.replace('</head>', () => read('preview-only/start.html') + '</head>'));
   write('audio-worker.js', read('preview-only/audio-worker.js'));
   write('version.json',JSON.stringify({commit:process.env.CF_PAGES_COMMIT_SHA || 'local',game:digest(source),audio:version,count}));
-  console.log('Verified '+count+' MP3s. Audio '+version+'. Input '+digest(source));
+  console.log('Verified '+count+' MP3s and '+texts.length+' language files. Audio '+version+'. Input '+digest(source));
 }
 if (require.main===module) build();
 module.exports={gamePage};
