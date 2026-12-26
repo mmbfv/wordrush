@@ -1282,10 +1282,6 @@ body>svg{position:fixed!important;top:0;left:0}
 #popup h3{margin:6px 0 8px;text-align:left;color:var(--gold);font-size:1.05rem}
 @media(max-height:500px) and (min-width:560px){.home .stack .guessBtn,.home .stack .dailyBtn{font-size:1rem;padding-inline:10px 8px;gap:5px;grid-template-columns:22px minmax(0,1fr) auto}.home .stack .guessBtn small,.home .stack .dailyBtn small{font-size:.7rem;padding:4px 6px}}
 @media(max-height:500px) and (min-width:560px){.home .stack .guessBtn{font-size:.94rem}.home .stack .guessBtn svg,.home .stack .dailyBtn svg{width:19px;height:19px}}
-/* First visit: one line under the first button says what the game is. */
-.guessBtn em{grid-column:2/-1;margin-top:-3px;font:700 .88rem/1.15 'Trebuchet MS',Arial;letter-spacing:0;text-align:left;white-space:normal}
-@media(max-width:380px){.guessBtn em{font-size:.8rem}}
-@media(max-height:500px) and (min-width:560px){.guessBtn em{font-size:.78rem}}
 
 
 /* One pair of cats per match, standing where nothing covers them.
@@ -2801,7 +2797,6 @@ const firstDay={fresh:!hasPlayed(),...readSave(startKey)};
 if(firstDay.fresh)save(startKey,firstDay);
 const isNew=()=>firstDay.fresh===true&&!validLanguages(readSave('wr-languages'));
 // The menu explains Guess the Language in one line until a new player has opened it.
-const explainGuess=()=>firstDay.fresh===true&&!Object.keys(readSave('wr-guess')).length;
 function practice(){if(isNew()){startScreen();scrollTo(0,0)}else setup('bot')}
 function startScreen(){
  stopGame();document.body.className='starting';$('#toast').textContent='';
@@ -7640,7 +7635,7 @@ const Glue=(()=>{
   recordDaily(r.day,r.solved);
   LR.emit('dailyEnd',{day:r.day,w:r.w,solved:r.solved,guesses:5,first:r.first,lang:r.lang,marks:r.marks,pts:r.pts,classic:false})
  }
- const guessButton=id=>`<button type="button" class="btn guessBtn" id="${id}">${icon('ear')} Guess the Language <small>${Guess.note()}</small>${explainGuess()?' <em>Hear a word. Pick the language.</em>':''}</button>`;
+ const guessButton=id=>`<button type="button" class="btn guessBtn" id="${id}">${icon('ear')} Guess the Language <small>${Guess.note()}</small></button>`;
  function extra(r,fresh){
   const box=$('#dyExtra'),n=liveStreak(),stampOn=r.solved&&r.lang!=null;
   box.innerHTML=`<div class="glue-line"><span>🔥 ${n} ${n===1?'day':'days'}</span><span id="glueNext"></span></div>
