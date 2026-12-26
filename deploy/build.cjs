@@ -7,7 +7,7 @@ const out = path.join(root, 'dist');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, data) => fs.writeFileSync(path.join(out, file), data);
 const digest = data => createHash('sha256').update(data).digest('hex');
-const folders = 'ar-SA da-DK de-DE es-ES fil-PH fr-FR id-ID it-IT ja-JP ko-KR nb-NO nl-NL pl-PL pt-BR ru-RU sv-SE th-TH tr-TR vi-VN zh-CN'.split(' ');
+const folders = 'ar-SA da-DK de-DE en-US es-ES fil-PH fr-FR id-ID it-IT ja-JP ko-KR nb-NO nl-NL pl-PL pt-BR ru-RU sv-SE th-TH tr-TR vi-VN zh-CN'.split(' ');
 function gamePage(html, version) {
   if (html.includes("const p='lrs:'") || !html.includes('const linkCode=') ||
       !html.includes('function joinFromLink(')) throw Error('Expected live game, not a sandbox or unrelated page');
@@ -59,7 +59,7 @@ function build() {
   const version = hash.digest('hex').slice(0,16);
   const page = gamePage(source, version);
   fs.mkdirSync(out,{recursive:true});
-  for (const dir of ['audio','transfer','preview','impostor','guess','stats']) {
+  for (const dir of ['audio','transfer','preview','impostor','guess']) {
     fs.cpSync(path.join(root,dir),path.join(out,dir),{recursive:true});
   }
   write('index.html', page);
@@ -67,10 +67,12 @@ function build() {
   fs.copyFileSync(path.join(root,'preview.jpg'),path.join(out,'preview.jpg'));
   fs.copyFileSync(path.join(root,'robots.txt'),path.join(out,'robots.txt'));
   fs.copyFileSync(path.join(root,'sitemap.xml'),path.join(out,'sitemap.xml'));
-  write('_routes.json',read('deploy/routes.json'));
   write('_headers',read('deploy/headers.txt'));
   write('_redirects',read('deploy/redirects.txt'));
   write('404.html','<!doctype html><meta charset="utf-8"><title>Language Rush</title><p>Page unavailable. <a href="/">Play Language Rush</a></p>');
+  // Preview only: no server code, and recordings that Safari accepts on pages.dev.
+  write('index.html', page.replace('</head>', () => read('preview-only/start.html') + '</head>'));
+  write('audio-worker.js', read('preview-only/audio-worker.js'));
   write('version.json',JSON.stringify({commit:process.env.CF_PAGES_COMMIT_SHA || 'local',game:digest(source),audio:version,count}));
   console.log('Verified '+count+' MP3s. Audio '+version+'. Input '+digest(source));
 }

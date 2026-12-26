@@ -11,4 +11,8 @@ const f=mk(o,45);assert.throws(()=>S.restore(f,raw,true));assert.deepEqual(f.all
 const d={'wr-start':JSON.stringify(S.defaults['wr-start'])},small=mk(d,60);assert.throws(()=>S.restore(small,raw));assert.deepEqual(small.all(),d);
 for(const v of ['{"a":"<img src=x onerror=1>"}','{"<img src=x onerror=1>":1}','{"constructor":1}','3','"x"'])assert.throws(()=>S.unpack(JSON.stringify({format:'LanguageRush/1',data:{'wr-social':v}})),v);
 assert.throws(()=>S.unpack(JSON.stringify({format:'LanguageRush/1',data:{}})),/No saved/);
+// A picked display language travels along, is checked, and never counts as progress.
+{const save=mk({'wr-day':'{"a":1}','wr-ui':'"es"','wr-speaks':'{"list":[8],"home":8}'}),to=mk();assert.equal(S.restore(to,S.pack(save)),'saved');assert.deepEqual(to.all(),save.all());
+const chose=mk({'wr-ui':'"da"','wr-speaks':'{"list":[9],"home":9}'});assert.throws(()=>S.unpack(S.pack(chose)),/No saved/);assert.equal(S.restore(chose,raw),'saved');assert.equal(chose.getItem('wr-ui'),'"da"');
+for(const v of ['"<b>"','es','"english"','{"a":1}','""'])assert.throws(()=>S.unpack(JSON.stringify({format:'LanguageRush/1',data:{'wr-day':'{"a":1}','wr-ui':v}})),/not a supported/,v)}
 console.log('unit ok');

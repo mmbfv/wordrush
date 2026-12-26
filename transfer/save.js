@@ -2,7 +2,7 @@
 const RushSave = (() => {
   const keys = new Set(('wr-name wordrush-mastery-21 wr-mix wr-languages wr-daily wr-daily-stats '+
     'wr-ghosts wr-own-ghosts wr-mochi wr-start wr-b16 wr-day wr-mini wr-guess wr-sfx wr-cats '+
-    'wr-sky wr-passport wr-island wr-social wr-rivals wr-ux wr-lab-guess').split(' '));
+    'wr-sky wr-passport wr-island wr-social wr-rivals wr-ux wr-lab-guess wr-speaks wr-ui').split(' '));
   const defaults = {
     'wr-start':{fresh:true},
     'wr-passport':{ready:true,stamps:{},hat:null,hats:[],ach:[],days:0,last:0,played:0,wins:0,perfect:0,whisker:0,combo:0,party:0,ghost:0,rivals:[]},
@@ -21,7 +21,8 @@ const RushSave = (() => {
     return data;
   }
   function hasProgress(data) {
-    return Object.entries(data).some(([k,v])=>v !== JSON.stringify(defaults[k]));
+    // Choosing a language is not progress, so it never blocks bringing a save over.
+    return Object.entries(data).some(([k,v])=>k!=='wr-ui' && k!=='wr-speaks' && v !== JSON.stringify(defaults[k]));
   }
   function pack(storage) {
     return JSON.stringify({format:'LanguageRush/1',created:new Date().toISOString(),data:read(storage)});
@@ -34,6 +35,11 @@ const RushSave = (() => {
       if (!keys.has(k) || typeof v!=='string') invalid();
       if (k==='wr-name') {
         if (v.length>32 || /[\u0000-\u001f]/.test(v)) invalid();
+        continue;
+      }
+      // The display language is the only value that is a plain text: a short code such as "es".
+      if (k==='wr-ui') {
+        if (!/^"[a-z]{2,3}(-[A-Za-z]{2,4})?"$/.test(v)) invalid();
         continue;
       }
       const parsed = JSON.parse(v,(name,val)=>{
